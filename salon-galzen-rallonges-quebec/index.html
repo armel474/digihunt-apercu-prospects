@@ -168,6 +168,29 @@ footer a:hover{background:var(--color-accent)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;transform:none}
 }
+/* Bandeau CTA DigiHunt (fixe, bas d'écran) */
+body{padding-bottom:var(--dh-h,120px)}
+html.dh-off body{padding-bottom:0}
+html.dh-off .dh-cta{display:none}
+.dh-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#111;color:#f4f4ef;font:500 .9375rem/1.45 var(--ui);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.dh-cta .dh-in{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;padding:.9rem 3.5rem .9rem 1.2rem;position:relative;max-width:1280px;margin:0 auto}
+.dh-cta p{margin:0}
+.dh-cta .dh-act{display:flex;align-items:center;gap:.6rem}
+.dh-cta .dh-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.3rem;background:var(--color-accent);color:#111;border:2px solid var(--color-accent);border-radius:999px;font:700 .9375rem/1.2 var(--ui);text-decoration:none;text-align:center;transition:background .25s,transform .25s}
+.dh-cta .dh-go:hover{background:#fff}
+.dh-cta .dh-go:focus-visible,.dh-cta .dh-x:focus-visible{outline:3px solid #f4f4ef;outline-offset:3px}
+.dh-cta .dh-x{position:absolute;top:.35rem;right:.5rem;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#f4f4ef;border:0;border-radius:999px;font:400 1.75rem/1 Arial,sans-serif;cursor:pointer;opacity:.85}
+.dh-cta .dh-x:hover{opacity:1;background:rgba(255,255,255,.14)}
+@media (min-width:860px){
+  .dh-cta .dh-in{flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 1.5rem}
+  .dh-cta .dh-act{flex:none}
+  .dh-cta .dh-x{position:static;flex:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .5s ease-out both}
+  @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
 </style>
 <style id="overrides"></style>
 </head>
@@ -277,6 +300,28 @@ footer a:hover{background:var(--color-accent)}
   </div>
 </footer>
 
+<div class="dh-cta" role="region" aria-label="Proposition DigiHunt" data-dh-cta>
+  <div class="dh-in">
+    <p>Aperçu conçu pour Salon Galzen Rallonges Quebec par DigiHunt — on le met en ligne pour vous en quelques jours</p>
+    <div class="dh-act">
+      <a class="dh-go" href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Réserver un appel découverte</a>
+      <button class="dh-x" type="button" aria-label="Fermer le bandeau DigiHunt" data-dh-close>×</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){var K='digihunt-cta-dismissed',h=document.documentElement,b=document.querySelector('[data-dh-cta]'),s;
+function ok(){try{return sessionStorage.getItem(K)}catch(e){return null}}
+if(!b)return;
+if(ok()){h.classList.add('dh-off');return;}
+function fit(){h.style.setProperty('--dh-h',b.offsetHeight+'px');}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+if('ResizeObserver' in window){new ResizeObserver(fit).observe(b);}
+b.querySelector('[data-dh-close]').addEventListener('click',function(){
+h.classList.add('dh-off');h.style.removeProperty('--dh-h');
+try{sessionStorage.setItem(K,'1')}catch(e){}
+});})();
+</script>
 <script>
 (function(){var d=document;
 var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
