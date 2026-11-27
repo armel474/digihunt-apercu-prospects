@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<title>__PAGE_TITLE__</title>
+<meta name="description" content="__META_DESCRIPTION__">
+<meta name="theme-color" content="#F7F1E8">
+<!-- demo: __SLUG__ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg: #F7F1E8;
+  --color-ink: #2A1D18;
+  --color-muted: #66554B;
+  --color-accent: #7A2E2A;
+  --color-accent-ink: #FBF6EE;
+  --color-cream: #EDE2D1;
+  --color-line: #D9CBB6;
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+__COLOR_OVERRIDES__
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--color-ink); color: var(--color-bg); padding: .6rem 1rem; z-index: 100; }
+.skip:focus { left: 0; }
+
+.wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+.eyebrow { font-size: .8125rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent); font-weight: 600; margin: 0 0 1.1rem; }
+.section { padding: clamp(4rem, 9vw, 8rem) 0; scroll-margin-top: 6rem; }
+.section-title { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 1.2rem; }
+
+/* Bandeau + en-tête (collants) */
+.top { position: sticky; top: 0; z-index: 50; }
+.banner { background: var(--color-ink); color: var(--color-cream); font-size: .875rem; line-height: 1.3; text-align: center; padding: .55rem 1rem; letter-spacing: .01em; }
+.banner a { color: var(--color-cream); font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px; white-space: nowrap; }
+.banner a:hover { text-decoration-thickness: 2px; }
+.banner .sep { opacity: .55; margin: 0 .5em; }
+.header { background: color-mix(in srgb, var(--color-bg) 96%, transparent); border-bottom: 1px solid var(--color-line); }
+.header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.brand { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; text-decoration: none; line-height: 1.1; }
+.nav { display: none; gap: 2rem; }
+.nav a { text-decoration: none; font-size: .95rem; font-weight: 500; padding: .4rem 0; border-bottom: 1px solid transparent; }
+.nav a:hover { border-color: var(--color-accent); }
+.header-actions { display: flex; align-items: center; gap: .6rem; }
+.menu-btn { background: none; border: 1px solid var(--color-line); color: var(--color-ink); font: inherit; font-size: .9rem; font-weight: 600; padding: .55rem .9rem; border-radius: 999px; cursor: pointer; }
+.mobile-nav { display: none; border-top: 1px solid var(--color-line); padding: .5rem 0 1.2rem; }
+.mobile-nav.open { display: block; }
+.mobile-nav a { display: block; padding: .8rem 0; text-decoration: none; font-family: var(--font-serif); font-size: 1.6rem; border-bottom: 1px solid var(--color-line); }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.1rem; padding: .8rem 1.7rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); transition: background .2s, color .2s, transform .2s; }
+.btn:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.btn-ghost { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.btn-ghost:hover { background: var(--color-ink); color: var(--color-bg); }
+.btn-sm { min-height: 2.6rem; padding: .5rem 1.15rem; font-size: .95rem; }
+
+/* Hero */
+.hero { padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(3.5rem, 7vw, 6rem); }
+.hero .wrap { display: grid; gap: 2.2rem; }
+.hero-title { font-size: clamp(2.9rem, 9vw, 6.2rem); margin-bottom: 1.4rem; }
+.hero-sub { font-size: 1.15rem; color: var(--color-muted); max-width: 34rem; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.hero-media { margin: 0; overflow: hidden; border-radius: 180px 180px 6px 6px; background: var(--color-cream); aspect-ratio: 4 / 4.6; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Services */
+.services { background: var(--color-cream); }
+.grid-services { display: grid; gap: 1px; background: var(--color-line); border: 1px solid var(--color-line); margin-top: 3rem; list-style: none; padding: 0; }
+.card { background: var(--color-bg); padding: 2.2rem 1.8rem 2.4rem; }
+.card-num { font-family: var(--font-serif); font-style: italic; color: var(--color-accent); font-size: 1.3rem; display: block; margin-bottom: 1.4rem; }
+.card h3 { font-size: 1.9rem; margin-bottom: .7rem; }
+.card p { color: var(--color-muted); margin: 0; }
+
+/* À propos */
+.about-grid { display: grid; gap: 3rem; align-items: center; }
+.about-text p { color: var(--color-muted); font-size: 1.1rem; max-width: 36rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.gallery li { overflow: hidden; background: var(--color-cream); aspect-ratio: 1; border-radius: 4px; }
+.gallery li:nth-child(1) { grid-row: span 2; aspect-ratio: auto; border-radius: 120px 120px 4px 4px; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Avis */
+.reviews { background: var(--color-cream); }
+.rating-box { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin: 1.2rem 0 0; }
+.rating-num { font-family: var(--font-serif); font-size: clamp(3.4rem, 8vw, 5rem); line-height: 1; }
+.rating-num small { font-size: 1.4rem; color: var(--color-muted); }
+.rating-meta { display: grid; gap: .2rem; color: var(--color-muted); }
+.stars { position: relative; display: inline-block; font-size: 1.25rem; letter-spacing: .12em; line-height: 1; color: var(--color-line); white-space: nowrap; }
+.stars::before { content: "★★★★★"; }
+.stars-fill { position: absolute; left: 0; top: 0; width: var(--pct, 0%); overflow: hidden; color: var(--color-accent); white-space: nowrap; }
+.review-list { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 3rem 0 0; padding: 0 0 1rem; list-style: none; }
+.review { flex: 0 0 min(88%, 24rem); scroll-snap-align: start; background: var(--color-bg); border: 1px solid var(--color-line); padding: 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+.review blockquote { margin: 0; font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.4; }
+.review footer { margin-top: auto; font-size: .95rem; color: var(--color-muted); }
+.review footer strong { color: var(--color-ink); font-weight: 600; }
+
+/* Horaires + contact */
+.contact-grid { display: grid; gap: 3rem; }
+.hours { margin: 1.5rem 0 0; padding: 0; }
+.hours div { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--color-line); }
+.hours dt { font-weight: 600; }
+.hours dd { margin: 0; color: var(--color-muted); text-align: right; }
+.contact-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
+.contact-list .label { display: block; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .2rem; font-weight: 600; }
+.contact-list a { text-underline-offset: 4px; }
+.contact-list .big { font-family: var(--font-serif); font-size: 1.9rem; text-decoration: none; }
+.map-frame { margin-top: 1.8rem; border: 1px solid var(--color-line); aspect-ratio: 4 / 3; width: 100%; background: var(--color-cream); }
+.map-frame iframe { width: 100%; height: 100%; border: 0; }
+
+/* CTA final */
+.cta { background: var(--color-accent); color: var(--color-accent-ink); text-align: center; }
+.cta h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin-bottom: 1rem; }
+.cta p { max-width: 32rem; margin: 0 auto 2rem; opacity: .92; }
+.cta .btn { background: var(--color-accent-ink); color: var(--color-accent); border-color: var(--color-accent-ink); }
+.cta .btn:hover { background: transparent; color: var(--color-accent-ink); }
+.cta :focus-visible { outline-color: var(--color-accent-ink); }
+
+/* Pied de page */
+.footer { padding: 3rem 0; border-top: 1px solid var(--color-line); font-size: .95rem; color: var(--color-muted); }
+.footer .wrap { display: grid; gap: 1rem; }
+.footer strong { font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-ink); font-weight: 600; display: block; }
+.footer a { text-underline-offset: 3px; }
+
+@media (min-width: 760px) {
+  .grid-services { grid-template-columns: repeat(2, 1fr); }
+  .gallery { gap: 1rem; }
+  .review { flex-basis: 24rem; }
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .footer .wrap { grid-template-columns: 1fr auto; align-items: end; }
+}
+@media (min-width: 980px) {
+  .nav { display: flex; }
+  .menu-btn, .mobile-nav { display: none !important; }
+  .hero .wrap { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 5rem; }
+  .hero-media { border-radius: 260px 260px 6px 6px; aspect-ratio: 4 / 5; }
+  .grid-services { grid-template-columns: repeat(3, 1fr); }
+  .about-grid { grid-template-columns: 1fr 1.1fr; gap: 6rem; }
+}
+@media (max-width: 420px) {
+  .banner { font-size: .8125rem; padding-inline: .6rem; }
+  .brand { font-size: 1.25rem; }
+  .header-actions .btn-sm { padding-inline: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Passer au contenu</a>
+
+<div class="top">
+  <div class="banner" role="note">
+    Aperçu de site conçu par DigiHunt<span class="sep" aria-hidden="true">·</span><a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener">Voir l’audit</a>
+  </div>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="#haut">__BUSINESS_NAME__</a>
+      <nav class="nav" aria-label="Navigation principale">
+        <!-- IF_NAV_SERVICES --><a href="#services">Soins</a><!-- ENDIF_NAV_SERVICES -->
+        <!-- IF_NAV_ABOUT --><a href="#apropos">À propos</a><!-- ENDIF_NAV_ABOUT -->
+        <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
+        <!-- IF_NAV_CONTACT --><a href="#contact">Coordonnées</a><!-- ENDIF_NAV_CONTACT -->
+      </nav>
+      <div class="header-actions">
+        <!-- IF_PHONE --><a class="btn btn-sm" href="tel:__PHONE_TEL__">Appeler</a><!-- ENDIF_PHONE -->
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>Menu</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
+      <div class="wrap">
+        <!-- IF_NAV_SERVICES --><a href="#services">Soins</a><!-- ENDIF_NAV_SERVICES -->
+        <!-- IF_NAV_ABOUT --><a href="#apropos">À propos</a><!-- ENDIF_NAV_ABOUT -->
+        <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
+        <!-- IF_NAV_CONTACT --><a href="#contact">Coordonnées</a><!-- ENDIF_NAV_CONTACT -->
+        <a href="#haut">Haut de page</a>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<main id="contenu">
+  <section class="hero" id="haut" aria-label="Présentation">
+    <div class="wrap">
+      <div class="hero-text">
+        <!-- IF_EYEBROW --><p class="eyebrow">__EYEBROW__</p><!-- ENDIF_EYEBROW -->
+        <h1 class="hero-title">__HERO_TITLE__</h1>
+        <!-- IF_HERO_SUB --><p class="hero-sub">__HERO_SUBTITLE__</p><!-- ENDIF_HERO_SUB -->
+        <div class="hero-actions">
+          <!-- IF_CTA_PRIMARY --><a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a><!-- ENDIF_CTA_PRIMARY -->
+          <!-- IF_NAV_CONTACT --><a class="btn btn-ghost" href="#contact">Nous trouver</a><!-- ENDIF_NAV_CONTACT -->
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="__HERO_IMAGE__" alt="__HERO_ALT__" width="1600" height="1840" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section services" id="services" data-section="services" aria-labelledby="services-titre">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2 class="section-title" id="services-titre">Nos soins et services</h2>
+      <ul class="grid-services">
+        <!-- BEGIN_SERVICES -->
+        <li class="card">
+          <span class="card-num" aria-hidden="true">__SERVICE_INDEX__</span>
+          <h3>__SERVICE_NAME__</h3>
+          <!-- IF_SERVICE_DESC --><p>__SERVICE_DESCRIPTION__</p><!-- ENDIF_SERVICE_DESC -->
+        </li>
+        <!-- END_SERVICES -->
+      </ul>
+    </div>
+  </section>
+
+  <section class="section about" id="apropos" data-section="about" aria-labelledby="apropos-titre">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <p class="eyebrow">À propos</p>
+        <h2 class="section-title" id="apropos-titre">__ABOUT_TITLE__</h2>
+        __ABOUT_PARAGRAPHS__
+      </div>
+      <!-- IF_GALLERY -->
+      <ul class="gallery">
+        <!-- BEGIN_GALLERY -->
+        <li><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" width="800" height="800" loading="lazy" decoding="async"></li>
+        <!-- END_GALLERY -->
+      </ul>
+      <!-- ENDIF_GALLERY -->
+    </div>
+  </section>
+
+  <section class="section reviews" id="avis" data-section="reviews" aria-labelledby="avis-titre">
+    <div class="wrap">
+      <p class="eyebrow">Avis Google</p>
+      <h2 class="section-title" id="avis-titre">Ce que disent les clients</h2>
+      <!-- IF_SUMMARY -->
+      <div class="rating-box">
+        <!-- IF_RATING -->
+        <div class="rating-num">__RATING__<small> / 5</small></div>
+        <div class="rating-meta">
+          __RATING_STARS__
+          <!-- IF_COUNT --><span>__REVIEW_COUNT__ avis sur Google</span><!-- ENDIF_COUNT -->
+        </div>
+        <!-- ENDIF_RATING -->
+        <!-- IF_COUNT_ONLY --><div class="rating-meta"><span>__REVIEW_COUNT__ avis sur Google</span></div><!-- ENDIF_COUNT_ONLY -->
+      </div>
+      <!-- ENDIF_SUMMARY -->
+      <!-- IF_REVIEWS_LIST -->
+      <ul class="review-list" tabindex="0" aria-label="Avis des clients">
+        <!-- BEGIN_REVIEWS -->
+        <li class="review">
+          <!-- IF_REVIEW_RATING -->__REVIEW_STARS__<!-- ENDIF_REVIEW_RATING -->
+          <blockquote>« __REVIEW_TEXT__ »</blockquote>
+          <footer><strong>__REVIEW_AUTHOR__</strong><!-- IF_REVIEW_DATE --> · __REVIEW_DATE__<!-- ENDIF_REVIEW_DATE --></footer>
+        </li>
+        <!-- END_REVIEWS -->
+      </ul>
+      <!-- ENDIF_REVIEWS_LIST -->
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-titre">
+    <div class="wrap">
+      <p class="eyebrow">Nous joindre</p>
+      <h2 class="section-title" id="contact-titre">Horaires et coordonnées</h2>
+      <div class="contact-grid">
+        <!-- IF_HOURS -->
+        <div data-section="hours">
+          <h3>Horaires</h3>
+          <dl class="hours">
+            <!-- BEGIN_HOURS -->
+            <div><dt>__HOURS_DAY__</dt><dd>__HOURS_TIME__</dd></div>
+            <!-- END_HOURS -->
+          </dl>
+        </div>
+        <!-- ENDIF_HOURS -->
+        <div>
+          <h3>Coordonnées</h3>
+          <ul class="contact-list">
+            <!-- IF_PHONE --><li><span class="label">Téléphone</span><a class="big" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a></li><!-- ENDIF_PHONE -->
+            <!-- IF_EMAIL --><li><span class="label">Courriel</span><a href="mailto:__EMAIL__">__EMAIL__</a></li><!-- ENDIF_EMAIL -->
+            <!-- IF_ADDRESS --><li><span class="label">Adresse</span><address style="font-style:normal">__ADDRESS__</address></li><!-- ENDIF_ADDRESS -->
+            <!-- IF_MAPS --><li><a class="btn btn-ghost btn-sm" href="__MAPS_URL__" target="_blank" rel="noopener">Voir sur Google Maps</a></li><!-- ENDIF_MAPS -->
+          </ul>
+          <!-- IF_MAPS_EMBED -->
+          <div class="map-frame"><iframe src="__MAPS_EMBED_URL__" title="Carte : __BUSINESS_NAME__" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+          <!-- ENDIF_MAPS_EMBED -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" data-section="cta" aria-labelledby="cta-titre">
+    <div class="wrap">
+      <h2 id="cta-titre">Prenez soin de vous</h2>
+      <p>Une question ou un projet en tête ? Contactez-nous directement.</p>
+      <a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <strong>__BUSINESS_NAME__</strong>
+      <!-- IF_ADDRESS --><span>__ADDRESS__</span><!-- ENDIF_ADDRESS -->
+    </div>
+    <div>
+      <!-- IF_YEAR -->© __YEAR__ · <!-- ENDIF_YEAR -->Aperçu conçu par <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener">DigiHunt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('[data-menu]');
+  var nav = document.getElementById('mobile-nav');
+  if (!btn || !nav) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Fermer' : 'Menu';
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+</body>
+</html>
