@@ -1,0 +1,315 @@
+<!doctype html>
+<!-- gabarit: nailora -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__PAGE_TITLE__</title>
+<meta name="description" content="__META_DESCRIPTION__">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#f2e0df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{
+  --color-bg:#f2e0df; --color-ink:#3b1a2a; --color-muted:#6b4455; --color-accent:#8c2155;
+  --color-strong:#72073b; --color-accent-ink:#ffffff; --color-cream:#fbf1f0; --color-line:#dcbfbe;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px;
+  --ease:cubic-bezier(.25,.8,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+p{margin:0 0 1em}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1;letter-spacing:-.01em;color:var(--color-strong)}
+:focus-visible{outline:3px solid var(--color-strong);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,1240px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.7rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Bandeau : bande claire + pastille */
+.bar{position:sticky;top:0;z-index:60;background:var(--color-cream);border-bottom:1px solid var(--color-line);font:500 .8125rem/1.4 var(--sans);color:var(--color-strong);padding:.4rem 0}
+.bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 1rem}
+.bar a{background:var(--color-strong);color:#fff;text-decoration:none;padding:.2rem .8rem;border-radius:999px;font-weight:600;transition:background .3s var(--ease)}
+.bar a:hover{background:var(--color-accent)}
+.badge{background:var(--color-bg);color:var(--color-muted);font:500 .75rem/1.3 var(--sans);padding:.35rem 0;text-align:center}
+
+/* En-tête */
+header.top{padding:.8rem 0}
+header.top .wrap{display:flex;align-items:center;gap:.8rem}
+.brand{font:400 1.55rem/1 var(--serif);text-decoration:none;color:var(--color-strong);flex:1;min-width:0}
+.nav{display:none}
+.nav a,.menu a{font:600 .92rem var(--sans);text-decoration:none;color:var(--color-ink);padding:.3rem 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.nav a:hover{border-color:var(--color-accent);color:var(--color-accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.6rem;background:var(--color-accent);color:var(--color-accent-ink);border:2px solid var(--color-accent);border-radius:999px;font:700 1rem/1 var(--sans);text-decoration:none;transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{background:var(--color-strong);border-color:var(--color-strong);transform:translateY(-2px)}
+.btn.soft{background:transparent;color:var(--color-strong);border-color:var(--color-strong)}
+.btn.soft:hover{background:var(--color-strong);color:#fff}
+.btn.sm{min-height:44px;padding:.6rem 1.1rem;font-size:.9rem}
+.burger{min-height:44px;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--color-strong);background:none;color:var(--color-strong);font:700 .9rem var(--sans);cursor:pointer}
+.menu{display:none;margin:.6rem 1.2rem 0;background:var(--color-cream);border-radius:var(--r);padding:.6rem 1.4rem}
+.menu.open{display:grid}
+.menu a{display:block;padding:.9rem 0;border-bottom:1px solid var(--color-line);font-size:1.05rem}
+.menu a:last-child{border-bottom:0}
+
+/* Hero accueillant */
+.hero{padding:1rem 0 3rem}
+.hero .grid{display:grid;gap:2rem}
+.pill{display:inline-block;background:var(--color-cream);color:var(--color-strong);border-radius:999px;padding:.35rem .9rem;font:600 .85rem/1.4 var(--sans);margin-bottom:1.4rem}
+.hero h1{font-size:clamp(3rem,12vw,7.2rem);overflow-wrap:break-word;text-wrap:balance;animation:rise .9s var(--ease) both}
+.hero .ask{font:italic 400 clamp(1.5rem,3.4vw,2.2rem)/1.15 var(--serif);color:var(--color-accent);margin:1.2rem 0 .8rem}
+.hero .sub{font-size:1.125rem;max-width:32rem;margin-bottom:1.8rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.photo{position:relative}
+.photo .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.6;background:var(--color-cream)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.photo:hover img{transform:scale(1.03)}
+.stamp{position:absolute;left:-.4rem;bottom:1.2rem;background:var(--color-strong);color:#fff;border-radius:18px;padding:.9rem 1.2rem;box-shadow:0 10px 30px rgba(114,7,59,.25)}
+.stamp b{font:400 2.6rem/1 var(--serif);display:block}
+.stamp span{font:500 .85rem/1.3 var(--sans)}
+.cap-ill{font-size:.85rem;color:var(--color-muted);margin:.7rem 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+section{padding:3.5rem 0}
+h2{font-size:clamp(2.3rem,6vw,4.4rem)}
+.over{font:700 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent);margin:0 0 1rem}
+
+.invite{padding:0}
+.invite .box{background:var(--color-strong);color:#fff;border-radius:var(--r);padding:2.6rem 1.6rem;display:grid;gap:1.6rem}
+.invite h2{color:#fff;max-width:16ch}
+.invite h2 i{color:#f6c9d9}
+.invite .btn{background:#fff;color:var(--color-strong);border-color:#fff;justify-self:start}
+.invite .btn:hover{background:var(--color-bg);border-color:var(--color-bg)}
+
+.about .grid{display:grid;gap:2rem}
+.about .copy{background:var(--color-cream);border-radius:var(--r);padding:2rem 1.6rem}
+.about .copy p{font-size:1.125rem}
+.about .copy p:last-child{margin:0}
+.about h2{margin-bottom:1.2rem}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gal figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--color-cream)}
+.gal figure:nth-child(n+3){display:none}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal figure:hover img{transform:scale(1.05)}
+
+.scard{background:var(--color-cream);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;border:1px solid transparent;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.scard:hover{transform:translateY(-6px);border-color:var(--color-accent);box-shadow:0 14px 30px rgba(114,7,59,.12)}
+.scard .n{font:700 .8rem var(--sans);color:var(--color-accent)}
+.scard h3{font-size:1.9rem}
+.scard p{margin:0;color:var(--color-muted)}
+.sgrid{display:grid;gap:1rem;margin-top:2rem}
+
+.rate{background:var(--color-cream);border-radius:var(--r);padding:1.8rem;display:grid;gap:.6rem;align-content:start}
+.rate .big{font:400 clamp(4.4rem,12vw,6.5rem)/.9 var(--serif);color:var(--color-strong)}
+.rate .big small{font-size:.35em;color:var(--color-muted)}
+.stars::before{content:"★★★★★"}
+.stars{position:relative;display:inline-block;line-height:1;letter-spacing:.14em;color:#d9bfc0;font-size:1.25rem}
+.stars-fill{position:absolute;left:0;top:0;width:var(--pct);overflow:hidden;white-space:nowrap;color:var(--color-accent)}
+.rwrap{display:grid;gap:1rem}
+.rc{background:var(--color-cream);border-radius:var(--r);padding:1.6rem}
+.rc blockquote{margin:.8rem 0 1rem;font-size:1.0625rem}
+.rc cite{font-style:normal;font-weight:700}
+.rc .d{color:var(--color-muted);margin-left:.4rem;font-size:.9rem}
+.rhead{max-width:40rem}
+.rhead p{font-size:1.1rem}
+
+.contact .grid{display:grid;gap:1rem;margin-top:2rem}
+.card{background:var(--color-cream);border-radius:var(--r);padding:1.6rem}
+.card h3{font:700 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:.8rem}
+.card address{font:400 1.7rem/1.2 var(--serif);font-style:normal;color:var(--color-strong)}
+.card .tel{font:400 clamp(2rem,5vw,2.8rem)/1 var(--serif);color:var(--color-strong);text-decoration:none;border-bottom:2px solid var(--color-accent)}
+.card a:not(.tel):not(.btn){text-underline-offset:4px;text-decoration-thickness:1.5px}
+.card a:not(.tel):not(.btn):hover{color:var(--color-accent);text-decoration-thickness:3px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--color-line)}
+.map{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r);margin-top:1rem}
+
+footer{padding:2rem 0 2.5rem;font-size:.92rem;color:var(--color-muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;border-top:1px solid var(--color-line);padding-top:1.4rem}
+footer a{color:var(--color-strong);font-weight:600;text-underline-offset:3px}
+
+[data-reveal]{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js [data-reveal]{opacity:0;transform:translateY(20px)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (min-width:640px){
+  .sgrid{grid-template-columns:1fr 1fr}
+  .rwrap{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .nav{display:flex;gap:1.8rem;margin-right:1rem}
+  .burger,.menu{display:none!important}
+  .brand{flex:0 1 auto;margin-right:auto;font-size:1.9rem}
+  header.top{padding:1.1rem 0}
+  .hero{padding:2rem 0 5rem}
+  .hero .grid{grid-template-columns:1.05fr 1fr;gap:4.5rem;align-items:center}
+  .photo .ph{aspect-ratio:4/5}
+  .stamp{left:-2rem;bottom:2.4rem}
+  section{padding:6rem 0}
+  .invite .box{grid-template-columns:1fr auto;align-items:end;padding:4rem 3.5rem}
+  .about .grid{grid-template-columns:1fr 1fr;align-items:stretch;gap:1.4rem}
+  .about .copy{padding:3rem}
+  .gal{grid-template-columns:repeat(2,1fr);align-content:start}
+  .gal figure:nth-child(n+3){display:block}
+  .sgrid{grid-template-columns:repeat(3,1fr)}
+  .rev{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+  .rwrap{grid-template-columns:1fr 1fr}
+  .contact .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+</style>
+<style id="overrides">__COLOR_OVERRIDES__</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="bar"><div class="wrap"><span>Aperçu de site conçu par DigiHunt</span><a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></div></div>
+<!-- IF_PREVIEW_BADGE --><div class="badge">__PREVIEW_BADGE__</div><!-- ENDIF_PREVIEW_BADGE -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#haut">__BUSINESS_NAME__</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <!-- IF_NAV_ABOUT --><a href="#a-propos">À propos</a><!-- ENDIF_NAV_ABOUT -->
+      <!-- IF_NAV_SERVICES --><a href="#services">Services</a><!-- ENDIF_NAV_SERVICES -->
+      <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
+      <!-- IF_NAV_CONTACT --><a href="#contact">Nous trouver</a><!-- ENDIF_NAV_CONTACT -->
+    </nav>
+    <!-- IF_CTA_PRIMARY --><a class="btn sm" href="__CTA_HREF__">Réserver</a><!-- ENDIF_CTA_PRIMARY -->
+    <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" data-menu>
+    <!-- IF_NAV_ABOUT --><a href="#a-propos">À propos</a><!-- ENDIF_NAV_ABOUT -->
+    <!-- IF_NAV_SERVICES --><a href="#services">Services</a><!-- ENDIF_NAV_SERVICES -->
+    <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
+    <!-- IF_NAV_CONTACT --><a href="#contact">Nous trouver</a><!-- ENDIF_NAV_CONTACT -->
+    <!-- IF_PHONE --><a href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- ENDIF_PHONE -->
+  </div>
+</header>
+
+<main id="contenu">
+<div class="hero" id="haut">
+  <div class="wrap grid">
+    <div>
+      <!-- IF_EYEBROW --><span class="pill">__EYEBROW__</span><!-- ENDIF_EYEBROW -->
+      <h1>__HERO_TITLE__</h1>
+      <p class="ask">Et si on se rencontrait ?</p>
+      <!-- IF_HERO_SUB --><p class="sub">__HERO_SUBTITLE__</p><!-- ENDIF_HERO_SUB -->
+      <div class="actions">
+        <!-- IF_CTA_PRIMARY --><a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a><!-- ENDIF_CTA_PRIMARY -->
+        <!-- IF_PHONE --><a class="btn soft" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- ENDIF_PHONE -->
+      </div>
+    </div>
+    <div class="photo">
+      <div class="ph"><img src="__HERO_IMAGE__" alt="__HERO_ALT__" fetchpriority="high" width="1200" height="1380"></div>
+      <!-- IF_RATING --><div class="stamp"><b>__RATING__</b><span>sur Google<!-- IF_COUNT --><br>__REVIEW_COUNT__ avis<!-- ENDIF_COUNT --></span></div><!-- ENDIF_RATING -->
+      <!-- IF_HERO_ILLUSTRATION --><p class="cap-ill">Photo d’illustration</p><!-- ENDIF_HERO_ILLUSTRATION -->
+    </div>
+  </div>
+</div>
+
+<section class="invite" data-section="cta">
+  <div class="wrap">
+    <div class="box" data-reveal>
+      <h2>Une question ? <i>Appelez-nous, on vous répond.</i></h2>
+      <a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="a-propos" data-section="about">
+  <div class="wrap grid">
+    <div class="copy" data-reveal>
+      <p class="over">Bienvenue</p>
+      <h2>__ABOUT_TITLE__</h2>
+      __ABOUT_PARAGRAPHS__
+    </div>
+    <!-- IF_GALLERY -->
+    <div>
+      <div class="gal" data-reveal>
+        <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
+      </div>
+      <!-- IF_GALLERY_ILLUSTRATION --><p class="cap-ill">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
+    </div>
+    <!-- ENDIF_GALLERY -->
+  </div>
+</section>
+
+<section class="services" id="services" data-section="services">
+  <div class="wrap">
+    <p class="over">Le menu</p>
+    <h2>Services</h2>
+    <div class="sgrid">
+      <!-- BEGIN_SERVICES --><article class="scard" data-reveal><span class="n">__SERVICE_INDEX__</span><h3>__SERVICE_NAME__</h3><!-- IF_SERVICE_DESC --><p>__SERVICE_DESCRIPTION__</p><!-- ENDIF_SERVICE_DESC --></article><!-- END_SERVICES -->
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="avis" data-section="reviews">
+  <div class="wrap rev">
+    <!-- IF_SUMMARY -->
+    <div class="rate" data-reveal aria-label="Note Google">
+      <p class="over">Note Google</p>
+      <!-- IF_RATING --><div class="big">__RATING__<small> / 5</small></div>__RATING_STARS__<!-- ENDIF_RATING -->
+      <!-- IF_COUNT --><p style="margin:0"><strong>__REVIEW_COUNT__</strong> avis de clients</p><!-- ENDIF_COUNT -->
+    </div>
+    <!-- ENDIF_SUMMARY -->
+    <div>
+      <div class="rhead" data-reveal><h2>Ce que disent les clients</h2></div>
+      <!-- IF_REVIEWS_LIST -->
+      <div class="rwrap" style="margin-top:2rem">
+        <!-- BEGIN_REVIEWS --><article class="rc" data-reveal>
+          <!-- IF_REVIEW_RATING -->__REVIEW_STARS__<!-- ENDIF_REVIEW_RATING -->
+          <blockquote>« __REVIEW_TEXT__ »</blockquote>
+          <cite>__REVIEW_AUTHOR__</cite><!-- IF_REVIEW_DATE --><span class="d">__REVIEW_DATE__</span><!-- ENDIF_REVIEW_DATE -->
+        </article><!-- END_REVIEWS -->
+      </div>
+      <!-- ENDIF_REVIEWS_LIST -->
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <p class="over">Passez nous voir</p>
+    <h2>Nous trouver</h2>
+    <div class="grid" data-reveal>
+      <!-- IF_PHONE --><div class="card"><h3>Téléphone</h3><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- IF_EMAIL --><p style="margin:1rem 0 0"><a href="mailto:__EMAIL__">__EMAIL__</a></p><!-- ENDIF_EMAIL --></div><!-- ENDIF_PHONE -->
+      <!-- IF_ADDRESS --><div class="card"><h3>Adresse</h3><address>__ADDRESS__</address><!-- IF_MAPS --><p style="margin:1rem 0 0"><a href="__MAPS_URL__" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p><!-- ENDIF_MAPS --></div><!-- ENDIF_ADDRESS -->
+      <!-- IF_HOURS --><div class="card"><h3>Heures</h3><ul class="hours"><!-- BEGIN_HOURS --><li><span>__HOURS_DAY__</span><span>__HOURS_TIME__</span></li><!-- END_HOURS --></ul></div><!-- ENDIF_HOURS -->
+    </div>
+    <!-- IF_MAPS_EMBED --><iframe class="map" src="__MAPS_EMBED_URL__" title="Carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><!-- ENDIF_MAPS_EMBED -->
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <!-- IF_YEAR -->__YEAR__ <!-- ENDIF_YEAR -->__BUSINESS_NAME__<!-- IF_ADDRESS --> · __ADDRESS__<!-- ENDIF_ADDRESS --></span>
+    <span>Aperçu conçu par DigiHunt · <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){var d=document;
+var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
+function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
+if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
+m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
+else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
