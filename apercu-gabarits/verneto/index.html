@@ -1,0 +1,296 @@
+<!doctype html>
+<!-- gabarit: verneto -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Galzen Rallonges Quebec — Salon de coiffure / rallonges à Québec</title>
+<meta name="description" content="Coiffure et rallonges à Québec">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#ebe5df">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{
+  --color-bg:#ebe5df; --color-ink:#1d1424; --color-muted:#574c5a; --color-accent:#ad9e9e;
+  --color-strong:#34144b; --color-accent-ink:#ffffff; --color-cream:#e1d9d2; --color-line:#34144b;
+  --head:"Cabinet Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.65,.05,.25,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 1rem/1.7 var(--head);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:.98;letter-spacing:-.035em;font-weight:800;color:var(--color-strong)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-strong);outline-offset:3px}
+.mono{font:500 .8125rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.wrap{width:min(100% - 2.5rem,1360px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.7rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Bandeau : ligne mono sur lin, filet inférieur */
+.bar{position:sticky;top:0;z-index:60;background:var(--color-bg);border-bottom:1px solid var(--color-strong);padding:.5rem 0;font:500 .75rem/1.4 var(--mono);letter-spacing:.03em;color:var(--color-ink)}
+.bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1.2rem}
+.bar a{color:var(--color-strong);text-underline-offset:3px}
+.bar a:hover{text-decoration-thickness:2px}
+.badge{font:500 .75rem/1.3 var(--mono);color:var(--color-muted);padding:.35rem 0;border-bottom:1px dotted var(--color-accent)}
+
+/* En-tête */
+header.top{border-bottom:1px solid var(--color-strong)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.brand{font:800 1.15rem/1 var(--head);letter-spacing:-.02em;text-decoration:none;color:var(--color-strong);max-width:62%}
+.nav{display:none}
+.nav a,.menu a{font:500 .8125rem var(--mono);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;position:relative;padding:.4rem 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--color-strong);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.burger{font:500 .8125rem var(--mono);text-transform:uppercase;background:var(--color-strong);color:#fff;border:0;min-height:44px;padding:.6rem 1.1rem;cursor:pointer}
+.menu{display:none;border-top:1px solid var(--color-strong)}
+.menu.open{display:block}
+header.top .menu .wrap{display:grid;padding:.5rem 0 1.2rem;min-height:0}
+.menu a{display:block;font-size:.95rem;padding:.9rem 0;border-bottom:1px solid var(--color-accent)}
+.btn{display:inline-flex;align-items:center;gap:.8rem;min-height:50px;padding:.85rem 1.5rem;background:var(--color-strong);color:#fff;font:700 1rem/1 var(--head);letter-spacing:-.01em;text-decoration:none;border:1.5px solid var(--color-strong);position:relative;overflow:hidden;transition:background .35s var(--ease),color .35s var(--ease)}
+.btn:hover{background:transparent;color:var(--color-strong)}
+.btn.ghost{background:transparent;color:var(--color-strong)}
+.btn.ghost:hover{background:var(--color-strong);color:#fff}
+.btn .arr{font-family:var(--mono);transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.head-cta{display:none}
+
+/* Une de magazine */
+.cover{padding:2rem 0 0}
+.cover .meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--color-muted);padding-bottom:.9rem}
+.rule{height:2px;background:var(--color-strong);transform-origin:left;animation:draw 1.1s var(--ease) both}
+.cover h1{font-size:clamp(2.7rem,12.5vw,10.5rem);margin:1.2rem 0 0;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.cover .grid{display:grid;gap:2rem;margin-top:2.2rem}
+.cover .lead{font-size:1.25rem;line-height:1.45;max-width:30rem;margin:0 0 1.6rem}
+.cover .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.cover figure{margin:0;position:relative;overflow:hidden;background:var(--color-cream);aspect-ratio:4/5}
+.cover figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.cover figure:hover img{transform:scale(1.03)}
+.cover figcaption{position:absolute;left:0;bottom:0;background:var(--color-bg);padding:.4rem .8rem;color:var(--color-ink)}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.band{margin-top:3.5rem;background:var(--color-strong);color:#f3ecf6;overflow:hidden}
+.band .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;padding:.9rem 0;justify-content:space-between}
+.band span::before{content:"+ ";color:var(--color-accent)}
+
+section{padding:4.5rem 0}
+.sec-head{display:grid;gap:.8rem;border-top:2px solid var(--color-strong);padding-top:1rem;margin-bottom:2.6rem}
+.sec-head .mono{color:var(--color-muted)}
+.sec-head h2{font-size:clamp(2.2rem,6.5vw,5rem)}
+.js .sec-head{border-top-color:transparent;background:linear-gradient(var(--color-strong),var(--color-strong)) 0 0/0 2px no-repeat;transition:background-size 1s var(--ease)}
+.js .sec-head.in{background-size:100% 2px}
+
+.about .cols{display:grid;gap:2.2rem}
+.about .copy p{font-size:1.1875rem;max-width:38rem}
+.about .copy p:first-child{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.35;font-weight:500;color:var(--color-strong)}
+.rate{background:var(--color-strong);color:#fff;padding:1.8rem;align-self:start}
+.rate .big{font:800 clamp(4.2rem,11vw,7rem)/.9 var(--head);letter-spacing:-.05em}
+.rate .mono{color:#ddd0e3;margin-top:.8rem;display:block}
+.stars::before{content:"★★★★★"}
+.stars{position:relative;display:inline-block;line-height:1;letter-spacing:.14em;color:rgba(255,255,255,.3);font-size:1.15rem}
+.stars-fill{position:absolute;left:0;top:0;width:var(--pct);overflow:hidden;white-space:nowrap;color:#fff}
+.on-light .stars{color:#c3b9b9}.on-light .stars-fill{color:var(--color-strong)}
+
+.services{background:var(--color-cream)}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-strong)}
+.svc li{display:grid;grid-template-columns:3.2rem 1fr;gap:.2rem 1rem;padding:1.5rem 0;border-bottom:1px solid var(--color-strong)}
+.svc .n{font:500 .9rem var(--mono);color:var(--color-muted);padding-top:.55rem;transition:color .4s var(--ease),transform .4s var(--ease)}
+.svc li:hover .n{color:var(--color-strong);transform:translateX(4px)}
+.svc h3{font-size:clamp(1.6rem,4vw,2.8rem)}
+.svc p{grid-column:2;margin:.4rem 0 0;max-width:38rem;color:var(--color-muted)}
+
+.gal .rail{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gal figure{margin:0;overflow:hidden;background:var(--color-cream);aspect-ratio:1}
+.gal figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.note{color:var(--color-muted);margin-top:1rem}
+
+.reviews .rl{display:grid;gap:0;border-top:1px solid var(--color-strong)}
+.rv{padding:1.8rem 0;border-bottom:1px solid var(--color-strong)}
+.rv blockquote{margin:.8rem 0 1rem;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.4;font-weight:500;color:var(--color-strong)}
+.rv .mono{color:var(--color-muted)}
+.rsum{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline;font-size:1.25rem;margin-bottom:2rem}
+
+.contact{background:var(--color-strong);color:#f3ecf6}
+.contact h2,.contact h3{color:#fff}
+.contact .sec-head{border-top-color:#fff}
+.contact .sec-head .mono{color:#ddd0e3}
+.js .contact .sec-head{background-image:linear-gradient(#fff,#fff)}
+.contact .cols{display:grid;gap:2rem}
+.contact h3{font:500 .8125rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#ddd0e3;margin-bottom:.7rem}
+.contact address{font-style:normal;font-size:1.3rem;line-height:1.45}
+.contact a{text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-thickness .25s}
+.contact a:hover{text-decoration-thickness:3px}
+.contact .tel{font:800 clamp(2rem,6vw,3.6rem)/1 var(--head);letter-spacing:-.03em;text-decoration:none;display:inline-block;border-bottom:2px solid var(--color-accent)}
+.contact .btn{background:#fff;color:var(--color-strong);border-color:#fff;margin-top:1.4rem}
+.contact .btn:hover{background:transparent;color:#fff}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.map{width:100%;aspect-ratio:16/9;border:0;margin-top:2rem}
+
+footer{padding:1.6rem 0 2.2rem;font:500 .8125rem/1.6 var(--mono);color:var(--color-ink);border-top:1px solid var(--color-strong)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+footer a{color:var(--color-strong);text-underline-offset:3px}
+
+[data-reveal]{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js [data-reveal]{opacity:0;transform:translateY(14px)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  .nav{display:flex;gap:2rem}
+  .burger,.menu{display:none!important}
+  .head-cta{display:flex;gap:.8rem;align-items:center}
+  header.top .btn{min-height:44px;padding:.6rem 1.2rem;font-size:.95rem}
+  .brand{max-width:none}
+  .cover{padding-top:3rem}
+  .cover .grid{grid-template-columns:5fr 7fr;gap:4rem;align-items:end;margin-top:0}
+  .cover .txt{padding-bottom:1rem;order:1}
+  .cover figure{order:2;aspect-ratio:5/4;margin-right:-2rem}
+  .cover h1{max-width:12ch}
+  section{padding:8rem 0}
+  .sec-head{grid-template-columns:14rem 1fr;align-items:start;gap:2rem}
+  .about .cols{grid-template-columns:7fr 4fr;gap:6rem}
+  .svc li{grid-template-columns:6rem 1fr 1fr;align-items:baseline;padding:2rem 0}
+  .svc p{grid-column:3;grid-row:1;margin:0}
+  .gal .rail{grid-template-columns:repeat(4,1fr)}
+  .gal figure:first-child{grid-column:auto;aspect-ratio:4/5}
+  .gal figure{aspect-ratio:4/5}
+  .reviews .rl{grid-template-columns:1fr 1fr;column-gap:4rem}
+  .contact .cols{grid-template-columns:1.2fr 1fr 1fr;gap:4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal]{opacity:1;transform:none}
+  .js .sec-head{background-size:100% 2px}
+}
+</style>
+<style id="overrides"></style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="bar"><div class="wrap"><span>Aperçu de site conçu par DigiHunt</span><a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt →</a></div></div>
+<div class="badge"><div class="wrap">Aperçu du gabarit Verneto</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#haut">Salon Galzen Rallonges Quebec</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#a-propos">À propos</a>
+      
+      <a href="#avis">Avis</a>
+      <a href="#contact">Nous trouver</a>
+    </nav>
+    <div class="head-cta"><a class="btn" href="tel:+14185766371">Appeler le salon <span class="arr" aria-hidden="true">→</span></a></div>
+    <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" data-menu><div class="wrap">
+    <a href="#a-propos">À propos</a>
+    
+    <a href="#avis">Avis</a>
+    <a href="#contact">Nous trouver</a>
+    <a href="tel:+14185766371">(418) 576-6371</a>
+  </div></div>
+</header>
+
+<main id="contenu">
+<div class="cover" id="haut">
+  <div class="wrap">
+    <div class="meta mono"><span>Salon de coiffure / rallonges · Québec</span><span>Google 4,5 / 5 · 152 avis</span></div>
+    <div class="rule"></div>
+    <h1>Salon Galzen Rallonges Quebec</h1>
+    <div class="grid">
+      <div class="txt">
+        <p class="lead">Un salon dédié à la coiffure et aux rallonges, à Québec. Appelez-nous pour en discuter.</p>
+        <div class="actions">
+          <a class="btn" href="tel:+14185766371">Appeler le salon <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="tel:+14185766371">(418) 576-6371</a>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — Salon Galzen Rallonges Quebec" fetchpriority="high" width="1600" height="1280">
+        <figcaption class="mono">Photo d’illustration</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="band mono"><div class="wrap"><span>Salon de coiffure / rallonges</span><span>Québec</span><span>(418) 576-6371</span></div></div>
+</div>
+
+<section class="about" id="a-propos" data-section="about">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><span class="mono">01 — Le studio</span><h2>Notre salon</h2></div>
+    <div class="cols">
+      <div class="copy" data-reveal><p>Le salon propose des services de coiffure et de rallonges à Québec.</p>
+        <p>Pour toute question sur nos services, appelez-nous directement : nous serons heureux de vous répondre.</p></div>
+      
+      <aside class="rate" data-reveal aria-label="Note Google">
+        <div class="big">4,5</div><span class="stars" role="img" aria-label="Note : 4,5 sur 5"><span class="stars-fill" aria-hidden="true" style="--pct:90%">★★★★★</span></span>
+        <span class="mono">152 avis Google</span>
+      </aside>
+      
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-label="Photos">
+  
+  <div class="wrap">
+    <div class="rail" data-reveal>
+      <figure><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — Salon Galzen Rallonges Quebec" loading="lazy" width="800" height="800"></figure><figure><img src="https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — Salon Galzen Rallonges Quebec" loading="lazy" width="800" height="800"></figure><figure><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — Salon Galzen Rallonges Quebec" loading="lazy" width="800" height="800"></figure><figure><img src="https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — Salon Galzen Rallonges Quebec" loading="lazy" width="800" height="800"></figure>
+    </div>
+    <p class="note mono">Photos d’illustration</p>
+  </div>
+  
+</section>
+
+<section class="reviews on-light" id="avis" data-section="reviews">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><span class="mono">03 — Avis</span><h2>Ce que disent les clients</h2></div>
+    <div class="rsum" data-reveal><span><strong>4,5 / 5</strong> sur Google</span><span class="stars" role="img" aria-label="Note : 4,5 sur 5"><span class="stars-fill" aria-hidden="true" style="--pct:90%">★★★★★</span></span><span class="mono">152 avis</span></div>
+    
+  </div>
+</section>
+
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><span class="mono">04 — Contact</span><h2>Nous trouver</h2></div>
+    <div class="cols" data-reveal>
+      <div><h3>Téléphone</h3><a class="tel" href="tel:+14185766371">(418) 576-6371</a><br><a class="btn" href="tel:+14185766371">Appeler le salon <span class="arr" aria-hidden="true">→</span></a></div>
+      <div><h3>Adresse</h3><address>1865 Wilfrid-Hamel Blvd, Québec, QC G1N 4R7</address><p style="margin-top:1rem"><a href="https://www.google.com/maps/search/?api=1&amp;query=1865%20Wilfrid-Hamel%20Blvd%2C%20Qu%C3%A9bec%20City%2C%20Quebec%20G1N%204R7" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p></div>
+      
+    </div>
+    
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Salon Galzen Rallonges Quebec — 1865 Wilfrid-Hamel Blvd, Québec, QC G1N 4R7</span>
+    <span>Aperçu conçu par DigiHunt — <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){var d=document;
+var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
+function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
+if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
+m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
+else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
