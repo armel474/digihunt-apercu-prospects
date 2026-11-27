@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- gabarit: laca -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__PAGE_TITLE__</title>
+<meta name="description" content="__META_DESCRIPTION__">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#7c1828">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{
+  --color-bg:#f7f1e5; --color-paper:#f7f1e5; --color-ink:#261922; --color-muted:#5f4f4b; --color-accent:#7c1828;
+  --color-accent-ink:#f7f1e5; --color-cream:#efe6d4; --color-line:#6c5b58;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --brico:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.4,.1,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 1rem/1.75 var(--body);-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+img{display:block;max-width:100%}
+p{margin:0 0 1.1em}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+.wrap{width:min(100% - 2.8rem,1240px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.7rem 1rem;z-index:300}
+.skip:focus{left:0}
+.cap{font:600 .78rem/1.4 var(--brico);letter-spacing:.18em;text-transform:uppercase}
+
+/* Bandeau : bande laque centrée */
+.bar{position:sticky;top:0;z-index:100;background:var(--color-accent);color:var(--color-accent-ink);text-align:center;padding:.45rem 0;font:500 .8125rem/1.45 var(--brico);letter-spacing:.04em}
+.bar a{color:var(--color-accent-ink);text-underline-offset:3px;margin-left:.5rem;white-space:nowrap}
+.bar a:hover{text-decoration-style:double}
+.badge{text-align:center;color:var(--color-muted);font:500 .75rem/1.3 var(--brico);letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1rem;border-bottom:1px solid rgba(108,91,88,.35)}
+
+/* En-tête centré façon masthead */
+header.mast{padding:1rem 0;border-bottom:1px solid var(--color-line)}
+header.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:400 1.7rem/1 var(--serif);text-decoration:none;max-width:70%}
+.nav{display:none}
+.nav a,.menu a{font:600 .78rem var(--brico);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:4px;transition:background-size .5s var(--ease)}
+.nav a:hover,.menu a:hover{background-size:100% 1px}
+.burger{font:600 .78rem var(--brico);letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--color-ink);color:var(--color-ink);min-height:44px;padding:.5rem 1rem;cursor:pointer}
+.menu{display:none;border-top:1px solid var(--color-line);background:var(--color-bg)}
+.menu.open{display:block}
+header.mast .menu .wrap{display:grid;padding:.4rem 0 1.2rem}
+.menu a{display:block;padding:1rem 0;background:none;border-bottom:1px solid rgba(108,91,88,.35);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:50px;padding:.9rem 1.8rem;background:var(--color-accent);color:var(--color-accent-ink);border:1px solid var(--color-accent);font:600 .8rem/1 var(--brico);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .5s var(--ease),color .5s var(--ease),letter-spacing .5s var(--ease)}
+.btn:hover{background:var(--color-ink);border-color:var(--color-ink);letter-spacing:.2em}
+.btn.line{background:transparent;color:var(--color-ink);border-color:var(--color-ink)}
+.btn.line:hover{background:var(--color-ink);color:var(--color-paper)}
+.head-cta{display:none}
+
+/* Hero : page de revue */
+.hero{padding:2.5rem 0 3.5rem}
+.hero .grid{display:grid;gap:2.2rem}
+.issue{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;color:var(--color-muted);border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line);padding:.7rem 0;margin-bottom:2rem}
+.hero h1{font-size:clamp(3.3rem,15vw,9.5rem);text-wrap:balance;overflow-wrap:break-word;animation:paper 1.2s var(--ease) both}
+.hero h1 + .sub{font:italic 400 clamp(1.5rem,3.4vw,2.2rem)/1.2 var(--serif);color:var(--color-accent);margin:1.4rem 0 2rem;max-width:26rem;animation:paper 1.2s .25s var(--ease) both}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.plate{position:relative;margin:0 0 1.2rem .9rem}
+.plate::before{content:"";position:absolute;inset:-.9rem .9rem .9rem -.9rem;border:1px solid var(--color-accent);z-index:0}
+.plate .ph{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/5;background:var(--color-cream)}
+.plate img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.plate:hover img{transform:scale(1.035)}
+.colophon{margin-top:1.4rem;color:var(--color-muted);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem}
+@keyframes paper{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+section{padding:4.5rem 0}
+.kicker{display:flex;align-items:center;gap:1rem;color:var(--color-accent);margin-bottom:1.6rem}
+.kicker::after{content:"";height:1px;flex:1;background:var(--color-line);opacity:.5}
+h2{font-size:clamp(2.4rem,7vw,5.2rem)}
+h2 em{color:var(--color-accent)}
+
+.about .col{max-width:46rem;margin-inline:auto}
+.about h2{margin-bottom:1.8rem}
+.about .col p{font-size:1.125rem}
+.about .col p:first-of-type::first-letter{font:400 4.6rem/.8 var(--serif);float:left;padding:.4rem .6rem 0 0;color:var(--color-accent)}
+.note-g{margin:2.4rem auto 0;max-width:46rem;border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line);padding:1.4rem 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.6rem}
+.note-g .big{font:400 4rem/1 var(--serif);color:var(--color-accent)}
+.note-g .big i{font-size:.45em;color:var(--color-muted)}
+.stars::before{content:"★★★★★"}
+.stars{position:relative;display:inline-block;line-height:1;letter-spacing:.14em;color:#cbbfae;font-size:1.1rem}
+.stars-fill{position:absolute;left:0;top:0;width:var(--pct);overflow:hidden;white-space:nowrap;color:var(--color-accent)}
+
+.look{background:var(--color-cream)}
+.look .sheet{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.look figure{margin:0}
+.look .ph{overflow:hidden;background:var(--color-bg);aspect-ratio:3/4}
+.look img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.look figure:hover img{transform:scale(1.04)}
+.look figcaption{font:600 .7rem/1 var(--brico);letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted);padding-top:.7rem}
+.look figure:nth-child(n+3){display:none}
+.look .pn{color:var(--color-muted);margin-top:1.2rem}
+
+.edit{list-style:none;margin:2.2rem 0 0;padding:0;border-top:1px solid var(--color-ink)}
+.edit li{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem .6rem;padding:1.5rem 0;border-bottom:1px solid var(--color-line)}
+.edit .n{font:600 .78rem var(--brico);letter-spacing:.12em;color:var(--color-accent);padding-top:.7rem}
+.edit h3{font-size:clamp(1.9rem,4.6vw,3.2rem);transition:font-style .3s,color .5s var(--ease),transform .5s var(--ease)}
+.edit li:hover h3{font-style:italic;color:var(--color-accent);transform:translateX(.4rem)}
+.edit p{grid-column:2;margin:.3rem 0 0;color:var(--color-muted);max-width:36rem}
+
+.reviews{background:var(--color-accent);color:var(--color-paper)}
+.reviews .kicker{color:var(--color-paper)}
+.reviews .kicker::after{background:var(--color-paper)}
+.reviews h2 em{color:var(--color-paper)}
+.reviews .stars{color:rgba(247,241,229,.4)}
+.reviews .stars-fill{color:var(--color-paper)}
+.rtop{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;margin-top:1.6rem;font-size:1.1rem}
+.rtop .big{font:400 3.4rem/1 var(--serif)}
+.rq{display:grid;gap:2rem;margin-top:2.6rem}
+.rq blockquote{margin:.7rem 0 1rem;font:italic 400 clamp(1.5rem,3vw,2.1rem)/1.2 var(--serif)}
+.rq article{border-top:1px solid rgba(247,241,229,.55);padding-top:1.2rem}
+.rq .cap{font-size:.72rem}
+
+.cta{padding:5rem 0;text-align:center}
+.cta h2{max-width:14ch;margin:0 auto 2rem;text-wrap:balance}
+
+.contact{background:var(--color-ink);color:var(--color-paper)}
+.contact .kicker{color:#e9b8c0}
+.contact .kicker::after{background:var(--color-paper)}
+.contact h2 em{color:#e9b8c0}
+.contact .cols{display:grid;gap:2.2rem;margin-top:2.2rem}
+.contact h3{font:600 .75rem var(--brico);letter-spacing:.18em;text-transform:uppercase;color:#d9c9c0;margin-bottom:.8rem}
+.contact address{font:400 1.7rem/1.2 var(--serif);font-style:normal}
+.contact .tel{font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--serif);text-decoration:none;border-bottom:1px solid #e9b8c0}
+.contact a{text-underline-offset:4px;transition:color .4s}
+.contact a:hover{color:#e9b8c0}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(247,241,229,.3)}
+.map{width:100%;aspect-ratio:16/9;border:0;margin-top:2rem;filter:sepia(.4)}
+
+footer{background:var(--color-ink);color:#e6dccf;padding:1.4rem 0 2.2rem;border-top:1px solid rgba(247,241,229,.25);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+footer a{color:#fff;text-underline-offset:3px}
+
+[data-reveal]{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js [data-reveal]{opacity:0;transform:translateY(10px)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  header.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+  .nav{display:flex;gap:1.8rem}
+  .brand{font-size:2.2rem;text-align:center;max-width:none;grid-column:2}
+  .burger,.menu{display:none!important}
+  .head-cta{display:flex;justify-content:flex-end}
+  header.mast .btn{min-height:44px;padding:.65rem 1.3rem}
+  .hero{padding:4rem 0 6rem}
+  .hero .grid{grid-template-columns:7fr 5fr;gap:5rem;align-items:center}
+  .plate{margin-right:.9rem}
+  section{padding:8rem 0}
+  .look .sheet{grid-template-columns:repeat(4,1fr);gap:1.6rem}
+  .look figure:nth-child(n+3){display:block}
+  .look figure:nth-child(even){margin-top:4rem}
+  .edit li{grid-template-columns:4rem 1fr 1fr;align-items:baseline;padding:2rem 0}
+  .edit p{grid-column:3;grid-row:1;margin:0}
+  .rq{grid-template-columns:repeat(3,1fr);gap:3rem}
+  .contact .cols{grid-template-columns:1.3fr 1fr 1fr;gap:4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+</style>
+<style id="overrides">__COLOR_OVERRIDES__</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="bar">Aperçu de site conçu par DigiHunt <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></div>
+<!-- IF_PREVIEW_BADGE --><div class="badge">__PREVIEW_BADGE__</div><!-- ENDIF_PREVIEW_BADGE -->
+
+<header class="mast">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <!-- IF_NAV_ABOUT --><a href="#a-propos">À propos</a><!-- ENDIF_NAV_ABOUT -->
+      <!-- IF_NAV_SERVICES --><a href="#services">Services</a><!-- ENDIF_NAV_SERVICES -->
+      <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
+      <!-- IF_NAV_CONTACT --><a href="#contact">Nous trouver</a><!-- ENDIF_NAV_CONTACT -->
+    </nav>
+    <a class="brand" href="#haut">__BUSINESS_NAME__</a>
+    <div class="head-cta"><!-- IF_CTA_PRIMARY --><a class="btn" href="__CTA_HREF__">Réserver une visite</a><!-- ENDIF_CTA_PRIMARY --></div>
+    <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" data-menu><div class="wrap">
+    <!-- IF_NAV_ABOUT --><a href="#a-propos">À propos</a><!-- ENDIF_NAV_ABOUT -->
+    <!-- IF_NAV_SERVICES --><a href="#services">Services</a><!-- ENDIF_NAV_SERVICES -->
+    <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
+    <!-- IF_NAV_CONTACT --><a href="#contact">Nous trouver</a><!-- ENDIF_NAV_CONTACT -->
+    <!-- IF_PHONE --><a href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- ENDIF_PHONE -->
+  </div></div>
+</header>
+
+<main id="contenu">
+<div class="hero" id="haut">
+  <div class="wrap">
+    <div class="issue cap"><!-- IF_EYEBROW --><span>__EYEBROW__</span><!-- ENDIF_EYEBROW --><!-- IF_RATING --><span>Note Google __RATING__ / 5</span><!-- ENDIF_RATING --></div>
+    <div class="grid">
+      <div>
+        <h1>__HERO_TITLE__</h1>
+        <!-- IF_HERO_SUB --><p class="sub">__HERO_SUBTITLE__</p><!-- ENDIF_HERO_SUB -->
+        <div class="actions">
+          <!-- IF_CTA_PRIMARY --><a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a><!-- ENDIF_CTA_PRIMARY -->
+          <!-- IF_PHONE --><a class="btn line" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- ENDIF_PHONE -->
+        </div>
+      </div>
+      <div>
+        <figure class="plate" style="margin-bottom:0">
+          <div class="ph"><img src="__HERO_IMAGE__" alt="__HERO_ALT__" fetchpriority="high" width="1200" height="1500"></div>
+        </figure>
+        <p class="colophon cap" style="font-size:.7rem"><!-- IF_CITY --><span>__CITY__</span><!-- ENDIF_CITY --><!-- IF_HERO_ILLUSTRATION --><span>Photo d’illustration</span><!-- ENDIF_HERO_ILLUSTRATION --></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="a-propos" data-section="about">
+  <div class="wrap">
+    <div class="col" data-reveal>
+      <p class="kicker cap">Éditorial</p>
+      <h2>__ABOUT_TITLE__</h2>
+      __ABOUT_PARAGRAPHS__
+    </div>
+    <!-- IF_SUMMARY -->
+    <div class="note-g" data-reveal aria-label="Note Google">
+      <!-- IF_RATING --><span class="big">__RATING__<i> / 5</i></span>__RATING_STARS__<!-- ENDIF_RATING -->
+      <!-- IF_COUNT --><span class="cap" style="color:var(--color-muted)">__REVIEW_COUNT__ avis Google</span><!-- ENDIF_COUNT -->
+    </div>
+    <!-- ENDIF_SUMMARY -->
+  </div>
+</section>
+
+<section class="look" aria-label="Photos">
+  <!-- IF_GALLERY -->
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>Lookbook</p>
+    <div class="sheet" data-reveal>
+      <!-- BEGIN_GALLERY --><figure><div class="ph"><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" loading="lazy" width="900" height="1200"></div></figure><!-- END_GALLERY -->
+    </div>
+    <!-- IF_GALLERY_ILLUSTRATION --><p class="pn cap">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
+  </div>
+  <!-- ENDIF_GALLERY -->
+</section>
+
+<section class="services" id="services" data-section="services">
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>La carte</p>
+    <h2 data-reveal>Nos <em>services</em></h2>
+    <ul class="edit">
+      <!-- BEGIN_SERVICES --><li data-reveal><span class="n">__SERVICE_INDEX__</span><h3>__SERVICE_NAME__</h3><!-- IF_SERVICE_DESC --><p>__SERVICE_DESCRIPTION__</p><!-- ENDIF_SERVICE_DESC --></li><!-- END_SERVICES -->
+    </ul>
+  </div>
+</section>
+
+<section class="reviews" id="avis" data-section="reviews">
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>Avis</p>
+    <h2 data-reveal>Ce que disent <em>les clients</em></h2>
+    <!-- IF_SUMMARY --><div class="rtop" data-reveal><!-- IF_RATING --><span class="big">__RATING__</span>__RATING_STARS__<!-- ENDIF_RATING --><!-- IF_COUNT --><span><!-- IF_RATING -->sur 5 · <!-- ENDIF_RATING -->__REVIEW_COUNT__ avis Google</span><!-- ENDIF_COUNT --></div><!-- ENDIF_SUMMARY -->
+    <!-- IF_REVIEWS_LIST -->
+    <div class="rq">
+      <!-- BEGIN_REVIEWS --><article data-reveal>
+        <!-- IF_REVIEW_RATING -->__REVIEW_STARS__<!-- ENDIF_REVIEW_RATING -->
+        <blockquote>« __REVIEW_TEXT__ »</blockquote>
+        <span class="cap">__REVIEW_AUTHOR__<!-- IF_REVIEW_DATE --> · __REVIEW_DATE__<!-- ENDIF_REVIEW_DATE --></span>
+      </article><!-- END_REVIEWS -->
+    </div>
+    <!-- ENDIF_REVIEWS_LIST -->
+  </div>
+</section>
+
+<section class="cta" data-section="cta">
+  <div class="wrap" data-reveal>
+    <h2>Une question ? <em>Écrivez-nous</em> ou appelez.</h2>
+    <a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>Colophon</p>
+    <h2 data-reveal>Nous <em>trouver</em></h2>
+    <div class="cols" data-reveal>
+      <!-- IF_PHONE --><div><h3>Téléphone</h3><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- IF_EMAIL --><p style="margin-top:1rem"><a href="mailto:__EMAIL__">__EMAIL__</a></p><!-- ENDIF_EMAIL --></div><!-- ENDIF_PHONE -->
+      <!-- IF_ADDRESS --><div><h3>Adresse</h3><address>__ADDRESS__</address><!-- IF_MAPS --><p style="margin-top:1rem"><a href="__MAPS_URL__" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p><!-- ENDIF_MAPS --></div><!-- ENDIF_ADDRESS -->
+      <!-- IF_HOURS --><div><h3>Heures</h3><ul class="hours"><!-- BEGIN_HOURS --><li><span>__HOURS_DAY__</span><span>__HOURS_TIME__</span></li><!-- END_HOURS --></ul></div><!-- ENDIF_HOURS -->
+    </div>
+    <!-- IF_MAPS_EMBED --><iframe class="map" src="__MAPS_EMBED_URL__" title="Carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><!-- ENDIF_MAPS_EMBED -->
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <!-- IF_YEAR -->__YEAR__ <!-- ENDIF_YEAR -->__BUSINESS_NAME__<!-- IF_ADDRESS --> · __ADDRESS__<!-- ENDIF_ADDRESS --></span>
+    <span>Aperçu conçu par DigiHunt · <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){var d=document;
+var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
+function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
+if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
+m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
+else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
