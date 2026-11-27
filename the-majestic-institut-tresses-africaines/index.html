@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- gabarit: lushy -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Majestic Institut • Tresses Africaines — Salon de beauté / tresses africaines à Québec</title>
+<meta name="description" content="Salon de beauté / tresses africaines à Québec">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{
+  --color-bg:#fbfbf9; --color-ink:#111111; --color-muted:#4d4d49; --color-accent:#93c96f;
+  --color-accent-ink:#111111; --color-cream:#f0f0eb; --color-line:#d6d6cf;
+  --display:"Cal Sans","Satoshi","Inter",system-ui,sans-serif;
+  --ui:"Satoshi","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.02}
+:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;box-shadow:0 0 0 6px var(--color-accent)}
+.wrap{width:min(100% - 2.5rem,1280px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#111;padding:.7rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Bandeau DigiHunt */
+.bar{position:sticky;top:0;z-index:60;background:#111;color:#f4f4ef;font:500 .8125rem/1.4 var(--ui);padding:.5rem 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:.15rem 1rem;justify-content:space-between;align-items:center}
+.bar a{color:var(--color-accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-thickness .2s var(--ease)}
+.bar a:hover{text-decoration-thickness:2px}
+.badge{background:var(--color-cream);color:var(--color-muted);font:500 .75rem/1.3 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:.4rem 0;border-bottom:1px solid var(--color-line)}
+
+/* En-tête */
+.head{background:var(--color-bg);border-bottom:1px solid var(--color-line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.brand{font:700 1.05rem/1.1 var(--ui);text-decoration:none;max-width:60%;letter-spacing:-.01em}
+.nav{display:none}
+.nav a,.menu a{font:500 .95rem var(--ui);text-decoration:none;background:linear-gradient(var(--color-accent),var(--color-accent)) 0 100%/0 3px no-repeat;padding-bottom:3px;transition:background-size .3s var(--ease)}
+.nav a:hover,.menu a:hover{background-size:100% 3px}
+.burger{font:700 .9rem var(--ui);background:none;border:1px solid var(--color-ink);color:var(--color-ink);padding:.6rem 1rem;min-height:44px;cursor:pointer;border-radius:999px}
+.menu{display:none;border-top:1px solid var(--color-line);padding:.5rem 0 1.4rem}
+.menu.open{display:block}
+.menu .wrap{display:grid;gap:.2rem}
+.menu a{display:block;padding:.8rem 0;font-size:1.25rem;background:none;border-bottom:1px solid var(--color-line)}
+.head-cta{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.6rem;border-radius:999px;background:var(--color-accent);color:var(--color-accent-ink);font:700 1rem/1 var(--ui);text-decoration:none;border:2px solid var(--color-accent);transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.btn:hover{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-accent)}
+.btn.on-dark:hover{background:transparent;border-color:var(--color-accent);color:var(--color-accent)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* Hero plein cadre */
+.hero{position:relative;min-height:min(86svh,860px);display:flex;align-items:flex-end;color:#fff;background:#111;isolation:isolate;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:slow 14s var(--ease) both}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,17,17,.55) 0%,rgba(17,17,17,.62) 45%,rgba(17,17,17,.88) 100%)}
+.hero .wrap{padding:6rem 0 2.5rem}
+.eyebrow{font:500 .85rem/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;margin:0 0 1.2rem;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:2.5rem;height:2px;background:var(--color-accent)}
+.hero h1{font-size:clamp(2.6rem,9.5vw,7.4rem);max-width:15ch;text-wrap:balance;overflow-wrap:break-word}
+.hero .sub{max-width:34rem;font-size:1.125rem;margin:1.6rem 0 2rem;color:#f4f4ef}
+.hero .row{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
+.hero .tel{font:700 1.05rem var(--ui);text-underline-offset:5px;text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
+.hero .tel:hover{color:var(--color-accent)}
+.illus{font:400 .8125rem/1.4 var(--body);opacity:.85;margin:1.6rem 0 0}
+@keyframes slow{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* Sections */
+section{padding:4.5rem 0}
+.label{font:700 .8rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;margin:0 0 1.6rem;display:flex;gap:.7rem;align-items:center}
+.label::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--color-accent)}
+h2{font-size:clamp(2rem,5.4vw,4rem)}
+
+.intro .grid{display:grid;gap:2.5rem}
+.intro .text p{font-size:1.1875rem;max-width:36rem;color:var(--color-muted)}
+.intro .text p:first-child{color:var(--color-ink);font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.4}
+.score{border-top:2px solid var(--color-ink);padding-top:1.2rem}
+.score .num{font:400 clamp(4.5rem,13vw,9rem)/.9 var(--display);letter-spacing:-.04em}
+.score .num small{font-size:.3em;color:var(--color-muted);letter-spacing:0;margin-left:.2em}
+.score p{margin:.9rem 0 0;color:var(--color-muted)}
+.score strong{color:var(--color-ink)}
+.stars::before{content:"★★★★★"}
+.stars{position:relative;display:inline-block;line-height:1;letter-spacing:.12em;color:#c9c9c2;font-size:1.2rem}
+.stars-fill{position:absolute;left:0;top:0;width:var(--pct);overflow:hidden;white-space:nowrap;color:var(--color-ink)}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:3rem}
+.strip figure{margin:0;overflow:hidden;background:var(--color-cream);aspect-ratio:3/4}
+.strip figure:nth-child(n+3){display:none}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.strip figure:hover img{transform:scale(1.04)}
+
+.services{background:var(--color-ink);color:#f4f4ef}
+.services .label::before{background:var(--color-accent)}
+.slist{list-style:none;margin:2.5rem 0 0;padding:0;border-top:1px solid #3a3a37}
+.slist li{display:grid;grid-template-columns:3rem 1fr;gap:.4rem 1rem;padding:1.6rem 0;border-bottom:1px solid #3a3a37;transition:padding-left .3s var(--ease)}
+.slist li:hover{padding-left:.6rem}
+.slist .n{font:500 .9rem var(--ui);color:var(--color-accent);padding-top:.5rem}
+.slist h3{font-size:clamp(1.5rem,3.5vw,2.4rem);transition:color .25s var(--ease)}
+.slist li:hover h3{color:var(--color-accent)}
+.slist p{grid-column:2;margin:0;color:#c8c8c1;max-width:40rem}
+
+.reviews{background:var(--color-cream)}
+.rlist{display:grid;gap:1.2rem;margin-top:2rem}
+.rcard{background:var(--color-bg);padding:1.6rem;border-top:3px solid var(--color-accent)}
+.rcard blockquote{margin:1rem 0;font-size:1.0625rem}
+.rcard cite{font:700 .95rem var(--ui);font-style:normal}
+.rcard .d{color:var(--color-muted);font-size:.9rem;margin-left:.5rem}
+.rsum{font-size:1.125rem;color:var(--color-muted);margin:1rem 0 0}
+
+.cta{background:var(--color-accent);color:var(--color-accent-ink);padding:4rem 0}
+.cta .wrap{display:grid;gap:1.8rem}
+.cta h2{font-size:clamp(2.2rem,7vw,5.5rem);max-width:14ch}
+.cta .btn{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-accent);justify-self:start}
+.cta .btn:hover{background:transparent;color:var(--color-ink)}
+
+.contact .cols{display:grid;gap:2.2rem;margin-top:1rem}
+.contact h3{font:700 .8rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.8rem;color:var(--color-muted)}
+.contact address{font-style:normal;font-size:1.2rem;line-height:1.5}
+.contact a{text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--color-accent);transition:background .2s}
+.contact a:hover{background:var(--color-accent)}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--color-line)}
+.map{width:100%;aspect-ratio:4/3;border:0;margin-top:2rem;filter:grayscale(1)}
+
+footer{border-top:1px solid var(--color-line);padding:2rem 0 2.5rem;font-size:.95rem;color:var(--color-muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+footer a{color:var(--color-ink);text-underline-offset:3px;text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
+footer a:hover{background:var(--color-accent)}
+
+[data-reveal]{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js [data-reveal]{opacity:0;transform:translateY(18px)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  .nav{display:flex;gap:2rem}
+  .burger,.menu{display:none!important}
+  .head-cta{display:flex;align-items:center;gap:1.4rem}
+  .head-cta .t{font:700 .95rem var(--ui);text-decoration:none}
+  .head-cta .t:hover{color:var(--color-muted)}
+  .head .btn{min-height:44px;padding:.65rem 1.3rem;font-size:.95rem}
+  .brand{max-width:none}
+  section{padding:7rem 0}
+  .hero .wrap{padding-bottom:4rem}
+  .intro .grid{grid-template-columns:1.5fr 1fr;gap:6rem;align-items:start}
+  .strip{grid-template-columns:1.4fr 1fr 1fr;gap:1.2rem}
+  .strip figure:nth-child(n+3){display:block}
+  .strip figure:nth-child(4){display:none}
+  .strip figure:nth-child(1){aspect-ratio:4/5}
+  .strip figure:nth-child(2){margin-top:4rem}
+  .slist li{grid-template-columns:5rem 1fr 1fr;align-items:baseline;padding:2.2rem 0}
+  .slist p{grid-column:3;grid-row:1}
+  .rlist{grid-template-columns:repeat(3,1fr)}
+  .cta .wrap{grid-template-columns:1fr auto;align-items:end}
+  .contact .cols{grid-template-columns:1.2fr 1fr 1fr;gap:4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+/* Bandeau CTA DigiHunt (fixe, bas d'écran) */
+body{padding-bottom:var(--dh-h,120px)}
+html.dh-off body{padding-bottom:0}
+html.dh-off .dh-cta{display:none}
+.dh-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#111;color:#f4f4ef;font:500 .9375rem/1.45 var(--ui);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.dh-cta .dh-in{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;padding:.9rem 3.5rem .9rem 1.2rem;position:relative;max-width:1280px;margin:0 auto}
+.dh-cta p{margin:0}
+.dh-cta .dh-act{display:flex;align-items:center;gap:.6rem}
+.dh-cta .dh-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.3rem;background:var(--color-accent);color:#111;border:2px solid var(--color-accent);border-radius:999px;font:700 .9375rem/1.2 var(--ui);text-decoration:none;text-align:center;transition:background .25s,transform .25s}
+.dh-cta .dh-go:hover{background:#fff}
+.dh-cta .dh-go:focus-visible,.dh-cta .dh-x:focus-visible{outline:3px solid #f4f4ef;outline-offset:3px}
+.dh-cta .dh-x{position:absolute;top:.35rem;right:.5rem;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#f4f4ef;border:0;border-radius:999px;font:400 1.75rem/1 Arial,sans-serif;cursor:pointer;opacity:.85}
+.dh-cta .dh-x:hover{opacity:1;background:rgba(255,255,255,.14)}
+@media (min-width:860px){
+  .dh-cta .dh-in{flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 1.5rem}
+  .dh-cta .dh-act{flex:none}
+  .dh-cta .dh-x{position:static;flex:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .5s ease-out both}
+  @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+</style>
+<style id="overrides"></style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="bar"><div class="wrap"><span>Aperçu de site conçu par DigiHunt</span><a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Voir l’audit DigiHunt →</a></div></div>
+
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#top">The Majestic Institut • Tresses Africaines</a>
+    <nav class="nav" aria-label="Navigation principale">
+      
+      
+      
+      <a href="#contact">Nous trouver</a>
+    </nav>
+    <div class="head-cta">
+      <a class="t" href="tel:+15819887680">(581) 988-7680</a>
+      <a class="btn" href="tel:+15819887680">Appeler le salon</a>
+    </div>
+    <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" data-menu>
+    <div class="wrap">
+      
+      
+      
+      <a href="#contact">Nous trouver</a>
+      <a href="tel:+15819887680">(581) 988-7680</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<div id="top" class="hero">
+  <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — The Majestic Institut • Tresses Africaines" fetchpriority="high" width="1600" height="1066">
+  <div class="wrap">
+    <p class="eyebrow">Salon de beauté / tresses africaines · Québec</p>
+    <h1>The Majestic Institut • Tresses Africaines</h1>
+    <p class="sub">Salon de beauté / tresses africaines à Québec</p>
+    <div class="row">
+      <a class="btn on-dark" href="tel:+15819887680">Appeler le salon <span class="arr" aria-hidden="true">→</span></a>
+      <a class="tel" href="tel:+15819887680">(581) 988-7680</a>
+    </div>
+    <p class="illus">Photo d’illustration</p>
+  </div>
+</div>
+
+<section class="cta" data-section="cta">
+  <div class="wrap">
+    <h2 data-reveal>Une question ? Parlons-en.</h2>
+    <a class="btn" href="tel:+15819887680">Appeler le salon <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <h2 data-reveal>Nous trouver</h2>
+    <div class="cols" data-reveal>
+      <div><h3>Adresse</h3><address>2900 Chem. des Quatre-Bourgeois Local 306, Québec, QC G1V 1Y4</address></div>
+      <div><h3>Téléphone</h3><p style="font-size:1.2rem"><a href="tel:+15819887680">(581) 988-7680</a></p></div>
+      
+    </div>
+    
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Majestic Institut • Tresses Africaines · 2900 Chem. des Quatre-Bourgeois Local 306, Québec, QC G1V 1Y4</span>
+    <span>Aperçu conçu par DigiHunt · <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></span>
+  </div>
+</footer>
+
+<div class="dh-cta" role="region" aria-label="Proposition DigiHunt" data-dh-cta>
+  <div class="dh-in">
+    <p>Aperçu conçu pour The Majestic Institut • Tresses Africaines par DigiHunt — on le met en ligne pour vous en quelques jours</p>
+    <div class="dh-act">
+      <a class="dh-go" href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Réserver un appel découverte</a>
+      <button class="dh-x" type="button" aria-label="Fermer le bandeau DigiHunt" data-dh-close>×</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){var K='digihunt-cta-dismissed',h=document.documentElement,b=document.querySelector('[data-dh-cta]'),s;
+function ok(){try{return sessionStorage.getItem(K)}catch(e){return null}}
+if(!b)return;
+if(ok()){h.classList.add('dh-off');return;}
+function fit(){h.style.setProperty('--dh-h',b.offsetHeight+'px');}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+if('ResizeObserver' in window){new ResizeObserver(fit).observe(b);}
+b.querySelector('[data-dh-close]').addEventListener('click',function(){
+h.classList.add('dh-off');h.style.removeProperty('--dh-h');
+try{sessionStorage.setItem(K,'1')}catch(e){}
+});})();
+</script>
+<script>
+(function(){var d=document;
+var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
+function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
+if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
+m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
+else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
