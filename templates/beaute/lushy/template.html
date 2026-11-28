@@ -227,7 +227,7 @@ html.dh-off .dh-cta{display:none}
 
 <main id="contenu">
 <div id="top" class="hero">
-  <img src="__HERO_IMAGE__" alt="__HERO_ALT__" fetchpriority="high" width="1600" height="1066">
+  <img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';" fetchpriority="high" width="1600" height="1066">
   <div class="wrap">
     <!-- IF_EYEBROW --><p class="eyebrow">__EYEBROW__</p><!-- ENDIF_EYEBROW -->
     <h1>__HERO_TITLE__</h1>
@@ -257,7 +257,7 @@ html.dh-off .dh-cta{display:none}
     </div>
     <!-- IF_GALLERY -->
     <div class="strip" data-reveal>
-      <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" loading="lazy" width="800" height="1000"></figure><!-- END_GALLERY -->
+      <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="1000"></figure><!-- END_GALLERY -->
     </div>
     <!-- IF_GALLERY_ILLUSTRATION --><p class="illus" style="color:var(--color-muted)">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
     <!-- ENDIF_GALLERY -->
