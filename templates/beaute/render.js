@@ -5,26 +5,21 @@
  *   const html = renderDemo($json.data, $json.templateHtml);
  */
 
-const U = (id) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=1600&q=80';
-
-// Banques de secours par SOUS-NICHE du prospect (URLs vérifiées, ne pas en ajouter d'autres).
+// Banque IA locale (WebP servis par le site) par SOUS-NICHE : hero, g1, g2, g3, g4.
+const asset = (niche, file) => '/assets/fallback/' + niche + '/' + file;
+const bankFor = (niche) => [
+  asset(niche, 'hero.webp'),
+  asset(niche, 'g1.webp'),
+  asset(niche, 'g2.webp'),
+  asset(niche, 'g3.webp'),
+  asset(niche, 'g4.webp')
+];
 const FALLBACKS_BY_NICHE = {
-  coiffure: [
-    U('1560066984-138dadb4c035'), U('1562322140-8baeececf3df'), U('1522336572468-97b06e8ef143'),
-    U('1519699047748-de8e457a634e'), U('1522338140262-f46f5913618a')
-  ],
-  ongles: [
-    U('1604654894610-df63bc536371'), U('1519014816548-bf5fe059798b'), U('1632345031435-8727f6897d53'),
-    U('1610992015732-2449b76344bc'), U('1522337660859-02fbefca4702')
-  ],
-  soins: [
-    U('1516975080664-ed2fc6a32937'), U('1540555700478-4be289fbecef'), U('1570172619644-dfd03ed5d881'),
-    U('1560750588-73207b1ef5b8'), U('1515377905703-c4788e51af15')
-  ],
-  multi: [
-    U('1560066984-138dadb4c035'), U('1522337360788-8b13dee7a37e'), U('1604654894610-df63bc536371'),
-    U('1487412947147-5cebf100ffc2'), U('1540555700478-4be289fbecef')
-  ]
+  cils: bankFor('cils'),
+  ongles: bankFor('ongles'),
+  coiffure: bankFor('coiffure'),
+  soins: bankFor('soins'),
+  multi: bankFor('multi')
 };
 const FALLBACK_PHOTOS = FALLBACKS_BY_NICHE.coiffure;
 const TEMPLATE_IDS = ['lushy', 'spavelle', 'nailora', 'laca', 'verneto'];
@@ -44,6 +39,11 @@ function families(text) {
   const t = ' ' + norm(text) + ' ';
   const out = {};
   Object.keys(KW).forEach((k) => { out[k] = KW[k].some((w) => t.indexOf(w) !== -1); });
+  // « Extensions de cils » : le mot « extension » désigne alors les cils, pas la coiffure.
+  if (out.hair && out.lash) {
+    const hairSansExtension = KW.hair.filter((w) => w !== 'extension').some((w) => t.indexOf(w) !== -1);
+    if (!hairSansExtension) out.hair = false;
+  }
   return out;
 }
 
@@ -63,10 +63,11 @@ function inferNiche(data) {
   const sub = norm(data.subNiche).trim();
   if (Object.prototype.hasOwnProperty.call(FALLBACKS_BY_NICHE, sub)) return sub;
   const { f, institut } = profile(data);
-  const groups = [f.hair, f.nails || f.lash, f.skin].filter(Boolean).length;
+  const groups = [f.hair, f.nails, f.lash, f.skin].filter(Boolean).length;
   if (groups >= 2 || (institut && groups !== 1)) return 'multi';
   if (f.hair) return 'coiffure';
-  if (f.nails || f.lash) return 'ongles';
+  if (f.lash) return 'cils'; // avant les ongles
+  if (f.nails) return 'ongles';
   if (f.skin) return 'soins';
   return 'coiffure';
 }
