@@ -233,7 +233,7 @@ html.dh-off .dh-cta{display:none}
       </div>
     </div>
     <div class="photo">
-      <div class="ph"><img src="__HERO_IMAGE__" alt="__HERO_ALT__" fetchpriority="high" width="1200" height="1380"></div>
+      <div class="ph"><img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';" fetchpriority="high" width="1200" height="1380"></div>
       <!-- IF_RATING --><div class="stamp"><b>__RATING__</b><span>sur Google<!-- IF_COUNT --><br>__REVIEW_COUNT__ avis<!-- ENDIF_COUNT --></span></div><!-- ENDIF_RATING -->
       <!-- IF_HERO_ILLUSTRATION --><p class="cap-ill">Photo d’illustration</p><!-- ENDIF_HERO_ILLUSTRATION -->
     </div>
@@ -259,7 +259,7 @@ html.dh-off .dh-cta{display:none}
     <!-- IF_GALLERY -->
     <div>
       <div class="gal" data-reveal>
-        <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
+        <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
       </div>
       <!-- IF_GALLERY_ILLUSTRATION --><p class="cap-ill">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
     </div>
