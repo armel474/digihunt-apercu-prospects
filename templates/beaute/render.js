@@ -22,6 +22,27 @@ const FALLBACKS_BY_NICHE = {
   multi: bankFor('multi')
 };
 const FALLBACK_PHOTOS = FALLBACKS_BY_NICHE.coiffure;
+
+// Libellé neutre par niche, utilisé seulement si heroTitle, tagline ET categoryLabel sont vides.
+const NICHE_LABEL = {
+  coiffure: 'Salon de coiffure',
+  cils: 'Cils et sourcils',
+  ongles: 'Soins des ongles',
+  soins: 'Soins du visage',
+  multi: 'Salon de beauté'
+};
+
+// Services typiques par niche quand Google ne donne aucune catégorie (validé par Armel, 27 nov.).
+// ACTIVÉ par défaut. Pour couper partout : false. Pour couper sur une démo : data.allowGenericServices = false.
+// Aucun prix, aucune description.
+const GENERIC_SERVICES_ENABLED = true;
+const GENERIC_SERVICES = {
+  coiffure: ['Coupe', 'Couleur', 'Coiffage', 'Soins capillaires'],
+  cils: ['Rehaussement de cils', 'Extensions de cils', 'Restructuration des sourcils'],
+  ongles: ['Manucure', 'Pédicure', 'Pose d’ongles'],
+  soins: ['Soin du visage', 'Consultation de peau', 'Épilation'],
+  multi: ['Coiffure', 'Soins du visage', 'Ongles']
+};
 const TEMPLATE_IDS = ['lushy', 'spavelle', 'nailora', 'laca', 'verneto'];
 
 function norm(v) {
@@ -222,8 +243,13 @@ function renderDemo(data, templateHtml) {
   const mapsEmbed = safeUrl(data.mapsEmbedUrl); // optionnel : URL « embed » explicite
   const slug = cleanSlug(data.slug);
 
-  const services = (Array.isArray(data.services) ? data.services : [])
+  const servicesIn = (Array.isArray(data.services) ? data.services : [])
     .filter((s) => s && str(s.name));
+  const niche = inferNiche(data);
+  const genericOn = data.allowGenericServices === false ? false : (GENERIC_SERVICES_ENABLED || data.allowGenericServices === true);
+  const services = servicesIn.length > 0 ? servicesIn
+    : (genericOn ? (GENERIC_SERVICES[niche] || []).map((n) => ({ name: n, description: '' })) : []);
+  const servicesGeneric = servicesIn.length === 0 && services.length > 0;
   const hours = (Array.isArray(data.hours) ? data.hours : [])
     .filter((h) => h && str(h.day) && str(h.hours));
   const reviews = (Array.isArray(data.reviews) ? data.reviews : [])
@@ -233,18 +259,26 @@ function renderDemo(data, templateHtml) {
   const aboutText = str(data.aboutText);
 
   const photos = data.photos && typeof data.photos === 'object' ? data.photos : {};
-  const bank = FALLBACKS_BY_NICHE[inferNiche(data)] || FALLBACK_PHOTOS;
+  const bank = FALLBACKS_BY_NICHE[niche] || FALLBACK_PHOTOS;
   const userHero = safeUrl(photos.hero);
   const heroImage = userHero || bank[0];
+  // Héros portrait (LACA, Nailora…) : le gabarit l'annonce en utilisant __HERO_IMAGE_PORTRAIT__.
+  // Sans photo du prospect, on prend g1 (1600×2133) et la galerie de secours saute g1.
+  const wantsPortrait = String(templateHtml || '').indexOf('__HERO_IMAGE_PORTRAIT__') !== -1;
+  const heroPortrait = userHero || bank[1];
+  const padBank = (wantsPortrait && !userHero) ? bank.slice(2, 5).concat(bank[0]) : bank.slice(1, 5);
   const heroFallback = bank[0]; // secours si l'image du prospect ne charge pas (onerror)
   const galleryIn = (Array.isArray(photos.gallery) ? photos.gallery : [])
     .map((g) => (typeof g === 'string' ? { url: g } : g || {}))
     .map((g) => ({ url: safeUrl(g.url), alt: str(g.alt) }))
     .filter((g) => g.url);
-  const usingFallbackGallery = galleryIn.length === 0;
-  const gallery = usingFallbackGallery
-    ? bank.slice(1, 5).map((u) => ({ url: u, alt: '' }))
-    : galleryIn.slice(0, 8);
+  // Garde : jamais moins de 4 vignettes (grilles sans trou). Complément = banque IA, marqué « illustration ».
+  const MIN_GALLERY = 4;
+  const galleryPad = galleryIn.length >= MIN_GALLERY ? [] :
+    padBank.slice(0, MIN_GALLERY - galleryIn.length).map((u) => ({ url: u, alt: '', illus: true }));
+  const gallery = galleryIn.slice(0, 8).concat(galleryPad);
+  const usingFallbackGallery = gallery.every((g) => g.illus);
+  const someIllusGallery = gallery.some((g) => g.illus);
   const usingFallbackHero = !userHero;
   const illustrationAlt = 'Photo d’illustration — ' + name;
 
@@ -253,8 +287,15 @@ function renderDemo(data, templateHtml) {
   const defaultSub = category
     ? category + (city ? ' à ' + city : '')
     : (city ? 'À ' + city : '');
-  const heroTitle = str(data.heroTitle) || name;
-  const heroSub = str(data.heroSubtitle) || str(data.tagline) || defaultSub;
+  // H1 = phrase du prospect (heroTitle, sinon tagline), le nom passe en surtitre. Jamais de texte inventé.
+  const heroFromTagline = !str(data.heroTitle) && !!str(data.tagline);
+  // Dernier recours : phrase neutre niche + ville (jamais le nom, jamais une promesse inventée).
+  const categoryLine = category ? category + (city ? ' à ' + city : '') : '';
+  const nicheLine = (NICHE_LABEL[niche] || '') + (city ? ' à ' + city : '');
+  const heroTitle = str(data.heroTitle) || str(data.tagline) || categoryLine || nicheLine || name;
+  const heroSub = str(data.heroSubtitle) || (heroFromTagline ? '' : str(data.tagline)) || (heroTitle === categoryLine || heroTitle === nicheLine ? '' : defaultSub);
+  const eyebrow = heroTitle !== name ? [name, city].filter(Boolean).join(' · ') : place;
+  const heroTitleEm = E(heroTitle).replace(/(\S+)\s*$/, '<em>$1</em>');
 
   // CTA principal : appel si numéro, sinon courriel, sinon rien.
   let ctaHref = '';
@@ -264,14 +305,17 @@ function renderDemo(data, templateHtml) {
     ctaLabel = str(data.ctaLabel) || 'Appeler';
   } else if (email) {
     ctaHref = 'mailto:' + email;
-    ctaLabel = str(data.ctaLabel) || 'Nous écrire';
+    // Un libellé « Appeler… » ne doit jamais ouvrir un courriel.
+    const custom = str(data.ctaLabel);
+    ctaLabel = custom && !/appel|t[ée]l[ée]phon|call/i.test(custom) ? custom : 'Écrire au salon';
   }
 
   // Sections présentes
   const has = {
     services: services.length > 0,
     about: !!aboutText,
-    reviews: hasRating || hasCount || reviews.length > 0,
+    // Section Avis seulement avec au moins un texte d'avis. La note seule va dans la bande de preuve (IF_PROOF).
+    reviews: reviews.length > 0,
     contact: hasPhone || !!address || !!email || !!mapsUrl || hours.length > 0,
     hours: hours.length > 0,
     cta: !!ctaHref
@@ -319,7 +363,8 @@ function renderDemo(data, templateHtml) {
     fill(tpl, {
       GALLERY_URL: E(g.url),
       GALLERY_FALLBACK: E(bank[(i + 1) % bank.length]),
-      GALLERY_ALT: E(g.alt || (usingFallbackGallery ? illustrationAlt : 'Photo — ' + name))
+      GALLERY_ALT: E(g.alt || (g.illus ? illustrationAlt : 'Photo — ' + name)),
+      GALLERY_ILLUS_ATTR: g.illus ? ' data-illus' : ''
     })
   );
 
@@ -337,11 +382,14 @@ function renderDemo(data, templateHtml) {
     HOURS: hours.length > 0,
     GALLERY: gallery.length > 0,
     SUMMARY: hasRating || hasCount,
+    PROOF: hasRating || hasCount,
+    FACTS: hasRating || hasCount || !!address || hasPhone,
+    SERVICES_GENERIC: servicesGeneric,
     RATING: hasRating,
     COUNT: hasCount,
     COUNT_ONLY: hasCount && !hasRating,
     REVIEWS_LIST: reviews.length > 0,
-    EYEBROW: !!place,
+    EYEBROW: !!eyebrow,
     HERO_SUB: !!heroSub,
     CTA_PRIMARY: !!ctaHref,
     YEAR: isNum(data.year),
@@ -349,7 +397,12 @@ function renderDemo(data, templateHtml) {
     CATEGORY: !!category,
     PREVIEW_BADGE: !!previewBadge,
     HERO_ILLUSTRATION: usingFallbackHero,
-    GALLERY_ILLUSTRATION: usingFallbackGallery
+    GALLERY_ILLUSTRATION: someIllusGallery,
+    NO_PHONE: !hasPhone,
+    EMAIL_ONLY: !hasPhone && !!email,
+    PHONE_ONLY: hasPhone && !email,
+    PHONE_AND_EMAIL: hasPhone && !!email,
+    CONTACT_DIRECT: hasPhone || !!email
   });
 
   const aboutParagraphs = aboutText
@@ -368,10 +421,20 @@ function renderDemo(data, templateHtml) {
     SLUG: E(slug),
     COLOR_OVERRIDES: colorOverrides(data.colors),
     BUSINESS_NAME: E(name),
-    EYEBROW: E(place),
+    EYEBROW: E(eyebrow),
     HERO_TITLE: E(heroTitle),
+    HERO_TITLE_EM: heroTitleEm,
+    HERO_LEN: heroTitle.length > 34 ? 'is-long' : '',
+    HERO_ILLUS_HIDDEN: usingFallbackHero ? '' : ' hidden',
+    ARCHES_ILLUS_HIDDEN: (usingFallbackHero || gallery.slice(0, 2).some(function (g) { return g.illus; })) ? '' : ' hidden',
+    GALLERY_NOTE: usingFallbackGallery ? 'Photos d’illustration' : 'Certaines photos sont des illustrations',
     HERO_SUBTITLE: E(heroSub),
     HERO_IMAGE: E(heroImage),
+    HERO_IMAGE_PORTRAIT: E(heroPortrait),
+    // Image d'accompagnement (Spavelle, services) : dernière photo de la galerie, que le gabarit masque dans sa grille.
+    FEATURE_IMAGE: E(gallery.length ? gallery[gallery.length - 1].url : heroImage),
+    FEATURE_ALT: E(gallery.length && !gallery[gallery.length - 1].illus ? (gallery[gallery.length - 1].alt || 'Photo — ' + name) : illustrationAlt),
+    FEATURE_ILLUS_ATTR: (gallery.length ? gallery[gallery.length - 1].illus : usingFallbackHero) ? ' data-illus' : '',
     HERO_FALLBACK: E(heroFallback),
     HERO_ALT: E(usingFallbackHero ? illustrationAlt : name + (category ? ', ' + category : '')),
     CITY: E(city),
