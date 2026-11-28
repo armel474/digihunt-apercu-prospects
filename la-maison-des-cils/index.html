@@ -1,0 +1,343 @@
+<!doctype html>
+<!-- gabarit: laca -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Maison Des Cils — Salon spécialisé dans le travail des cils à Lévis</title>
+<meta name="description" content="Salon spécialisé dans le travail des cils à Lévis">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#7c1828">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{
+  --color-bg:#f7f1e5; --color-paper:#f7f1e5; --color-ink:#261922; --color-muted:#5f4f4b; --color-accent:#7c1828;
+  --color-accent-ink:#f7f1e5; --color-cream:#efe6d4; --color-line:#6c5b58;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --brico:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.4,.1,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-ink);font:400 1rem/1.75 var(--body);-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+img{display:block;max-width:100%}
+p{margin:0 0 1.1em}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+.wrap{width:min(100% - 2.8rem,1240px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.7rem 1rem;z-index:300}
+.skip:focus{left:0}
+.cap{font:600 .78rem/1.4 var(--brico);letter-spacing:.18em;text-transform:uppercase}
+
+/* Bandeau : bande laque centrée */
+.bar{position:sticky;top:0;z-index:100;background:var(--color-accent);color:var(--color-accent-ink);text-align:center;padding:.45rem 0;font:500 .8125rem/1.45 var(--brico);letter-spacing:.04em}
+.bar a{color:var(--color-accent-ink);text-underline-offset:3px;margin-left:.5rem;white-space:nowrap}
+.bar a:hover{text-decoration-style:double}
+.badge{text-align:center;color:var(--color-muted);font:500 .75rem/1.3 var(--brico);letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1rem;border-bottom:1px solid rgba(108,91,88,.35)}
+
+/* En-tête centré façon masthead */
+header.mast{padding:1rem 0;border-bottom:1px solid var(--color-line)}
+header.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:400 1.7rem/1 var(--serif);text-decoration:none;max-width:70%}
+.nav{display:none}
+.nav a,.menu a{font:600 .78rem var(--brico);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:4px;transition:background-size .5s var(--ease)}
+.nav a:hover,.menu a:hover{background-size:100% 1px}
+.burger{font:600 .78rem var(--brico);letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--color-ink);color:var(--color-ink);min-height:44px;padding:.5rem 1rem;cursor:pointer}
+.menu{display:none;border-top:1px solid var(--color-line);background:var(--color-bg)}
+.menu.open{display:block}
+header.mast .menu .wrap{display:grid;padding:.4rem 0 1.2rem}
+.menu a{display:block;padding:1rem 0;background:none;border-bottom:1px solid rgba(108,91,88,.35);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:50px;padding:.9rem 1.8rem;background:var(--color-accent);color:var(--color-accent-ink);border:1px solid var(--color-accent);font:600 .8rem/1 var(--brico);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .5s var(--ease),color .5s var(--ease),letter-spacing .5s var(--ease)}
+.btn:hover{background:var(--color-ink);border-color:var(--color-ink);letter-spacing:.2em}
+.btn.line{background:transparent;color:var(--color-ink);border-color:var(--color-ink)}
+.btn.line:hover{background:var(--color-ink);color:var(--color-paper)}
+.head-cta{display:none}
+
+/* Hero : page de revue */
+.hero{padding:2.5rem 0 3.5rem}
+.hero .grid{display:grid;gap:2.2rem}
+.issue{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;color:var(--color-muted);border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line);padding:.7rem 0;margin-bottom:2rem}
+.hero h1{font-size:clamp(3.3rem,15vw,9.5rem);text-wrap:balance;overflow-wrap:break-word;animation:paper 1.2s var(--ease) both}
+.hero h1 + .sub{font:italic 400 clamp(1.5rem,3.4vw,2.2rem)/1.2 var(--serif);color:var(--color-accent);margin:1.4rem 0 2rem;max-width:26rem;animation:paper 1.2s .25s var(--ease) both}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.plate{position:relative;margin:0 0 1.2rem .9rem}
+.plate::before{content:"";position:absolute;inset:-.9rem .9rem .9rem -.9rem;border:1px solid var(--color-accent);z-index:0}
+.plate .ph{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/5;background:var(--color-cream)}
+.plate img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.plate:hover img{transform:scale(1.035)}
+.colophon{margin-top:1.4rem;color:var(--color-muted);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem}
+@keyframes paper{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+section{padding:4.5rem 0}
+.kicker{display:flex;align-items:center;gap:1rem;color:var(--color-accent);margin-bottom:1.6rem}
+.kicker::after{content:"";height:1px;flex:1;background:var(--color-line);opacity:.5}
+h2{font-size:clamp(2.4rem,7vw,5.2rem)}
+h2 em{color:var(--color-accent)}
+
+.about .col{max-width:46rem;margin-inline:auto}
+.about h2{margin-bottom:1.8rem}
+.about .col p{font-size:1.125rem}
+.about .col p:first-of-type::first-letter{font:400 4.6rem/.8 var(--serif);float:left;padding:.4rem .6rem 0 0;color:var(--color-accent)}
+.note-g{margin:2.4rem auto 0;max-width:46rem;border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line);padding:1.4rem 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.6rem}
+.note-g .big{font:400 4rem/1 var(--serif);color:var(--color-accent)}
+.note-g .big i{font-size:.45em;color:var(--color-muted)}
+.stars::before{content:"★★★★★"}
+.stars{position:relative;display:inline-block;line-height:1;letter-spacing:.14em;color:#cbbfae;font-size:1.1rem}
+.stars-fill{position:absolute;left:0;top:0;width:var(--pct);overflow:hidden;white-space:nowrap;color:var(--color-accent)}
+
+.look{background:var(--color-cream)}
+.look .sheet{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.look figure{margin:0}
+.look .ph{overflow:hidden;background:var(--color-bg);aspect-ratio:3/4}
+.look img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.look figure:hover img{transform:scale(1.04)}
+.look figcaption{font:600 .7rem/1 var(--brico);letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted);padding-top:.7rem}
+.look figure:nth-child(n+3){display:none}
+.look .pn{color:var(--color-muted);margin-top:1.2rem}
+
+.edit{list-style:none;margin:2.2rem 0 0;padding:0;border-top:1px solid var(--color-ink)}
+.edit li{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem .6rem;padding:1.5rem 0;border-bottom:1px solid var(--color-line)}
+.edit .n{font:600 .78rem var(--brico);letter-spacing:.12em;color:var(--color-accent);padding-top:.7rem}
+.edit h3{font-size:clamp(1.9rem,4.6vw,3.2rem);transition:font-style .3s,color .5s var(--ease),transform .5s var(--ease)}
+.edit li:hover h3{font-style:italic;color:var(--color-accent);transform:translateX(.4rem)}
+.edit p{grid-column:2;margin:.3rem 0 0;color:var(--color-muted);max-width:36rem}
+
+.reviews{background:var(--color-accent);color:var(--color-paper)}
+.reviews .kicker{color:var(--color-paper)}
+.reviews .kicker::after{background:var(--color-paper)}
+.reviews h2 em{color:var(--color-paper)}
+.reviews .stars{color:rgba(247,241,229,.4)}
+.reviews .stars-fill{color:var(--color-paper)}
+.rtop{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;margin-top:1.6rem;font-size:1.1rem}
+.rtop .big{font:400 3.4rem/1 var(--serif)}
+.rq{display:grid;gap:2rem;margin-top:2.6rem}
+.rq blockquote{margin:.7rem 0 1rem;font:italic 400 clamp(1.5rem,3vw,2.1rem)/1.2 var(--serif)}
+.rq article{border-top:1px solid rgba(247,241,229,.55);padding-top:1.2rem}
+.rq .cap{font-size:.72rem}
+
+.cta{padding:5rem 0;text-align:center}
+.cta h2{max-width:14ch;margin:0 auto 2rem;text-wrap:balance}
+
+.contact{background:var(--color-ink);color:var(--color-paper)}
+.contact .kicker{color:#e9b8c0}
+.contact .kicker::after{background:var(--color-paper)}
+.contact h2 em{color:#e9b8c0}
+.contact .cols{display:grid;gap:2.2rem;margin-top:2.2rem}
+.contact h3{font:600 .75rem var(--brico);letter-spacing:.18em;text-transform:uppercase;color:#d9c9c0;margin-bottom:.8rem}
+.contact address{font:400 1.7rem/1.2 var(--serif);font-style:normal}
+.contact .tel{font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--serif);text-decoration:none;border-bottom:1px solid #e9b8c0}
+.contact a{text-underline-offset:4px;transition:color .4s}
+.contact a:hover{color:#e9b8c0}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(247,241,229,.3)}
+.map{width:100%;aspect-ratio:16/9;border:0;margin-top:2rem;filter:sepia(.4)}
+
+footer{background:var(--color-ink);color:#e6dccf;padding:1.4rem 0 2.2rem;border-top:1px solid rgba(247,241,229,.25);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+footer a{color:#fff;text-underline-offset:3px}
+
+[data-reveal]{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js [data-reveal]{opacity:0;transform:translateY(10px)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (min-width:900px){
+  header.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+  .nav{display:flex;gap:1.8rem}
+  .brand{font-size:2.2rem;text-align:center;max-width:none;grid-column:2}
+  .burger,.menu{display:none!important}
+  .head-cta{display:flex;justify-content:flex-end}
+  header.mast .btn{min-height:44px;padding:.65rem 1.3rem}
+  .hero{padding:4rem 0 6rem}
+  .hero .grid{grid-template-columns:7fr 5fr;gap:5rem;align-items:center}
+  .plate{margin-right:.9rem}
+  section{padding:8rem 0}
+  .look .sheet{grid-template-columns:repeat(4,1fr);gap:1.6rem}
+  .look figure:nth-child(n+3){display:block}
+  .look figure:nth-child(even){margin-top:4rem}
+  .edit li{grid-template-columns:4rem 1fr 1fr;align-items:baseline;padding:2rem 0}
+  .edit p{grid-column:3;grid-row:1;margin:0}
+  .rq{grid-template-columns:repeat(3,1fr);gap:3rem}
+  .contact .cols{grid-template-columns:1.3fr 1fr 1fr;gap:4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+/* Bandeau CTA DigiHunt (fixe, bas d'écran) */
+body{padding-bottom:var(--dh-h,120px)}
+html.dh-off body{padding-bottom:0}
+html.dh-off .dh-cta{display:none}
+.dh-cta{position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--color-ink);color:var(--color-paper);font:500 .9375rem/1.45 var(--brico);box-shadow:0 -6px 24px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.dh-cta .dh-in{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;padding:.9rem 3.5rem .9rem 1.2rem;position:relative;max-width:1280px;margin:0 auto}
+.dh-cta p{margin:0}
+.dh-cta .dh-act{display:flex;align-items:center;gap:.6rem}
+.dh-cta .dh-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.3rem;background:var(--color-accent-ink);color:var(--color-accent);border:1px solid var(--color-paper);border-radius:0;font:700 .9375rem/1.2 var(--brico);text-decoration:none;text-align:center;transition:background .25s,transform .25s}
+.dh-cta .dh-go:hover{background:var(--color-cream)}
+.dh-cta .dh-go:focus-visible,.dh-cta .dh-x:focus-visible{outline:3px solid var(--color-paper);outline-offset:3px}
+.dh-cta .dh-x{position:absolute;top:.35rem;right:.5rem;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--color-paper);border:0;border-radius:0;font:400 1.75rem/1 Arial,sans-serif;cursor:pointer;opacity:.85}
+.dh-cta .dh-x:hover{opacity:1;background:rgba(255,255,255,.14)}
+@media (min-width:860px){
+  .dh-cta .dh-in{flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 1.5rem}
+  .dh-cta .dh-act{flex:none}
+  .dh-cta .dh-x{position:static;flex:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .5s ease-out both}
+  @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+</style>
+<style id="overrides"></style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="bar">Aperçu de site conçu par DigiHunt <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></div>
+
+
+<header class="mast">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      
+      <a href="#services">Services</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Nous trouver</a>
+    </nav>
+    <a class="brand" href="#haut">La Maison Des Cils</a>
+    <div class="head-cta"><a class="btn" href="tel:+14183043011">Réserver une visite</a></div>
+    <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <div class="menu" id="menu" data-menu><div class="wrap">
+    
+    <a href="#services">Services</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact">Nous trouver</a>
+    <a href="tel:+14183043011">(418) 304-3011</a>
+  </div></div>
+</header>
+
+<main id="contenu">
+<div class="hero" id="haut">
+  <div class="wrap">
+    <div class="issue cap"><span>Salon spécialisé dans le travail des cils · Lévis</span><span>Note Google 4,9 / 5</span></div>
+    <div class="grid">
+      <div>
+        <h1>La Maison Des Cils</h1>
+        <p class="sub">Salon spécialisé dans le travail des cils à Lévis</p>
+        <div class="actions">
+          <a class="btn" href="tel:+14183043011">Appeler le salon</a>
+          <a class="btn line" href="tel:+14183043011">(418) 304-3011</a>
+        </div>
+      </div>
+      <div>
+        <figure class="plate" style="margin-bottom:0">
+          <div class="ph"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdO712mzcL7DqDQY6CshQM6XjnewquauDvXVe-blT-faiH_i-8wkk9TDO2jyK9nL_exi2i_pXQPpx87jojo_G4_nOeVk5UpA-zr-xObR0njoZ_WPC69o702OcZHb58H6YfDmf22DGKi9f=w408-h408-k-no" alt="La Maison Des Cils, Salon spécialisé dans le travail des cils" fetchpriority="high" width="1200" height="1500"></div>
+        </figure>
+        <p class="colophon cap" style="font-size:.7rem"><span>Lévis</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="look" aria-label="Photos">
+  
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>Lookbook</p>
+    <div class="sheet" data-reveal>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — La Maison Des Cils" loading="lazy" width="900" height="1200"></div></figure><figure><div class="ph"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — La Maison Des Cils" loading="lazy" width="900" height="1200"></div></figure><figure><div class="ph"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — La Maison Des Cils" loading="lazy" width="900" height="1200"></div></figure><figure><div class="ph"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Photo d’illustration — La Maison Des Cils" loading="lazy" width="900" height="1200"></div></figure>
+    </div>
+    <p class="pn cap">Photos d’illustration</p>
+  </div>
+  
+</section>
+
+<section class="services" id="services" data-section="services">
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>La carte</p>
+    <h2 data-reveal>Nos <em>services</em></h2>
+    <ul class="edit">
+      <li data-reveal><span class="n">01</span><h3>Salon spécialisé dans le travail des cils</h3></li>
+    </ul>
+  </div>
+</section>
+
+<section class="reviews" id="avis" data-section="reviews">
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>Avis</p>
+    <h2 data-reveal>Ce que disent <em>les clients</em></h2>
+    <div class="rtop" data-reveal><span class="big">4,9</span><span class="stars" role="img" aria-label="Note : 4,9 sur 5"><span class="stars-fill" aria-hidden="true" style="--pct:98%">★★★★★</span></span><span>sur 5 · 101 avis Google</span></div>
+    
+  </div>
+</section>
+
+<section class="cta" data-section="cta">
+  <div class="wrap" data-reveal>
+    <h2>Une question ? <em>Écrivez-nous</em> ou appelez.</h2>
+    <a class="btn" href="tel:+14183043011">Appeler le salon</a>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <p class="kicker cap" data-reveal>Colophon</p>
+    <h2 data-reveal>Nous <em>trouver</em></h2>
+    <div class="cols" data-reveal>
+      <div><h3>Téléphone</h3><a class="tel" href="tel:+14183043011">(418) 304-3011</a></div>
+      <div><h3>Adresse</h3><address>1547 Rue de la Vanille, Levis, Quebec G6Z 0H3</address><p style="margin-top:1rem"><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Maison%20Des%20Cils%201547%20Rue%20de%20la%20Vanille%2C%20Levis%2C%20Quebec%20G6Z%200H3" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p></div>
+      <div><h3>Heures</h3><ul class="hours"><li><span>Lundi</span><span>09:00 – 17:00</span></li><li><span>Mardi</span><span>10:00 – 20:00</span></li><li><span>Mercredi</span><span>09:00 – 17:00</span></li><li><span>Jeudi</span><span>10:00 – 20:00</span></li><li><span>Vendredi</span><span>09:00 – 17:00</span></li><li><span>Samedi</span><span>Fermé</span></li><li><span>Dimanche</span><span>Fermé</span></li></ul></div>
+    </div>
+    
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 La Maison Des Cils · 1547 Rue de la Vanille, Levis, Quebec G6Z 0H3</span>
+    <span>Aperçu conçu par DigiHunt · <a href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Audit DigiHunt</a></span>
+  </div>
+</footer>
+
+<div class="dh-cta" role="region" aria-label="Proposition DigiHunt" data-dh-cta>
+  <div class="dh-in">
+    <p>Aperçu conçu pour La Maison Des Cils par DigiHunt — on le met en ligne pour vous en quelques jours</p>
+    <div class="dh-act">
+      <a class="dh-go" href="https://bit.ly/AuditDigiHunt" target="_blank" rel="noopener noreferrer">Réserver un appel découverte</a>
+      <button class="dh-x" type="button" aria-label="Fermer le bandeau DigiHunt" data-dh-close>×</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){var K='digihunt-cta-dismissed',h=document.documentElement,b=document.querySelector('[data-dh-cta]'),s;
+function ok(){try{return sessionStorage.getItem(K)}catch(e){return null}}
+if(!b)return;
+if(ok()){h.classList.add('dh-off');return;}
+function fit(){h.style.setProperty('--dh-h',b.offsetHeight+'px');}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+if('ResizeObserver' in window){new ResizeObserver(fit).observe(b);}
+b.querySelector('[data-dh-close]').addEventListener('click',function(){
+h.classList.add('dh-off');h.style.removeProperty('--dh-h');
+try{sessionStorage.setItem(K,'1')}catch(e){}
+});})();
+</script>
+<script>
+(function(){var d=document;
+var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
+function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
+if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
+m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
+else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
