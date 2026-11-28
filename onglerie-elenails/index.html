@@ -3,9 +3,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Onglerie Elenails — Salon de manucure à Québec</title>
-<meta name="description" content="Salon de manucure à Québec">
+<meta name="description" content="Onglerie Elenails">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#f2e0df">
@@ -38,7 +38,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1;letter-
 .bar{position:sticky;top:0;z-index:60;background:var(--color-cream);border-bottom:1px solid var(--color-line);font:500 .8125rem/1.4 var(--sans);color:var(--color-strong);padding:.4rem 0}
 .bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 1rem}
 .bar a{background:var(--color-strong);color:#fff;text-decoration:none;padding:.2rem .8rem;border-radius:999px;font-weight:600;transition:background .3s var(--ease)}
-.bar a:hover{background:var(--color-accent)}
 .badge{background:var(--color-bg);color:var(--color-muted);font:500 .75rem/1.3 var(--sans);padding:.35rem 0;text-align:center}
 
 /* En-tête */
@@ -47,11 +46,8 @@ header.top .wrap{display:flex;align-items:center;gap:.8rem}
 .brand{font:400 1.55rem/1 var(--serif);text-decoration:none;color:var(--color-strong);flex:1;min-width:0}
 .nav{display:none}
 .nav a,.menu a{font:600 .92rem var(--sans);text-decoration:none;color:var(--color-ink);padding:.3rem 0;border-bottom:2px solid transparent;transition:border-color .3s var(--ease),color .3s var(--ease)}
-.nav a:hover{border-color:var(--color-accent);color:var(--color-accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.6rem;background:var(--color-accent);color:var(--color-accent-ink);border:2px solid var(--color-accent);border-radius:999px;font:700 1rem/1 var(--sans);text-decoration:none;transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
-.btn:hover{background:var(--color-strong);border-color:var(--color-strong);transform:translateY(-2px)}
 .btn.soft{background:transparent;color:var(--color-strong);border-color:var(--color-strong)}
-.btn.soft:hover{background:var(--color-strong);color:#fff}
 .btn.sm{min-height:44px;padding:.6rem 1.1rem;font-size:.9rem}
 .burger{min-height:44px;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--color-strong);background:none;color:var(--color-strong);font:700 .9rem var(--sans);cursor:pointer}
 .menu{display:none;margin:.6rem 1.2rem 0;background:var(--color-cream);border-radius:var(--r);padding:.6rem 1.4rem}
@@ -70,7 +66,6 @@ header.top .wrap{display:flex;align-items:center;gap:.8rem}
 .photo{position:relative}
 .photo .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.6;background:var(--color-cream)}
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.photo:hover img{transform:scale(1.03)}
 .stamp{position:absolute;left:-.4rem;bottom:1.2rem;background:var(--color-strong);color:#fff;border-radius:18px;padding:.9rem 1.2rem;box-shadow:0 10px 30px rgba(114,7,59,.25)}
 .stamp b{font:400 2.6rem/1 var(--serif);display:block}
 .stamp span{font:500 .85rem/1.3 var(--sans)}
@@ -86,7 +81,6 @@ h2{font-size:clamp(2.3rem,6vw,4.4rem)}
 .invite h2{color:#fff;max-width:16ch}
 .invite h2 i{color:#f6c9d9}
 .invite .btn{background:#fff;color:var(--color-strong);border-color:#fff;justify-self:start}
-.invite .btn:hover{background:var(--color-bg);border-color:var(--color-bg)}
 
 .about .grid{display:grid;gap:2rem}
 .about .copy{background:var(--color-cream);border-radius:var(--r);padding:2rem 1.6rem}
@@ -97,10 +91,8 @@ h2{font-size:clamp(2.3rem,6vw,4.4rem)}
 .gal figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--color-cream)}
 .gal figure:nth-child(n+3){display:none}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.gal figure:hover img{transform:scale(1.05)}
 
 .scard{background:var(--color-cream);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;border:1px solid transparent;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
-.scard:hover{transform:translateY(-6px);border-color:var(--color-accent);box-shadow:0 14px 30px rgba(114,7,59,.12)}
 .scard .n{font:700 .8rem var(--sans);color:var(--color-accent)}
 .scard h3{font-size:1.9rem}
 .scard p{margin:0;color:var(--color-muted)}
@@ -126,7 +118,6 @@ h2{font-size:clamp(2.3rem,6vw,4.4rem)}
 .card address{font:400 1.7rem/1.2 var(--serif);font-style:normal;color:var(--color-strong)}
 .card .tel{font:400 clamp(2rem,5vw,2.8rem)/1 var(--serif);color:var(--color-strong);text-decoration:none;border-bottom:2px solid var(--color-accent)}
 .card a:not(.tel):not(.btn){text-underline-offset:4px;text-decoration-thickness:1.5px}
-.card a:not(.tel):not(.btn):hover{color:var(--color-accent);text-decoration-thickness:3px}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--color-line)}
 .map{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r);margin-top:1rem}
@@ -167,6 +158,19 @@ footer a{color:var(--color-strong);font-weight:600;text-underline-offset:3px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;transform:none}
 }
+
+/* Survols réservés aux souris (déplacés depuis le style d’origine) */
+@media (hover:hover) and (pointer:fine){
+.bar a:hover{background:var(--color-accent)}
+.nav a:hover{border-color:var(--color-accent);color:var(--color-accent)}
+.btn:hover{background:var(--color-strong);border-color:var(--color-strong);transform:translateY(-2px)}
+.btn.soft:hover{background:var(--color-strong);color:#fff}
+.photo:hover img{transform:scale(1.03)}
+.invite .btn:hover{background:var(--color-bg);border-color:var(--color-bg)}
+.gal figure:hover img{transform:scale(1.05)}
+.scard:hover{transform:translateY(-6px);border-color:var(--color-accent);box-shadow:0 14px 30px rgba(114,7,59,.12)}
+.card a:not(.tel):not(.btn):hover{color:var(--color-accent);text-decoration-thickness:3px}
+}
 /* Bandeau CTA DigiHunt (fixe, bas d'écran) */
 body{padding-bottom:var(--dh-h,120px)}
 html.dh-off body{padding-bottom:0}
@@ -190,6 +194,133 @@ html.dh-off .dh-cta{display:none}
   @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+/* === DH tronc commun v4 (coller à la fin du style principal, avant <style id="overrides">) === */
+/* Ne jamais écrire la balise fermante de style dans un commentaire CSS. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+/* --dh-h est mesurée par le script du bandeau (0 quand il est fermé) : pas de seconde variable */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:4.5rem;scroll-padding-bottom:calc(var(--dh-h,0px) + 8px)}
+html.dh-off{--dh-h:0px}
+body{padding-bottom:var(--dh-h,0px)}
+.hero,.cover{min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px))}
+/* --hero-y = hauteur au-dessus du héros (bandeau du haut, badge, en-tête), mesurée au chargement : sans elle, un héros aligné en bas passe sous le bandeau */
+a,button{touch-action:manipulation}
+/* Cibles 44 px */
+.bar a{display:inline-flex;align-items:center;min-height:44px;padding-block:.75rem;margin-block:-.75rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.nav a,.tel{display:inline-flex;align-items:center;min-height:44px}
+.nav a{min-width:44px;justify-content:center}
+footer a,a[href*="google.com/maps"]{display:inline-flex;align-items:center;min-height:44px}
+/* Retour au tap */
+.btn,.dh-go,[data-menu-btn]{transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn:active,.dh-go:active,[data-menu-btn]:active{transform:scale(.97)}
+/* Menu : pas de burger sans lien ; bandeau rangé pendant que le menu est ouvert */
+header:not(:has([data-menu] a)) [data-menu-btn]{display:none}
+html:has([data-menu].open) .dh-cta{transform:translateY(100%);transition:transform .2s var(--ease-out)}
+section[id]{scroll-margin-top:var(--bar-h,40px)}
+/* Photos d'illustration : chaque vignette de secours porte sa mention */
+figure[data-illus]{position:relative}
+figure[data-illus]::after{content:"Photo d’illustration";position:absolute;left:.5rem;bottom:.5rem;padding:.25rem .5rem;font:500 .75rem/1.3 system-ui,-apple-system,sans-serif;background:rgba(255,255,255,.9);color:#1a1a1a;pointer-events:none}
+[hidden]{display:none!important}
+/* Bande de preuve (note Google seule, sans section Avis) */
+.proof{padding:1rem 0;border-bottom:1px solid var(--color-line,rgba(0,0,0,.12))}
+.proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.9375rem}
+.proof strong{font-size:1.125rem}
+/* Bandeau DigiHunt : variante A, texte complet compact (106-124 px à 390/360) */
+@media (max-width:859px){
+  .dh-cta .dh-in{gap:.5rem;padding:.6rem 3.25rem .6rem 1rem}
+  .dh-cta p{font-size:.8125rem;line-height:1.35}
+  .dh-cta .dh-go{min-height:44px;padding:.5rem 1rem;font-size:.875rem}
+  .dh-cta .dh-x{top:.1rem;right:.25rem}
+}
+/* Entrée du bandeau après celle du héros */
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .4s var(--ease-out) .9s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.dh-go:active,[data-menu-btn]:active{transform:none}
+  /* garder un fondu doux au lieu de tout couper */
+  .js [data-reveal]{transition:opacity .2s linear!important;transform:none!important}
+}
+/* === NAILORA v2 (coller après le tronc commun) === */
+:root{--color-bg:#fbf1eb;--color-ink:#240115;--color-muted:#6b4455;--color-cream:#f6e4df;--color-line:rgba(140,33,85,.16);--r:20px}
+h1,h2,h3{color:var(--color-ink)}
+h1 em,h2 i,h2 em{font-style:italic;color:#8c2155}
+.wrap{width:min(100% - 2.5rem,1040px)}
+.bar{background:#f2e0df}
+.brand{color:var(--color-ink)}
+.hero{padding:1.5rem 0 3.5rem}
+.hero-top{display:grid;gap:1.4rem;margin-bottom:2.2rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.25rem);line-height:1.04;max-width:14ch}
+.hero h1.is-long{font-size:clamp(2.3rem,5vw,3.6rem)}
+.hero .sub{font-size:1.0625rem;margin-bottom:1.4rem}
+.pill{background:rgba(140,33,85,.06);border:1px solid var(--color-line)}
+/* Trois arches : photo principale au centre */
+.arches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;align-items:end}
+.arch{margin:0;overflow:hidden;aspect-ratio:293/600;border-radius:999px 999px 24px 24px;background:var(--color-cream)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch-main{order:2;border-radius:999px}
+.arches .arch:nth-child(2){order:1}
+.arches .arch:nth-child(3){order:3}
+.arches .arch:nth-child(n+4){display:none}
+.arches figure[data-illus]::after{display:none}
+.hero .illus{font-size:.8125rem;color:var(--color-muted);margin:.8rem 0 0;text-align:center}
+.stamp{position:static;display:inline-flex;align-items:baseline;gap:.5rem;margin-top:1.2rem;padding:0;background:none;color:var(--color-ink);box-shadow:none;border-radius:0}
+.stamp b{font-size:2rem;color:var(--color-accent)}
+/* Cartes : teinte 3 %, filet, pas d'ombre */
+.scard,.rate,.rc,.card,.about .copy{background:rgba(140,33,85,.035);border:1px solid var(--color-line)}
+.scard:hover{box-shadow:none}
+.services .over,.services h2,.rhead{text-align:center;margin-inline:auto}
+/* Galerie À propos : on saute les 2 photos déjà dans les arches */
+.gal figure:nth-child(-n+2){display:none}
+.gal figure:nth-child(n+3){display:block}
+/* Invitation déplacée avant Contact, en carte claire */
+.invite{padding:3.5rem 0}
+.invite .box{background:rgba(140,33,85,.05);border:1px solid var(--color-line);color:var(--color-ink);justify-items:center;text-align:center}
+.invite h2{color:var(--color-ink);margin-inline:auto}
+.invite h2 i{color:var(--color-accent)}
+.invite .btn{background:var(--color-accent);border-color:var(--color-accent);color:#fff;justify-self:center}
+.rev:not(:has(.rwrap)){grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+@media (min-width:960px){
+  .hero-top{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:4rem}
+  .arches{gap:1rem}
+  .arch-main{border-radius:999px}
+  .invite .box{grid-template-columns:1fr;padding:3.5rem}
+}
+@media (hover:hover) and (pointer:fine){
+  .scard:hover{transform:translateY(-2px)}
+}
+/* Mouvement (Revue Motion et Mobile, Nailora) */
+.card a{overflow-wrap:anywhere}
+.contact .grid{grid-template-columns:minmax(0,1fr)}
+header.top{position:sticky;top:var(--bar-h,38px);z-index:55;background:var(--color-bg)}
+/* Signature : entrée des arches (valeurs du rapport) */
+@keyframes arch{from{opacity:0;transform:translateY(40px)}}
+@keyframes nl-h1{from{opacity:0;transform:translateY(28px);filter:blur(8px)}}
+@keyframes nl-up{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:nl-h1 .8s var(--ease-out) both}
+  .hero .sub{animation:nl-up .8s var(--ease-out) .2s both}
+  .hero .actions{animation:nl-up .8s var(--ease-out) .4s both}
+  .arch{animation:arch .8s var(--ease-out) both}
+  .arches .arch:nth-child(2){animation-delay:.2s}  /* arche gauche (order:1) */
+  .arches .arch:nth-child(1){animation-delay:.4s}  /* arche centrale = héros */
+  .arches .arch:nth-child(3){animation-delay:.6s}  /* arche droite */
+  .js h2[data-reveal]{filter:blur(8px);transform:translateY(28px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out),filter .8s var(--ease-out)}
+  .js h2[data-reveal].in{filter:none}
+  .js .scard[data-reveal]{transform:translateY(32px);transition:opacity .76s var(--ease-out),transform .76s var(--ease-out)}
+  .scard:nth-child(2){transition-delay:120ms}.scard:nth-child(3){transition-delay:240ms}.scard:nth-child(n+4){transition-delay:360ms}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.hero .sub,.hero .actions,.arch{animation:nl-fade .2s linear both!important}
+  @keyframes nl-fade{from{opacity:0}}
+}
+.gal-wrap{padding-top:0}
+/* === Passe 2 (contre-vérification) : Nailora === */
+.bar{min-height:44px;display:flex;align-items:center}
+.bar .wrap{width:100%}
+@media (min-width:900px){.arch{aspect-ratio:auto;height:clamp(300px,calc(100svh - var(--dh-h,0px) - 400px),688px)}}
+@media (prefers-reduced-motion:no-preference){.js .scard[data-reveal].in{transform:none}}
+@media (max-height:700px){.hero,.cover{min-height:auto;padding-block:24px 32px}.hero h1,.cover h1,.hero h1.is-long,.cover h1.is-long{font-size:clamp(2.25rem,11vw,3rem)}}
 </style>
 <style id="overrides"></style>
 </head>
@@ -204,48 +335,56 @@ html.dh-off .dh-cta{display:none}
     <nav class="nav" aria-label="Navigation principale">
       
       <a href="#services">Services</a>
-      <a href="#avis">Avis</a>
+      
       <a href="#contact">Nous trouver</a>
     </nav>
-    <a class="btn sm" href="tel:+15813054971">Réserver</a>
+    <a class="btn sm" href="tel:+15813054971">Appeler</a>
     <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <div class="menu" id="menu" data-menu>
     
     <a href="#services">Services</a>
-    <a href="#avis">Avis</a>
+    
     <a href="#contact">Nous trouver</a>
     <a href="tel:+15813054971">(581) 305-4971</a>
   </div>
 </header>
+<script>(function(){var d=document,h=d.documentElement,bar=d.querySelector('.bar'),bd=d.querySelector('.badge'),hd=d.querySelector('header');function f(){try{if(bar)h.style.setProperty('--bar-h',bar.offsetHeight+'px');if(hd)h.style.setProperty('--hero-y',Math.max(0,Math.round(hd.getBoundingClientRect().bottom+(window.pageYOffset||0)+(parseFloat(getComputedStyle(hd).marginBottom)||0)))+'px');}catch(e){}}f();try{if(window.ResizeObserver){var ro=new ResizeObserver(f);[bar,bd,hd].forEach(function(e){if(e)ro.observe(e)});}}catch(e){}addEventListener('resize',f);})();</script>
 
 <main id="contenu">
 <div class="hero" id="haut">
-  <div class="wrap grid">
-    <div>
-      <span class="pill">Salon de manucure · Québec</span>
-      <h1>Onglerie Elenails</h1>
-      <p class="ask">Et si on se rencontrait ?</p>
-      <p class="sub">Salon de manucure à Québec</p>
-      <div class="actions">
-        <a class="btn" href="tel:+15813054971">Appeler le salon</a>
-        <a class="btn soft" href="tel:+15813054971">(581) 305-4971</a>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="pill">Onglerie Elenails · Québec</span>
+        <h1 class="">Salon de manucure à <em>Québec</em></h1>
+      </div>
+      <div>
+        
+        <div class="actions">
+          <a class="btn" href="tel:+15813054971">Appeler le salon</a>
+          <a class="btn soft" href="tel:+15813054971">(581) 305-4971</a>
+        </div>
+        <p class="stamp"><b>5</b><span>sur Google · 238 avis</span></p>
       </div>
     </div>
-    <div class="photo">
-      <div class="ph"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdSuHVQk8Y46GDj-HOYJDgJf_bqfnY0e4lo65ji7EOT3tYChYSiUDsiUTuk7XjggOh3wKB3q0JtT1ye8vpmz1m5kGX-jOROKDLLE5JnvRXkTN0-QI2DGVfDrp2_9nD1T5giZqmrc6w5hJl-=w2400" alt="Onglerie Elenails, Salon de manucure" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&amp;fit=crop&amp;w=1600&amp;q=80';" fetchpriority="high" width="1200" height="1380"></div>
-      <div class="stamp"><b>5</b><span>sur Google<br>238 avis</span></div>
-      
+    <div class="arches">
+      <figure class="arch arch-main"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdSuHVQk8Y46GDj-HOYJDgJf_bqfnY0e4lo65ji7EOT3tYChYSiUDsiUTuk7XjggOh3wKB3q0JtT1ye8vpmz1m5kGX-jOROKDLLE5JnvRXkTN0-QI2DGVfDrp2_9nD1T5giZqmrc6w5hJl-=w2400" alt="Onglerie Elenails, Salon de manucure" onerror="this.onerror=null;this.src='/assets/fallback/ongles/hero.webp';var l=document.getElementById('illus-hero');if(l)l.hidden=false;" fetchpriority="high" width="600" height="1230"></figure>
+      <figure class="arch" data-illus><img src="/assets/fallback/ongles/g1.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g1.webp';" loading="lazy" width="600" height="1230"></figure><figure class="arch" data-illus><img src="/assets/fallback/ongles/g2.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g2.webp';" loading="lazy" width="600" height="1230"></figure><figure class="arch" data-illus><img src="/assets/fallback/ongles/g3.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g3.webp';" loading="lazy" width="600" height="1230"></figure><figure class="arch" data-illus><img src="/assets/fallback/ongles/g4.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g4.webp';" loading="lazy" width="600" height="1230"></figure>
     </div>
+    <p class="illus" id="illus-hero">Photos d’illustration</p>
   </div>
 </div>
-
-<section class="invite" data-section="cta">
+<section class="gal-wrap" aria-label="Photos">
   <div class="wrap">
-    <div class="box" data-reveal>
-      <h2>Une question ? <i>Appelez-nous, on vous répond.</i></h2>
-      <a class="btn" href="tel:+15813054971">Appeler le salon</a>
+    
+    <div>
+      <div class="gal" data-reveal>
+        <figure data-illus><img src="/assets/fallback/ongles/g1.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g1.webp';" loading="lazy" width="800" height="800"></figure><figure data-illus><img src="/assets/fallback/ongles/g2.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g2.webp';" loading="lazy" width="800" height="800"></figure><figure data-illus><img src="/assets/fallback/ongles/g3.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g3.webp';" loading="lazy" width="800" height="800"></figure><figure data-illus><img src="/assets/fallback/ongles/g4.webp" alt="Photo d’illustration — Onglerie Elenails" onerror="this.onerror=null;this.src='/assets/fallback/ongles/g4.webp';" loading="lazy" width="800" height="800"></figure>
+      </div>
+      
     </div>
+    
   </div>
 </section>
 
@@ -256,21 +395,15 @@ html.dh-off .dh-cta{display:none}
     <div class="sgrid">
       <article class="scard" data-reveal><span class="n">01</span><h3>Salon de manucure</h3></article>
     </div>
+    
   </div>
 </section>
 
-<section class="reviews" id="avis" data-section="reviews">
-  <div class="wrap rev">
-    
-    <div class="rate" data-reveal aria-label="Note Google">
-      <p class="over">Note Google</p>
-      <div class="big">5<small> / 5</small></div><span class="stars" role="img" aria-label="Note : 5 sur 5"><span class="stars-fill" aria-hidden="true" style="--pct:100%">★★★★★</span></span>
-      <p style="margin:0"><strong>238</strong> avis de clients</p>
-    </div>
-    
-    <div>
-      <div class="rhead" data-reveal><h2>Ce que disent les clients</h2></div>
-      
+<section class="invite" data-section="cta">
+  <div class="wrap">
+    <div class="box" data-reveal>
+      <h2>Une question ? <i>Appelez-nous, on vous répond.</i></h2>
+      <a class="btn" href="tel:+15813054971">Appeler le salon</a>
     </div>
   </div>
 </section>
@@ -281,6 +414,7 @@ html.dh-off .dh-cta{display:none}
     <h2>Nous trouver</h2>
     <div class="grid" data-reveal>
       <div class="card"><h3>Téléphone</h3><a class="tel" href="tel:+15813054971">(581) 305-4971</a></div>
+      
       <div class="card"><h3>Adresse</h3><address>3291 Ch Ste-Foy Local 108, Québec, QC G1X 3V2</address><p style="margin:1rem 0 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Onglerie%20Elenails%203291%20Ch%20Ste-Foy%20Local%20108%2C%20Qu%C3%A9bec%2C%20QC%20G1X%203V2" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p></div>
       <div class="card"><h3>Heures</h3><ul class="hours"><li><span>Lundi</span><span>09:00 – 21:00</span></li><li><span>Mardi</span><span>09:00 – 21:00</span></li><li><span>Mercredi</span><span>09:00 – 21:00</span></li><li><span>Jeudi</span><span>09:00 – 21:00</span></li><li><span>Vendredi</span><span>09:00 – 21:00</span></li><li><span>Samedi</span><span>09:00 – 21:00</span></li><li><span>Dimanche</span><span>09:00 – 20:00</span></li></ul></div>
     </div>
@@ -324,7 +458,7 @@ var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
 function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
 if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
 m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
-d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus();}});}
 var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
 else{els.forEach(function(el){el.classList.add('in');});}
