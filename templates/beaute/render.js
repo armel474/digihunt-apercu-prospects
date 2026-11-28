@@ -106,13 +106,26 @@ function isNum(v) {
 // Retourne l'URL (http/https seulement) ou '' si invalide.
 function safeUrl(v) {
   const s = str(v);
-  if (!/^https?:\/\//i.test(s)) return '';
-  try {
-    const u = new URL(s);
-    return u.protocol === 'http:' || u.protocol === 'https:' ? s : '';
-  } catch (e) {
-    return '';
-  }
+  // Eviter `new URL` : absent ou incomplet dans certains runtimes n8n, ce qui rejetait les photos Google.
+  if (!/^https?:\/\/[^\s<>"']+$/i.test(s)) return '';
+  return s;
+}
+
+// Variantes de taille d'une photo Google (googleusercontent / ggpht / lh3.google), plus grande d'abord.
+// Retire le suffixe de taille apres le dernier "=" (ex. =w408-h544-k-no). URL non-Google : [url].
+function googlePhotoSizeVariants(url) {
+  const s = safeUrl(url);
+  if (!s) return [];
+  const m = /^https?:\/\/([^\/?#:]+)/i.exec(s);
+  const host = m ? m[1].toLowerCase() : '';
+  const isGoogle = /(^|\.)(googleusercontent\.com|ggpht\.com)$/.test(host) || host === 'lh3.google.com';
+  if (!isGoogle) return [s];
+  const base = s.replace(/=[^=\/?#]*$/, '');
+  const out = [];
+  [base + '=w2400', base + '=w1600', base + '=w1600-k-no', base + '=s1600', s, base].forEach((u) => {
+    if (out.indexOf(u) === -1) out.push(u);
+  });
+  return out;
 }
 
 function formatPhone(raw) {
@@ -222,6 +235,7 @@ function renderDemo(data, templateHtml) {
   const bank = FALLBACKS_BY_NICHE[inferNiche(data)] || FALLBACK_PHOTOS;
   const userHero = safeUrl(photos.hero);
   const heroImage = userHero || bank[0];
+  const heroFallback = bank[0]; // secours si l'image du prospect ne charge pas (onerror)
   const galleryIn = (Array.isArray(photos.gallery) ? photos.gallery : [])
     .map((g) => (typeof g === 'string' ? { url: g } : g || {}))
     .map((g) => ({ url: safeUrl(g.url), alt: str(g.alt) }))
@@ -300,9 +314,10 @@ function renderDemo(data, templateHtml) {
     fill(tpl, { HOURS_DAY: E(str(h.day)), HOURS_TIME: E(str(h.hours)) })
   );
 
-  repeat('GALLERY', gallery, (tpl, g) =>
+  repeat('GALLERY', gallery, (tpl, g, i) =>
     fill(tpl, {
       GALLERY_URL: E(g.url),
+      GALLERY_FALLBACK: E(bank[(i + 1) % bank.length]),
       GALLERY_ALT: E(g.alt || (usingFallbackGallery ? illustrationAlt : 'Photo — ' + name))
     })
   );
@@ -356,6 +371,7 @@ function renderDemo(data, templateHtml) {
     HERO_TITLE: E(heroTitle),
     HERO_SUBTITLE: E(heroSub),
     HERO_IMAGE: E(heroImage),
+    HERO_FALLBACK: E(heroFallback),
     HERO_ALT: E(usingFallbackHero ? illustrationAlt : name + (category ? ', ' + category : '')),
     CITY: E(city),
     CATEGORY: E(category),
@@ -384,6 +400,7 @@ function renderDemo(data, templateHtml) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    renderDemo, escapeHtml, FALLBACK_PHOTOS, FALLBACKS_BY_NICHE, TEMPLATE_IDS, inferNiche, chooseTemplateId
+    renderDemo, escapeHtml, FALLBACK_PHOTOS, FALLBACKS_BY_NICHE, TEMPLATE_IDS, inferNiche, chooseTemplateId,
+    googlePhotoSizeVariants
   };
 }
