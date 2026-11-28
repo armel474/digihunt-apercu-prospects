@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__PAGE_TITLE__</title>
 <meta name="description" content="__META_DESCRIPTION__">
 <meta name="robots" content="noindex, nofollow">
@@ -38,7 +38,6 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;letter-spacing:-.03em;
 .bar{position:sticky;top:0;z-index:60;background:var(--color-cream);border-bottom:1px solid var(--color-line);padding:.5rem 0;font:400 .8125rem/1.45 var(--head);color:var(--color-muted)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:.1rem 1rem;justify-content:center}
 .bar a{color:var(--color-strong);text-underline-offset:3px;text-decoration-thickness:1px;font-weight:500}
-.bar a:hover{text-decoration-thickness:2px}
 .badge{text-align:center;font:400 .75rem/1.3 var(--head);color:var(--color-muted);padding:.4rem 0;letter-spacing:.04em}
 
 header.top{padding:1.3rem 0}
@@ -47,16 +46,13 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .nav{display:none}
 .nav a,.menu a{font:500 .95rem var(--head);text-decoration:none;color:var(--color-ink);position:relative;padding:.3rem 0}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--color-strong);opacity:0;transition:opacity .5s var(--ease)}
-.nav a:hover::after{opacity:1}
 .burger{background:none;border:1px solid var(--color-strong);color:var(--color-strong);font:500 .9rem var(--head);padding:.55rem 1.1rem;min-height:44px;cursor:pointer;border-radius:2px}
 .menu{display:none;background:var(--color-bg);border-top:1px solid var(--color-line)}
 .menu.open{display:block}
 header.top .menu .wrap{display:grid;padding:.4rem 0 1.4rem}
 .menu a{display:block;padding:1rem 0;border-bottom:1px solid var(--color-line);font-size:1.1rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:52px;padding:.9rem 1.9rem;background:var(--color-accent);color:var(--color-accent-ink);font:500 1rem/1 var(--head);letter-spacing:-.005em;text-decoration:none;border:1px solid var(--color-accent);border-radius:2px;transition:background .6s var(--ease),color .6s var(--ease)}
-.btn:hover{background:var(--color-strong);border-color:var(--color-strong)}
 .btn.line{background:transparent;color:var(--color-strong);border-color:var(--color-strong)}
-.btn.line:hover{background:var(--color-strong);color:var(--color-accent-ink)}
 .head-cta{display:none}
 
 /* Hero posé */
@@ -68,7 +64,6 @@ header.top .menu .wrap{display:grid;padding:.4rem 0 1.4rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.8rem;animation:soft 1.6s .5s var(--ease) both}
 .hero figure{margin:0;background:var(--color-cream);aspect-ratio:4/3;overflow:hidden}
 .hero figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.88);transition:transform 2s var(--ease)}
-.hero figure:hover img{transform:scale(1.02)}
 .cap-ill{font-size:.85rem;color:var(--color-muted);margin:.8rem 0 0}
 @keyframes soft{from{opacity:0}to{opacity:1}}
 
@@ -82,7 +77,6 @@ h2{font-size:clamp(2rem,5vw,3.6rem)}
 .fact:last-child{border-bottom:0}
 .fact .v{font:500 1.5rem/1.2 var(--head);color:var(--color-strong);letter-spacing:-.02em;display:block;margin-top:.3rem}
 .fact a{text-decoration:none}
-.fact a:hover{text-decoration:underline;text-underline-offset:4px}
 
 .about .cols{display:grid;gap:2.2rem}
 .about .copy p{font-size:1.125rem;max-width:36rem}
@@ -104,7 +98,6 @@ h2{font-size:clamp(2rem,5vw,3.6rem)}
 .gal figure{margin:0;overflow:hidden;background:var(--color-cream);aspect-ratio:4/5}
 .gal figure:nth-child(n+3){display:none}
 .gal img{width:100%;height:100%;object-fit:cover;filter:saturate(.88);transition:transform 1.6s var(--ease)}
-.gal figure:hover img{transform:scale(1.025)}
 
 .score{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:baseline;margin:1.8rem 0 0}
 .score .big{font:500 clamp(3.4rem,8vw,5.5rem)/1 var(--head);letter-spacing:-.05em;color:var(--color-strong)}
@@ -121,14 +114,12 @@ h2{font-size:clamp(2rem,5vw,3.6rem)}
 .cta h2{color:var(--color-accent-ink);max-width:16ch}
 .cta .wrap{display:grid;gap:2rem}
 .cta .btn{background:var(--color-bg);color:var(--color-strong);border-color:var(--color-bg);justify-self:start}
-.cta .btn:hover{background:transparent;color:var(--color-bg)}
 
 .contact .cols{display:grid;gap:2.4rem;margin-top:2.4rem}
 .contact h3{font:500 .8125rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);margin-bottom:.8rem}
 .contact address{font:500 1.4rem/1.4 var(--head);font-style:normal;letter-spacing:-.02em;color:var(--color-strong)}
 .contact .tel{font:500 clamp(1.8rem,4vw,2.6rem)/1.1 var(--head);letter-spacing:-.03em;color:var(--color-strong);text-decoration:none;border-bottom:1px solid var(--color-strong)}
 .contact a:not(.tel){text-underline-offset:4px;text-decoration-thickness:1px}
-.contact a:not(.tel):hover{text-decoration-thickness:2px}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--color-line)}
 .map{width:100%;aspect-ratio:16/9;border:0;margin-top:2.4rem;filter:saturate(.6)}
@@ -172,6 +163,19 @@ footer a{color:var(--color-strong);text-underline-offset:3px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;transform:none}
 }
+
+/* Survols réservés aux souris (déplacés depuis le style d’origine) */
+@media (hover:hover) and (pointer:fine){
+.bar a:hover{text-decoration-thickness:2px}
+.nav a:hover::after{opacity:1}
+.btn:hover{background:var(--color-strong);border-color:var(--color-strong)}
+.btn.line:hover{background:var(--color-strong);color:var(--color-accent-ink)}
+.hero figure:hover img{transform:scale(1.02)}
+.fact a:hover{text-decoration:underline;text-underline-offset:4px}
+.gal figure:hover img{transform:scale(1.025)}
+.cta .btn:hover{background:transparent;color:var(--color-bg)}
+.contact a:not(.tel):hover{text-decoration-thickness:2px}
+}
 /* Bandeau CTA DigiHunt (fixe, bas d'écran) */
 body{padding-bottom:var(--dh-h,120px)}
 html.dh-off body{padding-bottom:0}
@@ -195,6 +199,128 @@ html.dh-off .dh-cta{display:none}
   @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+/* === DH tronc commun v4 (coller à la fin du style principal, avant <style id="overrides">) === */
+/* Ne jamais écrire la balise fermante de style dans un commentaire CSS. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+/* --dh-h est mesurée par le script du bandeau (0 quand il est fermé) : pas de seconde variable */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:4.5rem;scroll-padding-bottom:calc(var(--dh-h,0px) + 8px)}
+html.dh-off{--dh-h:0px}
+body{padding-bottom:var(--dh-h,0px)}
+.hero,.cover{min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px))}
+/* --hero-y = hauteur au-dessus du héros (bandeau du haut, badge, en-tête), mesurée au chargement : sans elle, un héros aligné en bas passe sous le bandeau */
+a,button{touch-action:manipulation}
+/* Cibles 44 px */
+.bar a{display:inline-flex;align-items:center;min-height:44px;padding-block:.75rem;margin-block:-.75rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.nav a,.tel{display:inline-flex;align-items:center;min-height:44px}
+.nav a{min-width:44px;justify-content:center}
+footer a,a[href*="google.com/maps"]{display:inline-flex;align-items:center;min-height:44px}
+/* Retour au tap */
+.btn,.dh-go,[data-menu-btn]{transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn:active,.dh-go:active,[data-menu-btn]:active{transform:scale(.97)}
+/* Menu : pas de burger sans lien ; bandeau rangé pendant que le menu est ouvert */
+header:not(:has([data-menu] a)) [data-menu-btn]{display:none}
+html:has([data-menu].open) .dh-cta{transform:translateY(100%);transition:transform .2s var(--ease-out)}
+section[id]{scroll-margin-top:var(--bar-h,40px)}
+/* Photos d'illustration : chaque vignette de secours porte sa mention */
+figure[data-illus]{position:relative}
+figure[data-illus]::after{content:"Photo d’illustration";position:absolute;left:.5rem;bottom:.5rem;padding:.25rem .5rem;font:500 .75rem/1.3 system-ui,-apple-system,sans-serif;background:rgba(255,255,255,.9);color:#1a1a1a;pointer-events:none}
+[hidden]{display:none!important}
+/* Bande de preuve (note Google seule, sans section Avis) */
+.proof{padding:1rem 0;border-bottom:1px solid var(--color-line,rgba(0,0,0,.12))}
+.proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.9375rem}
+.proof strong{font-size:1.125rem}
+/* Bandeau DigiHunt : variante A, texte complet compact (106-124 px à 390/360) */
+@media (max-width:859px){
+  .dh-cta .dh-in{gap:.5rem;padding:.6rem 3.25rem .6rem 1rem}
+  .dh-cta p{font-size:.8125rem;line-height:1.35}
+  .dh-cta .dh-go{min-height:44px;padding:.5rem 1rem;font-size:.875rem}
+  .dh-cta .dh-x{top:.1rem;right:.25rem}
+}
+/* Entrée du bandeau après celle du héros */
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .4s var(--ease-out) .9s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.dh-go:active,[data-menu-btn]:active{transform:none}
+  /* garder un fondu doux au lieu de tout couper */
+  .js [data-reveal]{transition:opacity .2s linear!important;transform:none!important}
+}
+/* === SPAVELLE v2 (coller après le tronc commun) === */
+.wrap{width:min(100% - 3rem,1344px)}
+body{line-height:1.6}
+h1,h2,h3{font-weight:400}
+/* Puces « ● étiquette » à la place des petites capitales */
+.lbl{display:inline-flex;align-items:center;gap:.5rem;font:500 .875rem/1.3 var(--head);letter-spacing:0;text-transform:none;color:var(--color-muted)}
+.lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+/* Héros : photo immersive en encart, texte blanc en bas */
+.hero{position:relative;margin:0 .875rem;padding:0;min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px));display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden;border-radius:4px;background:#411f15}
+.hero .wrap{width:min(100% - 2.5rem,1344px)}
+.hero figure{position:absolute;inset:0;margin:0;aspect-ratio:auto;z-index:-1;background:#411f15}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,6,1,.85) 0%,rgba(25,6,1,.45) 55%,rgba(25,6,1,.25) 100%)}
+.hero figure img{filter:none}
+.hero .intro{padding:5rem 0 2rem}
+.hero .lbl{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:.35rem .85rem;margin-bottom:1.2rem;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero h1{color:#fff;font-weight:400;font-size:clamp(2.5rem,4.9vw,4.375rem);line-height:1;letter-spacing:-.03em;max-width:16ch}
+.hero h1.is-long{font-size:clamp(2.2rem,4vw,3.6rem)}
+.hero .sub{color:rgba(255,255,255,.9);font:400 1rem/1.5 var(--head);margin:1.2rem 0 1.6rem}
+.hero .btn{background:#fff;color:#411f15;border-color:#fff;border-radius:2px}
+.hero .btn::after{content:"↗"}
+.hero .btn.line{background:rgba(65,31,21,.55);color:#fff;border-color:transparent;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .btn.line::after{content:none}
+.hero .cap-ill{position:absolute;top:1rem;right:1rem;margin:0;padding:.25rem .6rem;background:rgba(255,255,255,.9);color:#1a1a1a;font-size:.75rem;z-index:1}
+/* Bande de preuve cèdre (données réelles seulement) */
+.facts{background:#411f15;color:#f2efe5;border:0;margin-top:.875rem}
+.fact{border-bottom-color:rgba(242,239,229,.2)}
+.fact .lbl{color:#e3d9cb}
+.fact .v{color:#f2efe5}
+.fact a{display:inline-flex;align-items:center;min-height:44px}
+/* Services : liste numérotée + une image (module signature) */
+.sv-grid{display:grid;gap:2.4rem}
+.sv-img{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:3/4;background:var(--color-bg)}
+.sv-img img{width:100%;height:100%;object-fit:cover}
+.sv h3{font-weight:400}
+.gal figure:last-child{display:none}
+.about{background:#411f15;color:#f2efe5}
+.about h2,.about .copy p:first-child,.steps h3{color:#f2efe5}
+.about .copy p,.steps li::before{color:#e3d9cb}
+.about .lbl{color:#e3d9cb}
+.steps li{border-top-color:rgba(242,239,229,.2)}
+@media (min-width:900px){
+  .hero{padding-top:0}
+  .hero .intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:4rem;align-items:end;padding:6rem 0 3rem}
+  .hero .intro .sub{margin:0 0 1.6rem}
+  .hero figure{aspect-ratio:auto}
+  .facts .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sv-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:5rem;align-items:start}
+  .sv-img{position:sticky;top:6rem}
+}
+/* Mouvement (Revue Motion et Mobile, Spavelle) */
+[data-reveal]{transition:opacity .52s var(--ease-out),transform .52s var(--ease-out)}
+.js [data-reveal]{transform:translateY(24px)}
+.nav a::after{transition:opacity .2s var(--ease-out)}
+.hero figure img,.gal img,.sv-img img{transition:transform .2s var(--ease-out)}
+.hero h1,.hero .sub,.hero .actions{animation:none}
+@keyframes sp-w{from{opacity:0;transform:translateY(.6em)}}
+@keyframes sp-sub{from{opacity:0;transform:translateY(24px)}}
+@keyframes sp-act{from{opacity:0;transform:translateY(12px)}}
+@keyframes sp-curve{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .w{display:inline-block;animation:sp-w .6s var(--ease-out) both;animation-delay:calc(var(--i) * 40ms)}
+  .hero .sub{animation:sp-sub .6s var(--ease-out) .2s both}
+  .hero .actions{animation:sp-act .5s var(--ease-out) .3s both}
+  .curve{animation:sp-curve .52s var(--ease-out) .9s both}
+}
+/* Signature : bandeau de texte courbe (données réelles uniquement) */
+.curve{position:relative;overflow:hidden;margin:.5rem 0 0}
+.curve svg{display:block;width:100%;height:120px}
+.curve text{font:400 34px var(--head);fill:#411f15;letter-spacing:-.01em}
+.curve-pause{position:absolute;right:1rem;bottom:0;min-height:44px;min-width:44px;padding:0 .9rem;font:500 .8125rem/1 var(--head);color:#411f15;background:var(--color-bg);border:1px solid var(--color-line);border-radius:999px;cursor:pointer}
+@media (min-width:900px){.curve svg{height:150px}}
+/* === Passe 2 (contre-vérification) : Spavelle === */
+.hero .lbl{background:rgba(25,6,1,.5)}
+@media (min-width:900px){.gal{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media (max-height:700px){.hero,.cover{min-height:auto;padding-block:24px 32px}.hero h1,.cover h1,.hero h1.is-long,.cover h1.is-long{font-size:clamp(2.25rem,11vw,3rem)}}
 </style>
 <style id="overrides">__COLOR_OVERRIDES__</style>
 </head>
@@ -212,7 +338,7 @@ html.dh-off .dh-cta{display:none}
       <!-- IF_NAV_REVIEWS --><a href="#avis">Avis</a><!-- ENDIF_NAV_REVIEWS -->
       <!-- IF_NAV_CONTACT --><a href="#contact">Nous trouver</a><!-- ENDIF_NAV_CONTACT -->
     </nav>
-    <div class="head-cta"><!-- IF_CTA_PRIMARY --><a class="btn" href="__CTA_HREF__">Demander une consultation</a><!-- ENDIF_CTA_PRIMARY --></div>
+    <div class="head-cta"><!-- IF_CTA_PRIMARY --><a class="btn" href="__CTA_HREF__">__CTA_LABEL__</a><!-- ENDIF_CTA_PRIMARY --></div>
     <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <div class="menu" id="menu" data-menu><div class="wrap">
@@ -223,6 +349,7 @@ html.dh-off .dh-cta{display:none}
     <!-- IF_PHONE --><a href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- ENDIF_PHONE -->
   </div></div>
 </header>
+<script>(function(){var d=document,h=d.documentElement,bar=d.querySelector('.bar'),bd=d.querySelector('.badge'),hd=d.querySelector('header');function f(){try{if(bar)h.style.setProperty('--bar-h',bar.offsetHeight+'px');if(hd)h.style.setProperty('--hero-y',Math.max(0,Math.round(hd.getBoundingClientRect().bottom+(window.pageYOffset||0)+(parseFloat(getComputedStyle(hd).marginBottom)||0)))+'px');}catch(e){}}f();try{if(window.ResizeObserver){var ro=new ResizeObserver(f);[bar,bd,hd].forEach(function(e){if(e)ro.observe(e)});}}catch(e){}addEventListener('resize',f);})();</script>
 
 <main id="contenu">
 <div class="hero" id="haut">
@@ -230,7 +357,7 @@ html.dh-off .dh-cta{display:none}
     <div class="intro">
       <div>
         <!-- IF_EYEBROW --><span class="lbl">__EYEBROW__</span><!-- ENDIF_EYEBROW -->
-        <h1>__HERO_TITLE__</h1>
+        <h1 class="__HERO_LEN__">__HERO_TITLE__</h1>
       </div>
       <div>
         <!-- IF_HERO_SUB --><p class="sub">__HERO_SUBTITLE__</p><!-- ENDIF_HERO_SUB -->
@@ -240,18 +367,26 @@ html.dh-off .dh-cta{display:none}
         </div>
       </div>
     </div>
-    <figure><img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';" fetchpriority="high" width="1600" height="900"></figure>
-    <!-- IF_HERO_ILLUSTRATION --><p class="cap-ill">Photo d’illustration</p><!-- ENDIF_HERO_ILLUSTRATION -->
+    <figure><img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';var l=document.getElementById('illus-hero');if(l)l.hidden=false;" fetchpriority="high" width="1600" height="900"></figure>
+    <p class="cap-ill" id="illus-hero"__HERO_ILLUS_HIDDEN__>Photo d’illustration</p>
   </div>
 </div>
 
-<div class="facts" aria-label="En bref">
+<!-- IF_CATEGORY --><div class="curve">
+  <svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path id="courbe" d="M-40 112 C 300 40 620 160 960 92 S 1380 50 1480 84" fill="none"/>
+    <text><textPath href="#courbe" startOffset="0%">__CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · __CATEGORY__<!-- IF_CITY --> · __CITY__<!-- ENDIF_CITY --> · <animate attributeName="startOffset" from="0%" to="-50%" dur="30s" repeatCount="indefinite"/></textPath></text>
+  </svg>
+  <button class="curve-pause" type="button" aria-pressed="false">Pause</button>
+</div><!-- ENDIF_CATEGORY -->
+
+<!-- IF_FACTS --><div class="facts" aria-label="En bref">
   <div class="wrap">
     <!-- IF_RATING --><div class="fact"><span class="lbl">Note Google</span><span class="v">__RATING__ / 5<!-- IF_COUNT --> · __REVIEW_COUNT__ avis<!-- ENDIF_COUNT --></span></div><!-- ENDIF_RATING -->
     <!-- IF_ADDRESS --><div class="fact"><span class="lbl">Adresse</span><span class="v">__ADDRESS__</span></div><!-- ENDIF_ADDRESS -->
-    <!-- IF_PHONE --><div class="fact"><span class="lbl">Téléphone</span><span class="v"><a href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a></span></div><!-- ENDIF_PHONE -->
+    <!-- IF_PHONE --><div class="fact"><span class="lbl">Téléphone</span><span class="v"><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a></span></div><!-- ENDIF_PHONE -->
   </div>
-</div>
+</div><!-- ENDIF_FACTS -->
 
 <section class="about" id="a-propos" data-section="about">
   <div class="wrap">
@@ -268,12 +403,16 @@ html.dh-off .dh-cta{display:none}
 </section>
 
 <section class="services panel" id="services" data-section="services">
-  <div class="wrap">
-    <span class="lbl" data-reveal>Services</span>
-    <h2 data-reveal style="margin-top:1rem">Services</h2>
-    <ul class="sv">
-      <!-- BEGIN_SERVICES --><li data-reveal><span class="n">__SERVICE_INDEX__</span><h3>__SERVICE_NAME__</h3><!-- IF_SERVICE_DESC --><p>__SERVICE_DESCRIPTION__</p><!-- ENDIF_SERVICE_DESC --></li><!-- END_SERVICES -->
-    </ul>
+  <div class="wrap sv-grid">
+    <div>
+      <span class="lbl" data-reveal>Services</span>
+      <h2 data-reveal style="margin-top:1rem">Services</h2>
+      <ul class="sv">
+        <!-- BEGIN_SERVICES --><li data-reveal><span class="n">__SERVICE_INDEX__</span><h3>__SERVICE_NAME__</h3><!-- IF_SERVICE_DESC --><p>__SERVICE_DESCRIPTION__</p><!-- ENDIF_SERVICE_DESC --></li><!-- END_SERVICES -->
+      </ul>
+      <!-- IF_SERVICES_GENERIC --><p class="sv-note" style="font-size:.875rem;color:var(--color-muted);margin-top:1rem">Liste indicative, à confirmer avec le salon.</p><!-- ENDIF_SERVICES_GENERIC -->
+    </div>
+    <figure class="sv-img"__FEATURE_ILLUS_ATTR__ data-reveal><img src="__FEATURE_IMAGE__" alt="__FEATURE_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';var l=document.getElementById('illus-hero');if(l)l.hidden=false;" loading="lazy" width="1600" height="2133"></figure>
   </div>
 </section>
 
@@ -281,9 +420,9 @@ html.dh-off .dh-cta{display:none}
   <!-- IF_GALLERY -->
   <div class="wrap">
     <div class="gal" data-reveal>
-      <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="1000"></figure><!-- END_GALLERY -->
+      <!-- BEGIN_GALLERY --><figure__GALLERY_ILLUS_ATTR__><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="1000"></figure><!-- END_GALLERY -->
     </div>
-    <!-- IF_GALLERY_ILLUSTRATION --><p class="cap-ill">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
+    
   </div>
   <!-- ENDIF_GALLERY -->
 </section>
@@ -318,7 +457,8 @@ html.dh-off .dh-cta{display:none}
     <h2 data-reveal style="margin-top:1rem">Nous trouver</h2>
     <div class="cols" data-reveal>
       <!-- IF_ADDRESS --><div><h3>Adresse</h3><address>__ADDRESS__</address><!-- IF_MAPS --><p style="margin-top:1rem"><a href="__MAPS_URL__" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p><!-- ENDIF_MAPS --></div><!-- ENDIF_ADDRESS -->
-      <!-- IF_PHONE --><div><h3>Téléphone</h3><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- IF_EMAIL --><p style="margin-top:1rem"><a href="mailto:__EMAIL__">__EMAIL__</a></p><!-- ENDIF_EMAIL --></div><!-- ENDIF_PHONE -->
+      <!-- IF_PHONE --><div><h3>Téléphone</h3><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a></div><!-- ENDIF_PHONE -->
+      <!-- IF_EMAIL --><div><h3>Courriel</h3><p style="margin:0"><a href="mailto:__EMAIL__">__EMAIL__</a></p></div><!-- ENDIF_EMAIL -->
       <!-- IF_HOURS --><div><h3>Heures</h3><ul class="hours"><!-- BEGIN_HOURS --><li><span>__HOURS_DAY__</span><span>__HOURS_TIME__</span></li><!-- END_HOURS --></ul></div><!-- ENDIF_HOURS -->
     </div>
     <!-- IF_MAPS_EMBED --><iframe class="map" src="__MAPS_EMBED_URL__" title="Carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><!-- ENDIF_MAPS_EMBED -->
@@ -361,11 +501,27 @@ var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
 function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
 if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
 m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
-d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus();}});}
 var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
 else{els.forEach(function(el){el.classList.add('in');});}
 })();
+</script>
+<script>
+(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* H1 découpé en mots (le texte reste lisible sans JS) */
+var h=document.querySelector('.hero h1');
+if(h&&!rm){var t=h.textContent.trim(),w=t.split(/\s+/);h.setAttribute('aria-label',t);h.textContent='';
+w.forEach(function(x,i){var s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',Math.min(i,7));s.textContent=x;h.appendChild(s);if(i<w.length-1)h.appendChild(document.createTextNode(' '));});}
+/* Texte courbe : pause hors écran, au survol, au focus, bouton pause, statique sous reduce */
+var c=document.querySelector('.curve');if(!c)return;var svg=c.querySelector('svg'),b=c.querySelector('.curve-pause'),user=false,vis=true,hov=false;
+function upd(){if(!svg.pauseAnimations)return;(user||!vis||hov)?svg.pauseAnimations():svg.unpauseAnimations();}
+if(rm){user=true;b.hidden=true;}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;upd();}).observe(c);
+c.addEventListener('mouseenter',function(){hov=true;upd();});c.addEventListener('mouseleave',function(){hov=false;upd();});
+svg.addEventListener('focusin',function(){hov=true;upd();});svg.addEventListener('focusout',function(){hov=false;upd();});
+b.addEventListener('click',function(){user=!user;b.setAttribute('aria-pressed',String(user));b.textContent=user?'Lecture':'Pause';upd();});
+upd();})();
 </script>
 </body>
 </html>
