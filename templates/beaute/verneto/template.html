@@ -240,7 +240,7 @@ html.dh-off .dh-cta{display:none}
         </div>
       </div>
       <figure>
-        <img src="__HERO_IMAGE__" alt="__HERO_ALT__" fetchpriority="high" width="1600" height="1280">
+        <img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';" fetchpriority="high" width="1600" height="1280">
         <!-- IF_HERO_ILLUSTRATION --><figcaption class="mono">Photo d’illustration</figcaption><!-- ENDIF_HERO_ILLUSTRATION -->
       </figure>
     </div>
@@ -276,7 +276,7 @@ html.dh-off .dh-cta{display:none}
   <!-- IF_GALLERY -->
   <div class="wrap">
     <div class="rail" data-reveal>
-      <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
+      <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
     </div>
     <!-- IF_GALLERY_ILLUSTRATION --><p class="note mono">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
   </div>
