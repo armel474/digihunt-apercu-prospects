@@ -3,15 +3,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Maison Des Cils — Salon spécialisé dans le travail des cils à Lévis</title>
-<meta name="description" content="Salon spécialisé dans le travail des cils à Lévis">
+<meta name="description" content="La Maison Des Cils">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#7c1828">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js';</script>
 <style>
 :root{
@@ -40,7 +40,6 @@ em{font-style:italic}
 /* Bandeau : bande laque centrée */
 .bar{position:sticky;top:0;z-index:100;background:var(--color-accent);color:var(--color-accent-ink);text-align:center;padding:.45rem 0;font:500 .8125rem/1.45 var(--brico);letter-spacing:.04em}
 .bar a{color:var(--color-accent-ink);text-underline-offset:3px;margin-left:.5rem;white-space:nowrap}
-.bar a:hover{text-decoration-style:double}
 .badge{text-align:center;color:var(--color-muted);font:500 .75rem/1.3 var(--brico);letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1rem;border-bottom:1px solid rgba(108,91,88,.35)}
 
 /* En-tête centré façon masthead */
@@ -49,16 +48,13 @@ header.mast .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand{font:400 1.7rem/1 var(--serif);text-decoration:none;max-width:70%}
 .nav{display:none}
 .nav a,.menu a{font:600 .78rem var(--brico);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:4px;transition:background-size .5s var(--ease)}
-.nav a:hover,.menu a:hover{background-size:100% 1px}
 .burger{font:600 .78rem var(--brico);letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--color-ink);color:var(--color-ink);min-height:44px;padding:.5rem 1rem;cursor:pointer}
 .menu{display:none;border-top:1px solid var(--color-line);background:var(--color-bg)}
 .menu.open{display:block}
 header.mast .menu .wrap{display:grid;padding:.4rem 0 1.2rem}
 .menu a{display:block;padding:1rem 0;background:none;border-bottom:1px solid rgba(108,91,88,.35);font-size:.9rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:50px;padding:.9rem 1.8rem;background:var(--color-accent);color:var(--color-accent-ink);border:1px solid var(--color-accent);font:600 .8rem/1 var(--brico);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .5s var(--ease),color .5s var(--ease),letter-spacing .5s var(--ease)}
-.btn:hover{background:var(--color-ink);border-color:var(--color-ink);letter-spacing:.2em}
 .btn.line{background:transparent;color:var(--color-ink);border-color:var(--color-ink)}
-.btn.line:hover{background:var(--color-ink);color:var(--color-paper)}
 .head-cta{display:none}
 
 /* Hero : page de revue */
@@ -72,7 +68,6 @@ header.mast .menu .wrap{display:grid;padding:.4rem 0 1.2rem}
 .plate::before{content:"";position:absolute;inset:-.9rem .9rem .9rem -.9rem;border:1px solid var(--color-accent);z-index:0}
 .plate .ph{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/5;background:var(--color-cream)}
 .plate img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.plate:hover img{transform:scale(1.035)}
 .colophon{margin-top:1.4rem;color:var(--color-muted);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem}
 @keyframes paper{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
@@ -98,7 +93,6 @@ h2 em{color:var(--color-accent)}
 .look figure{margin:0}
 .look .ph{overflow:hidden;background:var(--color-bg);aspect-ratio:3/4}
 .look img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.look figure:hover img{transform:scale(1.04)}
 .look figcaption{font:600 .7rem/1 var(--brico);letter-spacing:.18em;text-transform:uppercase;color:var(--color-muted);padding-top:.7rem}
 .look figure:nth-child(n+3){display:none}
 .look .pn{color:var(--color-muted);margin-top:1.2rem}
@@ -107,7 +101,6 @@ h2 em{color:var(--color-accent)}
 .edit li{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem .6rem;padding:1.5rem 0;border-bottom:1px solid var(--color-line)}
 .edit .n{font:600 .78rem var(--brico);letter-spacing:.12em;color:var(--color-accent);padding-top:.7rem}
 .edit h3{font-size:clamp(1.9rem,4.6vw,3.2rem);transition:font-style .3s,color .5s var(--ease),transform .5s var(--ease)}
-.edit li:hover h3{font-style:italic;color:var(--color-accent);transform:translateX(.4rem)}
 .edit p{grid-column:2;margin:.3rem 0 0;color:var(--color-muted);max-width:36rem}
 
 .reviews{background:var(--color-accent);color:var(--color-paper)}
@@ -135,7 +128,6 @@ h2 em{color:var(--color-accent)}
 .contact address{font:400 1.7rem/1.2 var(--serif);font-style:normal}
 .contact .tel{font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--serif);text-decoration:none;border-bottom:1px solid #e9b8c0}
 .contact a{text-underline-offset:4px;transition:color .4s}
-.contact a:hover{color:#e9b8c0}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(247,241,229,.3)}
 .map{width:100%;aspect-ratio:16/9;border:0;margin-top:2rem;filter:sepia(.4)}
@@ -171,6 +163,18 @@ footer a{color:#fff;text-underline-offset:3px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;transform:none}
 }
+
+/* Survols réservés aux souris (déplacés depuis le style d’origine) */
+@media (hover:hover) and (pointer:fine){
+.bar a:hover{text-decoration-style:double}
+.nav a:hover,.menu a:hover{background-size:100% 1px}
+.btn:hover{background:var(--color-ink);border-color:var(--color-ink);letter-spacing:.2em}
+.btn.line:hover{background:var(--color-ink);color:var(--color-paper)}
+.plate:hover img{transform:scale(1.035)}
+.look figure:hover img{transform:scale(1.04)}
+.edit li:hover h3{font-style:italic;color:var(--color-accent);transform:translateX(.4rem)}
+.contact a:hover{color:#e9b8c0}
+}
 /* Bandeau CTA DigiHunt (fixe, bas d'écran) */
 body{padding-bottom:var(--dh-h,120px)}
 html.dh-off body{padding-bottom:0}
@@ -194,6 +198,144 @@ html.dh-off .dh-cta{display:none}
   @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+/* === DH tronc commun v4 (coller à la fin du style principal, avant <style id="overrides">) === */
+/* Ne jamais écrire la balise fermante de style dans un commentaire CSS. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+/* --dh-h est mesurée par le script du bandeau (0 quand il est fermé) : pas de seconde variable */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:4.5rem;scroll-padding-bottom:calc(var(--dh-h,0px) + 8px)}
+html.dh-off{--dh-h:0px}
+body{padding-bottom:var(--dh-h,0px)}
+.hero,.cover{min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px))}
+/* --hero-y = hauteur au-dessus du héros (bandeau du haut, badge, en-tête), mesurée au chargement : sans elle, un héros aligné en bas passe sous le bandeau */
+a,button{touch-action:manipulation}
+/* Cibles 44 px */
+.bar a{display:inline-flex;align-items:center;min-height:44px;padding-block:.75rem;margin-block:-.75rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.nav a,.tel{display:inline-flex;align-items:center;min-height:44px}
+.nav a{min-width:44px;justify-content:center}
+footer a,a[href*="google.com/maps"]{display:inline-flex;align-items:center;min-height:44px}
+/* Retour au tap */
+.btn,.dh-go,[data-menu-btn]{transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn:active,.dh-go:active,[data-menu-btn]:active{transform:scale(.97)}
+/* Menu : pas de burger sans lien ; bandeau rangé pendant que le menu est ouvert */
+header:not(:has([data-menu] a)) [data-menu-btn]{display:none}
+html:has([data-menu].open) .dh-cta{transform:translateY(100%);transition:transform .2s var(--ease-out)}
+section[id]{scroll-margin-top:var(--bar-h,40px)}
+/* Photos d'illustration : chaque vignette de secours porte sa mention */
+figure[data-illus]{position:relative}
+figure[data-illus]::after{content:"Photo d’illustration";position:absolute;left:.5rem;bottom:.5rem;padding:.25rem .5rem;font:500 .75rem/1.3 system-ui,-apple-system,sans-serif;background:rgba(255,255,255,.9);color:#1a1a1a;pointer-events:none}
+[hidden]{display:none!important}
+/* Bande de preuve (note Google seule, sans section Avis) */
+.proof{padding:1rem 0;border-bottom:1px solid var(--color-line,rgba(0,0,0,.12))}
+.proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.9375rem}
+.proof strong{font-size:1.125rem}
+/* Bandeau DigiHunt : variante A, texte complet compact (106-124 px à 390/360) */
+@media (max-width:859px){
+  .dh-cta .dh-in{gap:.5rem;padding:.6rem 3.25rem .6rem 1rem}
+  .dh-cta p{font-size:.8125rem;line-height:1.35}
+  .dh-cta .dh-go{min-height:44px;padding:.5rem 1rem;font-size:.875rem}
+  .dh-cta .dh-x{top:.1rem;right:.25rem}
+}
+/* Entrée du bandeau après celle du héros */
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .4s var(--ease-out) .9s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.dh-go:active,[data-menu-btn]:active{transform:none}
+  /* garder un fondu doux au lieu de tout couper */
+  .js [data-reveal]{transition:opacity .2s linear!important;transform:none!important}
+}
+/* === LACA v2 (coller après le tronc commun) === */
+/* Le grain passe dans le fond du body : plus de calque fixe en multiply au-dessus de tout */
+body::before{content:none}
+body{background-color:var(--color-bg)}
+h1,h2,h3{color:var(--color-accent)}
+h2{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.008em;line-height:1}
+/* En-tête : logo sans empattement à gauche, navigation à droite */
+header.mast{border-bottom:0;padding:1.1rem 0}
+.brand{font:700 1.25rem/1.1 var(--brico);letter-spacing:-.01em;color:var(--color-accent)}
+.nav a,.menu a{font:500 .9375rem var(--body);letter-spacing:0;text-transform:none}
+.burger{font:500 .9375rem var(--body);letter-spacing:0;text-transform:none;border-radius:999px;border-color:rgba(38,25,34,.35)}
+/* Boutons pilule, sans capitales espacées, flèche ↗ ; le lien texte sert de second bouton */
+.btn{border-radius:999px;min-height:48px;padding:.8rem 1.6rem;font:600 .9375rem/1 var(--body);letter-spacing:0;text-transform:none}
+.btn::after{content:"↗";font-size:1em;line-height:1}
+.btn.line::after{content:none}
+.btn.line{border-radius:0;border:0;border-bottom:1px solid currentColor;padding:.6rem 0;min-height:44px;background:none;color:var(--color-ink)}
+/* Hero partagé : texte 5 colonnes, photo 7 colonnes, rayon 4 px, sans cadre décalé */
+.hero{padding:2rem 0 4rem}
+.issue{border:0;padding:0;margin-bottom:1.6rem;font-size:.8125rem}
+.hero h1{font-size:clamp(3.2rem,8.4vw,6.5rem);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.hero h1.is-long{font-size:clamp(2.8rem,6.4vw,5rem)}
+.hero h1 em{font-style:italic}
+.hero h1 + .sub,.hero .sub{font:400 1.0625rem/1.65 var(--body);color:var(--color-muted);max-width:30rem;margin:1.4rem 0 2rem}
+.plate{margin:0}
+.plate::before{content:none}
+.plate .ph{border-radius:4px;aspect-ratio:5/4}
+.colophon{font-size:.8125rem!important;margin-top:.8rem}
+.about .col p:first-of-type::first-letter{all:unset}
+/* Rythme papier uniquement : avis sur papier, contact sur papier foncé */
+.look{background:transparent}
+.look .sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
+.look .ph{border-radius:2px}
+.reviews{background:var(--color-bg);color:var(--color-ink)}
+.reviews .kicker{color:var(--color-accent)}
+.reviews .kicker::after{background:var(--color-line)}
+.reviews h2 em{color:var(--color-accent)}
+.reviews .stars{color:rgba(124,24,40,.25)}
+.reviews .stars-fill{color:var(--color-accent)}
+.rq article{border-top-color:var(--color-line)}
+.rq .cap{font-size:.8125rem}
+.contact{background:var(--color-cream);color:var(--color-ink)}
+.contact .kicker,.contact h2 em{color:var(--color-accent)}
+.contact .kicker::after{background:var(--color-line)}
+.contact h3{color:var(--color-muted)}
+.contact .tel{border-bottom-color:var(--color-accent);color:var(--color-accent)}
+.hours li{border-bottom-color:rgba(108,91,88,.3)}
+.map{filter:none;border-radius:4px}
+footer{background:var(--color-cream);color:var(--color-muted);border-top-color:rgba(108,91,88,.3)}
+footer a{color:var(--color-accent)}
+.edit li:hover h3{transform:none}
+@media (min-width:900px){
+  header.mast .wrap{display:flex;justify-content:space-between}
+  .brand{font-size:1.4rem;text-align:left;order:-1}
+  .nav{margin-left:auto;gap:2rem}
+  .hero{padding:3rem 0 6rem}
+  .hero .grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:center}
+  .look .sheet{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rq{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (hover:none){.look figure:hover img,.plate:hover img{transform:none}}
+/* Bande de preuve papier */
+.proof{border-bottom:1px solid rgba(108,91,88,.3)}
+.proof strong{font:400 2rem/1 var(--serif);color:var(--color-accent)}
+.proof span{color:var(--color-muted)}
+/* Module signature : 3 cartes photo */
+.look .sheet{display:grid;grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.5rem}
+.look figure{scroll-snap-align:start}
+.look figure:nth-child(n+3){display:block}
+.look figure:nth-child(n+4){display:none}
+.look figure:nth-child(even){margin-top:0}
+.look .ph{aspect-ratio:1/1;border-radius:4px}
+/* Pied de page bordeaux */
+footer{background:var(--color-accent);color:#f7f1e5;border-top:0}
+footer a{color:#f7f1e5}
+@media (min-width:900px){
+  .look .sheet{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:1.5rem}
+  /* Soins sur 2 colonnes */
+  .edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}
+  .edit li{grid-template-columns:3rem minmax(0,1fr)}
+  .edit p{grid-column:2;grid-row:auto;margin:.3rem 0 0}
+}
+/* Mouvement (Revue Motion et Mobile, LACA) */
+.btn{transition:transform .16s var(--ease-out),background-color .2s,color .2s}
+.btn:hover{letter-spacing:0}
+.hero h1{animation:paper .6s var(--ease-out) both}
+.hero h1 + .sub,.hero .sub{animation:paper .6s var(--ease-out) .08s both}
+[data-reveal]{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.js [data-reveal]{transform:translateY(8px)}
+.edit h3{transition:transform .2s var(--ease-out)}
+.issue:not(:has(*:not(:empty))){display:none}
+@media (max-height:700px){.hero,.cover{min-height:auto;padding-block:24px 32px}.hero h1,.cover h1,.hero h1.is-long,.cover h1.is-long{font-size:clamp(2.25rem,11vw,3rem)}}
 </style>
 <style id="overrides"></style>
 </head>
@@ -207,30 +349,31 @@ html.dh-off .dh-cta{display:none}
     <nav class="nav" aria-label="Navigation principale">
       
       <a href="#services">Services</a>
-      <a href="#avis">Avis</a>
+      
       <a href="#contact">Nous trouver</a>
     </nav>
     <a class="brand" href="#haut">La Maison Des Cils</a>
-    <div class="head-cta"><a class="btn" href="tel:+14183043011">Réserver une visite</a></div>
+    <div class="head-cta"><a class="btn" href="tel:+14183043011">Appeler</a></div>
     <button class="burger" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <div class="menu" id="menu" data-menu><div class="wrap">
     
     <a href="#services">Services</a>
-    <a href="#avis">Avis</a>
+    
     <a href="#contact">Nous trouver</a>
     <a href="tel:+14183043011">(418) 304-3011</a>
   </div></div>
 </header>
+<script>(function(){var d=document,h=d.documentElement,bar=d.querySelector('.bar'),bd=d.querySelector('.badge'),hd=d.querySelector('header');function f(){try{if(bar)h.style.setProperty('--bar-h',bar.offsetHeight+'px');if(hd)h.style.setProperty('--hero-y',Math.max(0,Math.round(hd.getBoundingClientRect().bottom+(window.pageYOffset||0)+(parseFloat(getComputedStyle(hd).marginBottom)||0)))+'px');}catch(e){}}f();try{if(window.ResizeObserver){var ro=new ResizeObserver(f);[bar,bd,hd].forEach(function(e){if(e)ro.observe(e)});}}catch(e){}addEventListener('resize',f);})();</script>
 
 <main id="contenu">
 <div class="hero" id="haut">
   <div class="wrap">
-    <div class="issue cap"><span>Salon spécialisé dans le travail des cils · Lévis</span><span>Note Google 4,9 / 5</span></div>
+    <div class="issue cap"><span>La Maison Des Cils · Lévis</span></div>
     <div class="grid">
       <div>
-        <h1>La Maison Des Cils</h1>
-        <p class="sub">Salon spécialisé dans le travail des cils à Lévis</p>
+        <h1 class="is-long">Salon spécialisé dans le travail des cils à <em>Lévis</em></h1>
+        
         <div class="actions">
           <a class="btn" href="tel:+14183043011">Appeler le salon</a>
           <a class="btn line" href="tel:+14183043011">(418) 304-3011</a>
@@ -238,22 +381,24 @@ html.dh-off .dh-cta{display:none}
       </div>
       <div>
         <figure class="plate" style="margin-bottom:0">
-          <div class="ph"><img src="/assets/fallback/cils/hero.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/hero.webp';" fetchpriority="high" width="1200" height="1500"></div>
+          <div class="ph"><img src="/assets/fallback/cils/hero.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/hero.webp';var l=document.getElementById('illus-hero');if(l)l.hidden=false;" fetchpriority="high" width="1200" height="1500"></div>
         </figure>
-        <p class="colophon cap" style="font-size:.7rem"><span>Lévis</span><span>Photo d’illustration</span></p>
+        <p class="colophon cap"><span>Lévis</span><span id="illus-hero">Photo d’illustration</span></p>
       </div>
     </div>
   </div>
 </div>
+
+<div class="proof" aria-label="Note Google"><div class="wrap"><strong>4,9</strong><span>sur 5 sur Google</span><span>101 avis</span></div></div>
 
 <section class="look" aria-label="Photos">
   
   <div class="wrap">
     <p class="kicker cap" data-reveal>Lookbook</p>
     <div class="sheet" data-reveal>
-      <figure><div class="ph"><img src="/assets/fallback/cils/g1.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g1.webp';" loading="lazy" width="900" height="1200"></div></figure><figure><div class="ph"><img src="/assets/fallback/cils/g2.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g2.webp';" loading="lazy" width="900" height="1200"></div></figure><figure><div class="ph"><img src="/assets/fallback/cils/g3.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g3.webp';" loading="lazy" width="900" height="1200"></div></figure><figure><div class="ph"><img src="/assets/fallback/cils/g4.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g4.webp';" loading="lazy" width="900" height="1200"></div></figure>
+      <figure data-illus><div class="ph"><img src="/assets/fallback/cils/g1.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g1.webp';" loading="lazy" width="900" height="1200"></div></figure><figure data-illus><div class="ph"><img src="/assets/fallback/cils/g2.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g2.webp';" loading="lazy" width="900" height="1200"></div></figure><figure data-illus><div class="ph"><img src="/assets/fallback/cils/g3.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g3.webp';" loading="lazy" width="900" height="1200"></div></figure><figure data-illus><div class="ph"><img src="/assets/fallback/cils/g4.webp" alt="Photo d’illustration — La Maison Des Cils" onerror="this.onerror=null;this.src='/assets/fallback/cils/g4.webp';" loading="lazy" width="900" height="1200"></div></figure>
     </div>
-    <p class="pn cap">Photos d’illustration</p>
+    
   </div>
   
 </section>
@@ -265,21 +410,13 @@ html.dh-off .dh-cta{display:none}
     <ul class="edit">
       <li data-reveal><span class="n">01</span><h3>Salon spécialisé dans le travail des cils</h3></li>
     </ul>
-  </div>
-</section>
-
-<section class="reviews" id="avis" data-section="reviews">
-  <div class="wrap">
-    <p class="kicker cap" data-reveal>Avis</p>
-    <h2 data-reveal>Ce que disent <em>les clients</em></h2>
-    <div class="rtop" data-reveal><span class="big">4,9</span><span class="stars" role="img" aria-label="Note : 4,9 sur 5"><span class="stars-fill" aria-hidden="true" style="--pct:98%">★★★★★</span></span><span>sur 5 · 101 avis Google</span></div>
     
   </div>
 </section>
 
 <section class="cta" data-section="cta">
   <div class="wrap" data-reveal>
-    <h2>Une question ? <em>Écrivez-nous</em> ou appelez.</h2>
+    <h2>Une question ? <em>Appelez-nous.</em></h2>
     <a class="btn" href="tel:+14183043011">Appeler le salon</a>
   </div>
 </section>
@@ -290,6 +427,7 @@ html.dh-off .dh-cta{display:none}
     <h2 data-reveal>Nous <em>trouver</em></h2>
     <div class="cols" data-reveal>
       <div><h3>Téléphone</h3><a class="tel" href="tel:+14183043011">(418) 304-3011</a></div>
+      
       <div><h3>Adresse</h3><address>1547 Rue de la Vanille, Levis, Quebec G6Z 0H3</address><p style="margin-top:1rem"><a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Maison%20Des%20Cils%201547%20Rue%20de%20la%20Vanille%2C%20Levis%2C%20Quebec%20G6Z%200H3" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p></div>
       <div><h3>Heures</h3><ul class="hours"><li><span>Lundi</span><span>09:00 – 17:00</span></li><li><span>Mardi</span><span>10:00 – 20:00</span></li><li><span>Mercredi</span><span>09:00 – 17:00</span></li><li><span>Jeudi</span><span>10:00 – 20:00</span></li><li><span>Vendredi</span><span>09:00 – 17:00</span></li><li><span>Samedi</span><span>Fermé</span></li><li><span>Dimanche</span><span>Fermé</span></li></ul></div>
     </div>
@@ -333,7 +471,7 @@ var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
 function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
 if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
 m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
-d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus();}});}
 var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
 else{els.forEach(function(el){el.classList.add('in');});}
