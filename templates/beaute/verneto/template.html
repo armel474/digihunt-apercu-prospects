@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__PAGE_TITLE__</title>
 <meta name="description" content="__META_DESCRIPTION__">
 <meta name="robots" content="noindex, nofollow">
@@ -40,7 +40,6 @@ a{color:inherit}
 .bar{position:sticky;top:0;z-index:60;background:var(--color-bg);border-bottom:1px solid var(--color-strong);padding:.5rem 0;font:500 .75rem/1.4 var(--mono);letter-spacing:.03em;color:var(--color-ink)}
 .bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1.2rem}
 .bar a{color:var(--color-strong);text-underline-offset:3px}
-.bar a:hover{text-decoration-thickness:2px}
 .badge{font:500 .75rem/1.3 var(--mono);color:var(--color-muted);padding:.35rem 0;border-bottom:1px dotted var(--color-accent)}
 
 /* En-tête */
@@ -50,18 +49,14 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .nav{display:none}
 .nav a,.menu a{font:500 .8125rem var(--mono);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;position:relative;padding:.4rem 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--color-strong);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-.nav a:hover::after{transform:scaleX(1)}
 .burger{font:500 .8125rem var(--mono);text-transform:uppercase;background:var(--color-strong);color:#fff;border:0;min-height:44px;padding:.6rem 1.1rem;cursor:pointer}
 .menu{display:none;border-top:1px solid var(--color-strong)}
 .menu.open{display:block}
 header.top .menu .wrap{display:grid;padding:.5rem 0 1.2rem;min-height:0}
 .menu a{display:block;font-size:.95rem;padding:.9rem 0;border-bottom:1px solid var(--color-accent)}
 .btn{display:inline-flex;align-items:center;gap:.8rem;min-height:50px;padding:.85rem 1.5rem;background:var(--color-strong);color:#fff;font:700 1rem/1 var(--head);letter-spacing:-.01em;text-decoration:none;border:1.5px solid var(--color-strong);position:relative;overflow:hidden;transition:background .35s var(--ease),color .35s var(--ease)}
-.btn:hover{background:transparent;color:var(--color-strong)}
 .btn.ghost{background:transparent;color:var(--color-strong)}
-.btn.ghost:hover{background:var(--color-strong);color:#fff}
 .btn .arr{font-family:var(--mono);transition:transform .35s var(--ease)}
-.btn:hover .arr{transform:translateX(5px)}
 .head-cta{display:none}
 
 /* Une de magazine */
@@ -74,7 +69,6 @@ header.top .menu .wrap{display:grid;padding:.5rem 0 1.2rem;min-height:0}
 .cover .actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .cover figure{margin:0;position:relative;overflow:hidden;background:var(--color-cream);aspect-ratio:4/5}
 .cover figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.cover figure:hover img{transform:scale(1.03)}
 .cover figcaption{position:absolute;left:0;bottom:0;background:var(--color-bg);padding:.4rem .8rem;color:var(--color-ink)}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
@@ -104,7 +98,6 @@ section{padding:4.5rem 0}
 .svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-strong)}
 .svc li{display:grid;grid-template-columns:3.2rem 1fr;gap:.2rem 1rem;padding:1.5rem 0;border-bottom:1px solid var(--color-strong)}
 .svc .n{font:500 .9rem var(--mono);color:var(--color-muted);padding-top:.55rem;transition:color .4s var(--ease),transform .4s var(--ease)}
-.svc li:hover .n{color:var(--color-strong);transform:translateX(4px)}
 .svc h3{font-size:clamp(1.6rem,4vw,2.8rem)}
 .svc p{grid-column:2;margin:.4rem 0 0;max-width:38rem;color:var(--color-muted)}
 
@@ -112,7 +105,6 @@ section{padding:4.5rem 0}
 .gal figure{margin:0;overflow:hidden;background:var(--color-cream);aspect-ratio:1}
 .gal figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.gal figure:hover img{transform:scale(1.04)}
 .note{color:var(--color-muted);margin-top:1rem}
 
 .reviews .rl{display:grid;gap:0;border-top:1px solid var(--color-strong)}
@@ -130,10 +122,8 @@ section{padding:4.5rem 0}
 .contact h3{font:500 .8125rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#ddd0e3;margin-bottom:.7rem}
 .contact address{font-style:normal;font-size:1.3rem;line-height:1.45}
 .contact a{text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-thickness .25s}
-.contact a:hover{text-decoration-thickness:3px}
 .contact .tel{font:800 clamp(2rem,6vw,3.6rem)/1 var(--head);letter-spacing:-.03em;text-decoration:none;display:inline-block;border-bottom:2px solid var(--color-accent)}
 .contact .btn{background:#fff;color:var(--color-strong);border-color:#fff;margin-top:1.4rem}
-.contact .btn:hover{background:transparent;color:#fff}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.28)}
 .map{width:100%;aspect-ratio:16/9;border:0;margin-top:2rem}
@@ -173,6 +163,20 @@ footer a{color:var(--color-strong);text-underline-offset:3px}
   .js [data-reveal]{opacity:1;transform:none}
   .js .sec-head{background-size:100% 2px}
 }
+
+/* Survols réservés aux souris (déplacés depuis le style d’origine) */
+@media (hover:hover) and (pointer:fine){
+.bar a:hover{text-decoration-thickness:2px}
+.nav a:hover::after{transform:scaleX(1)}
+.btn:hover{background:transparent;color:var(--color-strong)}
+.btn.ghost:hover{background:var(--color-strong);color:#fff}
+.btn:hover .arr{transform:translateX(5px)}
+.cover figure:hover img{transform:scale(1.03)}
+.svc li:hover .n{color:var(--color-strong);transform:translateX(4px)}
+.gal figure:hover img{transform:scale(1.04)}
+.contact a:hover{text-decoration-thickness:3px}
+.contact .btn:hover{background:transparent;color:#fff}
+}
 /* Bandeau CTA DigiHunt (fixe, bas d'écran) */
 body{padding-bottom:var(--dh-h,120px)}
 html.dh-off body{padding-bottom:0}
@@ -196,6 +200,133 @@ html.dh-off .dh-cta{display:none}
   @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+/* === DH tronc commun v4 (coller à la fin du style principal, avant <style id="overrides">) === */
+/* Ne jamais écrire la balise fermante de style dans un commentaire CSS. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+/* --dh-h est mesurée par le script du bandeau (0 quand il est fermé) : pas de seconde variable */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:4.5rem;scroll-padding-bottom:calc(var(--dh-h,0px) + 8px)}
+html.dh-off{--dh-h:0px}
+body{padding-bottom:var(--dh-h,0px)}
+.hero,.cover{min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px))}
+/* --hero-y = hauteur au-dessus du héros (bandeau du haut, badge, en-tête), mesurée au chargement : sans elle, un héros aligné en bas passe sous le bandeau */
+a,button{touch-action:manipulation}
+/* Cibles 44 px */
+.bar a{display:inline-flex;align-items:center;min-height:44px;padding-block:.75rem;margin-block:-.75rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.nav a,.tel{display:inline-flex;align-items:center;min-height:44px}
+.nav a{min-width:44px;justify-content:center}
+footer a,a[href*="google.com/maps"]{display:inline-flex;align-items:center;min-height:44px}
+/* Retour au tap */
+.btn,.dh-go,[data-menu-btn]{transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn:active,.dh-go:active,[data-menu-btn]:active{transform:scale(.97)}
+/* Menu : pas de burger sans lien ; bandeau rangé pendant que le menu est ouvert */
+header:not(:has([data-menu] a)) [data-menu-btn]{display:none}
+html:has([data-menu].open) .dh-cta{transform:translateY(100%);transition:transform .2s var(--ease-out)}
+section[id]{scroll-margin-top:var(--bar-h,40px)}
+/* Photos d'illustration : chaque vignette de secours porte sa mention */
+figure[data-illus]{position:relative}
+figure[data-illus]::after{content:"Photo d’illustration";position:absolute;left:.5rem;bottom:.5rem;padding:.25rem .5rem;font:500 .75rem/1.3 system-ui,-apple-system,sans-serif;background:rgba(255,255,255,.9);color:#1a1a1a;pointer-events:none}
+[hidden]{display:none!important}
+/* Bande de preuve (note Google seule, sans section Avis) */
+.proof{padding:1rem 0;border-bottom:1px solid var(--color-line,rgba(0,0,0,.12))}
+.proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.9375rem}
+.proof strong{font-size:1.125rem}
+/* Bandeau DigiHunt : variante A, texte complet compact (106-124 px à 390/360) */
+@media (max-width:859px){
+  .dh-cta .dh-in{gap:.5rem;padding:.6rem 3.25rem .6rem 1rem}
+  .dh-cta p{font-size:.8125rem;line-height:1.35}
+  .dh-cta .dh-go{min-height:44px;padding:.5rem 1rem;font-size:.875rem}
+  .dh-cta .dh-x{top:.1rem;right:.25rem}
+}
+/* Entrée du bandeau après celle du héros */
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .4s var(--ease-out) .9s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.dh-go:active,[data-menu-btn]:active{transform:none}
+  /* garder un fondu doux au lieu de tout couper */
+  .js [data-reveal]{transition:opacity .2s linear!important;transform:none!important}
+}
+/* === VERNETO v2 (coller après le tronc commun) === */
+:root{--color-bg:#e2dddd;--color-ink:#220d31;--color-muted:#5a4a63;--color-dark:#1a0a26;--color-linen:#ebe7e7}
+h1,h2,h3{font-weight:500;letter-spacing:-.01em;line-height:1}
+.brand{text-transform:uppercase;letter-spacing:.22em;font-weight:600;font-size:1rem}
+header.top{background:var(--color-dark);border-bottom-color:rgba(235,231,231,.18);color:var(--color-linen)}
+header.top .brand{color:var(--color-linen)}
+.nav a::after{background:var(--color-linen)}
+.burger{background:transparent;border:1px solid rgba(235,231,231,.6);border-radius:999px;color:var(--color-linen)}
+header.top .menu{border-top-color:rgba(235,231,231,.18)}
+.menu a{border-bottom-color:rgba(235,231,231,.18)}
+/* Boutons pilule + pastille ronde (signature de la référence) */
+.btn{border-radius:999px;padding:.45rem .45rem .45rem 1.3rem;gap:.9rem;font:500 .9375rem/1 var(--head);text-transform:uppercase;letter-spacing:.02em;min-height:48px}
+.btn .arr{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:rgba(235,231,231,.18)}
+.btn.ghost{padding:.45rem 1.3rem}
+header.top .btn{background:var(--color-linen);color:var(--color-strong);border-color:var(--color-linen)}
+header.top .btn .arr{background:rgba(52,20,75,.12)}
+/* Hero : photo plein cadre, titre en bas à droite du premier tiers */
+.cover{position:relative;padding:0;min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px));display:flex;flex-direction:column;justify-content:flex-end;background:var(--color-dark);color:var(--color-linen);isolation:isolate;overflow:hidden}
+.cover .wrap{padding:6rem 0 2rem}
+.cover .grid{display:block;margin:1.4rem 0 0}
+.cover figure{position:absolute;inset:0;margin:0;aspect-ratio:auto;z-index:-1;background:var(--color-dark)}
+.cover figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,10,38,.35) 0%,rgba(26,10,38,.4) 45%,rgba(26,10,38,.92) 100%)}
+.cover figcaption{left:auto;right:1rem;top:1rem;bottom:auto;z-index:1;background:rgba(235,231,231,.9);color:var(--color-ink)}
+.cover .meta{color:#d6d0db}
+.cover .rule{background:rgba(235,231,231,.45);height:1px}
+.cover h1{color:var(--color-linen);font-size:clamp(2.4rem,5vw,4.5rem);max-width:17ch;margin-top:1.2rem}
+.cover h1.is-long{font-size:clamp(2.1rem,4.6vw,3.8rem)}
+.cover .lead{color:var(--color-linen);font-size:1.0625rem;line-height:1.5;max-width:30rem}
+.cover .btn{background:var(--color-linen);color:var(--color-strong);border-color:var(--color-linen)}
+.cover .btn .arr{background:rgba(52,20,75,.12)}
+.cover .btn.ghost{background:transparent;color:var(--color-linen);border-color:rgba(235,231,231,.6)}
+.band{margin-top:0;background:var(--color-dark);border-top:1px solid rgba(235,231,231,.18)}
+/* Chapitre sombre : À propos */
+.about{background:var(--color-dark);color:var(--color-linen)}
+.about h2{color:var(--color-linen)}
+.about .sec-head{border-top-color:rgba(235,231,231,.4)}
+.js .about .sec-head{background-image:linear-gradient(var(--color-linen),var(--color-linen))}
+.about .sec-head .mono{color:#b9aec2}
+.about .copy p:first-child{color:var(--color-linen)}
+.about .copy p{color:#d6d0db}
+.rate{background:#34144b;border-radius:6px}
+/* Images : rayon 6 px, grille 2×2 sans trou au mobile */
+.gal figure{border-radius:6px}
+.gal figure:first-child{grid-column:auto;aspect-ratio:1}
+@media (min-width:900px){
+  .cover .wrap>h1,.cover .grid{margin-left:34%}
+  .cover .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
+  .cover .lead{margin:0}
+  .gal figure:first-child{aspect-ratio:4/5}
+}
+/* Moment : le premier paragraphe s'encre au défilement (navigateurs compatibles seulement) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .about .copy p:first-child{animation:vn-ink linear both;animation-timeline:view();animation-range:entry 5% cover 40%}
+    @keyframes vn-ink{from{opacity:.28}to{opacity:1}}
+  }
+}
+/* Bande de preuve : étiquette mono sur prune */
+.proof{background:var(--color-dark);color:var(--color-linen);border-bottom:1px solid rgba(235,231,231,.18);text-transform:uppercase;font-size:.75rem;letter-spacing:.06em}
+.proof .wrap{font-size:.75rem}
+.proof strong{font-size:.75rem;font-weight:500}
+/* Module signature : grandes cartes image */
+@media (min-width:900px){
+  .gal .rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .gal figure:first-child{grid-column:1/-1;aspect-ratio:21/9}
+  .gal figure{aspect-ratio:4/3}
+  .gal figure:nth-child(n+5){display:none}
+}
+/* Mouvement (Revue Motion et Mobile, Verneto) */
+[data-reveal]{transition:opacity .64s var(--ease-out),transform .64s var(--ease-out)}
+.js [data-reveal]{transform:translateY(32px)}
+.rule{animation:draw .7s var(--ease-out) .15s both}
+.svc li,.svc li *{transition-duration:.2s}
+/* === Passe 2 (contre-vérification) : Verneto === */
+.cover figure::after{background:linear-gradient(180deg,rgba(26,10,38,.4) 0%,rgba(26,10,38,.62) 38%,rgba(26,10,38,.72) 62%,rgba(26,10,38,.92) 100%)}
+.cover .meta{color:#fff}
+.services{background:#ebe7e7}
+@media (min-width:900px){.sec-head{grid-template-columns:1fr}}
+.contact .tel,.brand{font-weight:500}
+@media (max-height:700px){.hero,.cover{min-height:auto;padding-block:24px 32px}.hero h1,.cover h1,.hero h1.is-long,.cover h1.is-long{font-size:clamp(2.25rem,11vw,3rem)}}
 </style>
 <style id="overrides">__COLOR_OVERRIDES__</style>
 </head>
@@ -224,13 +355,14 @@ html.dh-off .dh-cta{display:none}
     <!-- IF_PHONE --><a href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- ENDIF_PHONE -->
   </div></div>
 </header>
+<script>(function(){var d=document,h=d.documentElement,bar=d.querySelector('.bar'),bd=d.querySelector('.badge'),hd=d.querySelector('header');function f(){try{if(bar)h.style.setProperty('--bar-h',bar.offsetHeight+'px');if(hd)h.style.setProperty('--hero-y',Math.max(0,Math.round(hd.getBoundingClientRect().bottom+(window.pageYOffset||0)+(parseFloat(getComputedStyle(hd).marginBottom)||0)))+'px');}catch(e){}}f();try{if(window.ResizeObserver){var ro=new ResizeObserver(f);[bar,bd,hd].forEach(function(e){if(e)ro.observe(e)});}}catch(e){}addEventListener('resize',f);})();</script>
 
 <main id="contenu">
 <div class="cover" id="haut">
   <div class="wrap">
-    <div class="meta mono"><!-- IF_EYEBROW --><span>__EYEBROW__</span><!-- ENDIF_EYEBROW --><!-- IF_RATING --><span>Google __RATING__ / 5<!-- IF_COUNT --> · __REVIEW_COUNT__ avis<!-- ENDIF_COUNT --></span><!-- ENDIF_RATING --></div>
+    <div class="meta mono"><!-- IF_EYEBROW --><span>__EYEBROW__</span><!-- ENDIF_EYEBROW --></div>
     <div class="rule"></div>
-    <h1>__HERO_TITLE__</h1>
+    <h1 class="__HERO_LEN__">__HERO_TITLE__</h1>
     <div class="grid">
       <div class="txt">
         <!-- IF_HERO_SUB --><p class="lead">__HERO_SUBTITLE__</p><!-- ENDIF_HERO_SUB -->
@@ -240,25 +372,22 @@ html.dh-off .dh-cta{display:none}
         </div>
       </div>
       <figure>
-        <img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';" fetchpriority="high" width="1600" height="1280">
-        <!-- IF_HERO_ILLUSTRATION --><figcaption class="mono">Photo d’illustration</figcaption><!-- ENDIF_HERO_ILLUSTRATION -->
+        <img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';var l=document.getElementById('illus-hero');if(l)l.hidden=false;" fetchpriority="high" width="1600" height="1280">
+        <figcaption class="mono" id="illus-hero"__HERO_ILLUS_HIDDEN__>Photo d’illustration</figcaption>
       </figure>
     </div>
   </div>
   <div class="band mono"><div class="wrap"><!-- IF_CATEGORY --><span>__CATEGORY__</span><!-- ENDIF_CATEGORY --><!-- IF_CITY --><span>__CITY__</span><!-- ENDIF_CITY --><!-- IF_PHONE --><span>__PHONE_DISPLAY__</span><!-- ENDIF_PHONE --></div></div>
 </div>
 
+<!-- IF_PROOF --><div class="proof mono" aria-label="Note Google"><div class="wrap"><!-- IF_RATING --><strong>Google __RATING__ / 5</strong><!-- ENDIF_RATING --><!-- IF_COUNT --><span>__REVIEW_COUNT__ avis</span><!-- ENDIF_COUNT --></div></div><!-- ENDIF_PROOF -->
+
 <section class="about" id="a-propos" data-section="about">
   <div class="wrap">
     <div class="sec-head" data-reveal><span class="mono">01 — Le studio</span><h2>__ABOUT_TITLE__</h2></div>
     <div class="cols">
       <div class="copy" data-reveal>__ABOUT_PARAGRAPHS__</div>
-      <!-- IF_SUMMARY -->
-      <aside class="rate" data-reveal aria-label="Note Google">
-        <!-- IF_RATING --><div class="big">__RATING__</div>__RATING_STARS__<!-- ENDIF_RATING -->
-        <!-- IF_COUNT --><span class="mono"><!-- IF_COUNT_ONLY -->Google · <!-- ENDIF_COUNT_ONLY -->__REVIEW_COUNT__ avis Google</span><!-- ENDIF_COUNT -->
-      </aside>
-      <!-- ENDIF_SUMMARY -->
+      
     </div>
   </div>
 </section>
@@ -269,6 +398,7 @@ html.dh-off .dh-cta{display:none}
     <ul class="svc">
       <!-- BEGIN_SERVICES --><li data-reveal><span class="n">__SERVICE_INDEX__</span><h3>__SERVICE_NAME__</h3><!-- IF_SERVICE_DESC --><p>__SERVICE_DESCRIPTION__</p><!-- ENDIF_SERVICE_DESC --></li><!-- END_SERVICES -->
     </ul>
+    <!-- IF_SERVICES_GENERIC --><p class="sv-note" style="font-size:.875rem;color:var(--color-muted);margin-top:1rem">Liste indicative, à confirmer avec le salon.</p><!-- ENDIF_SERVICES_GENERIC -->
   </div>
 </section>
 
@@ -276,9 +406,9 @@ html.dh-off .dh-cta{display:none}
   <!-- IF_GALLERY -->
   <div class="wrap">
     <div class="rail" data-reveal>
-      <!-- BEGIN_GALLERY --><figure><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
+      <!-- BEGIN_GALLERY --><figure__GALLERY_ILLUS_ATTR__><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="800" height="800"></figure><!-- END_GALLERY -->
     </div>
-    <!-- IF_GALLERY_ILLUSTRATION --><p class="note mono">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
+    
   </div>
   <!-- ENDIF_GALLERY -->
 </section>
@@ -303,7 +433,8 @@ html.dh-off .dh-cta{display:none}
   <div class="wrap">
     <div class="sec-head" data-reveal><span class="mono">04 — Contact</span><h2>Nous trouver</h2></div>
     <div class="cols" data-reveal>
-      <!-- IF_PHONE --><div><h3>Téléphone</h3><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- IF_EMAIL --><p style="margin-top:1rem"><a href="mailto:__EMAIL__">__EMAIL__</a></p><!-- ENDIF_EMAIL --><!-- IF_CTA_PRIMARY --><br><a class="btn" href="__CTA_HREF__">__CTA_LABEL__ <span class="arr" aria-hidden="true">→</span></a><!-- ENDIF_CTA_PRIMARY --></div><!-- ENDIF_PHONE -->
+      <!-- IF_PHONE --><div><h3>Téléphone</h3><a class="tel" href="tel:__PHONE_TEL__">__PHONE_DISPLAY__</a><!-- IF_CTA_PRIMARY --><br><a class="btn" href="__CTA_HREF__">__CTA_LABEL__ <span class="arr" aria-hidden="true">→</span></a><!-- ENDIF_CTA_PRIMARY --></div><!-- ENDIF_PHONE -->
+      <!-- IF_EMAIL --><div><h3>Courriel</h3><p><a href="mailto:__EMAIL__">__EMAIL__</a></p><!-- IF_EMAIL_ONLY --><a class="btn" href="__CTA_HREF__">__CTA_LABEL__ <span class="arr" aria-hidden="true">→</span></a><!-- ENDIF_EMAIL_ONLY --></div><!-- ENDIF_EMAIL -->
       <!-- IF_ADDRESS --><div><h3>Adresse</h3><address>__ADDRESS__</address><!-- IF_MAPS --><p style="margin-top:1rem"><a href="__MAPS_URL__" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p><!-- ENDIF_MAPS --></div><!-- ENDIF_ADDRESS -->
       <!-- IF_HOURS --><div><h3>Heures</h3><ul class="hours"><!-- BEGIN_HOURS --><li><span>__HOURS_DAY__</span><span>__HOURS_TIME__</span></li><!-- END_HOURS --></ul></div><!-- ENDIF_HOURS -->
     </div>
@@ -347,7 +478,7 @@ var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
 function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
 if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
 m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
-d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus();}});}
 var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
 else{els.forEach(function(el){el.classList.add('in');});}
