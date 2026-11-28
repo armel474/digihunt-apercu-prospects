@@ -238,7 +238,7 @@ html.dh-off .dh-cta{display:none}
       </div>
       <div>
         <figure class="plate" style="margin-bottom:0">
-          <div class="ph"><img src="__HERO_IMAGE__" alt="__HERO_ALT__" fetchpriority="high" width="1200" height="1500"></div>
+          <div class="ph"><img src="__HERO_IMAGE__" alt="__HERO_ALT__" onerror="this.onerror=null;this.src='__HERO_FALLBACK__';" fetchpriority="high" width="1200" height="1500"></div>
         </figure>
         <p class="colophon cap" style="font-size:.7rem"><!-- IF_CITY --><span>__CITY__</span><!-- ENDIF_CITY --><!-- IF_HERO_ILLUSTRATION --><span>Photo d’illustration</span><!-- ENDIF_HERO_ILLUSTRATION --></p>
       </div>
@@ -267,7 +267,7 @@ html.dh-off .dh-cta{display:none}
   <div class="wrap">
     <p class="kicker cap" data-reveal>Lookbook</p>
     <div class="sheet" data-reveal>
-      <!-- BEGIN_GALLERY --><figure><div class="ph"><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" loading="lazy" width="900" height="1200"></div></figure><!-- END_GALLERY -->
+      <!-- BEGIN_GALLERY --><figure><div class="ph"><img src="__GALLERY_URL__" alt="__GALLERY_ALT__" onerror="this.onerror=null;this.src='__GALLERY_FALLBACK__';" loading="lazy" width="900" height="1200"></div></figure><!-- END_GALLERY -->
     </div>
     <!-- IF_GALLERY_ILLUSTRATION --><p class="pn cap">Photos d’illustration</p><!-- ENDIF_GALLERY_ILLUSTRATION -->
   </div>
