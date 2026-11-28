@@ -3,9 +3,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Majestic Institut • Tresses Africaines — Institut de beauté à Québec</title>
-<meta name="description" content="Institut de beauté à Québec">
+<meta name="description" content="The Majestic Institut • Tresses Africaines">
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#111111">
@@ -40,7 +40,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02
 .bar{position:sticky;top:0;z-index:60;background:#111;color:#f4f4ef;font:500 .8125rem/1.4 var(--ui);padding:.5rem 0}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:.15rem 1rem;justify-content:space-between;align-items:center}
 .bar a{color:var(--color-accent);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-thickness .2s var(--ease)}
-.bar a:hover{text-decoration-thickness:2px}
 .badge{background:var(--color-cream);color:var(--color-muted);font:500 .75rem/1.3 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:.4rem 0;border-bottom:1px solid var(--color-line)}
 
 /* En-tête */
@@ -49,7 +48,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02
 .brand{font:700 1.05rem/1.1 var(--ui);text-decoration:none;max-width:60%;letter-spacing:-.01em}
 .nav{display:none}
 .nav a,.menu a{font:500 .95rem var(--ui);text-decoration:none;background:linear-gradient(var(--color-accent),var(--color-accent)) 0 100%/0 3px no-repeat;padding-bottom:3px;transition:background-size .3s var(--ease)}
-.nav a:hover,.menu a:hover{background-size:100% 3px}
 .burger{font:700 .9rem var(--ui);background:none;border:1px solid var(--color-ink);color:var(--color-ink);padding:.6rem 1rem;min-height:44px;cursor:pointer;border-radius:999px}
 .menu{display:none;border-top:1px solid var(--color-line);padding:.5rem 0 1.4rem}
 .menu.open{display:block}
@@ -57,10 +55,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02
 .menu a{display:block;padding:.8rem 0;font-size:1.25rem;background:none;border-bottom:1px solid var(--color-line)}
 .head-cta{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.8rem 1.6rem;border-radius:999px;background:var(--color-accent);color:var(--color-accent-ink);font:700 1rem/1 var(--ui);text-decoration:none;border:2px solid var(--color-accent);transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
-.btn:hover{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-accent)}
-.btn.on-dark:hover{background:transparent;border-color:var(--color-accent);color:var(--color-accent)}
 .btn .arr{transition:transform .25s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
 
 /* Hero plein cadre */
 .hero{position:relative;min-height:min(86svh,860px);display:flex;align-items:flex-end;color:#fff;background:#111;isolation:isolate;overflow:hidden}
@@ -73,7 +68,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02
 .hero .sub{max-width:34rem;font-size:1.125rem;margin:1.6rem 0 2rem;color:#f4f4ef}
 .hero .row{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
 .hero .tel{font:700 1.05rem var(--ui);text-underline-offset:5px;text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
-.hero .tel:hover{color:var(--color-accent)}
 .illus{font:400 .8125rem/1.4 var(--body);opacity:.85;margin:1.6rem 0 0}
 @keyframes slow{from{transform:scale(1.06)}to{transform:scale(1)}}
 
@@ -98,16 +92,13 @@ h2{font-size:clamp(2rem,5.4vw,4rem)}
 .strip figure{margin:0;overflow:hidden;background:var(--color-cream);aspect-ratio:3/4}
 .strip figure:nth-child(n+3){display:none}
 .strip img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.strip figure:hover img{transform:scale(1.04)}
 
 .services{background:var(--color-ink);color:#f4f4ef}
 .services .label::before{background:var(--color-accent)}
 .slist{list-style:none;margin:2.5rem 0 0;padding:0;border-top:1px solid #3a3a37}
 .slist li{display:grid;grid-template-columns:3rem 1fr;gap:.4rem 1rem;padding:1.6rem 0;border-bottom:1px solid #3a3a37;transition:padding-left .3s var(--ease)}
-.slist li:hover{padding-left:.6rem}
 .slist .n{font:500 .9rem var(--ui);color:var(--color-accent);padding-top:.5rem}
 .slist h3{font-size:clamp(1.5rem,3.5vw,2.4rem);transition:color .25s var(--ease)}
-.slist li:hover h3{color:var(--color-accent)}
 .slist p{grid-column:2;margin:0;color:#c8c8c1;max-width:40rem}
 
 .reviews{background:var(--color-cream)}
@@ -122,13 +113,11 @@ h2{font-size:clamp(2rem,5.4vw,4rem)}
 .cta .wrap{display:grid;gap:1.8rem}
 .cta h2{font-size:clamp(2.2rem,7vw,5.5rem);max-width:14ch}
 .cta .btn{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-accent);justify-self:start}
-.cta .btn:hover{background:transparent;color:var(--color-ink)}
 
 .contact .cols{display:grid;gap:2.2rem;margin-top:1rem}
 .contact h3{font:700 .8rem/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.8rem;color:var(--color-muted)}
 .contact address{font-style:normal;font-size:1.2rem;line-height:1.5}
 .contact a{text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--color-accent);transition:background .2s}
-.contact a:hover{background:var(--color-accent)}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--color-line)}
 .map{width:100%;aspect-ratio:4/3;border:0;margin-top:2rem;filter:grayscale(1)}
@@ -136,7 +125,6 @@ h2{font-size:clamp(2rem,5.4vw,4rem)}
 footer{border-top:1px solid var(--color-line);padding:2rem 0 2.5rem;font-size:.95rem;color:var(--color-muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
 footer a{color:var(--color-ink);text-underline-offset:3px;text-decoration-color:var(--color-accent);text-decoration-thickness:2px}
-footer a:hover{background:var(--color-accent)}
 
 [data-reveal]{transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js [data-reveal]{opacity:0;transform:translateY(18px)}
@@ -147,7 +135,6 @@ footer a:hover{background:var(--color-accent)}
   .burger,.menu{display:none!important}
   .head-cta{display:flex;align-items:center;gap:1.4rem}
   .head-cta .t{font:700 .95rem var(--ui);text-decoration:none}
-  .head-cta .t:hover{color:var(--color-muted)}
   .head .btn{min-height:44px;padding:.65rem 1.3rem;font-size:.95rem}
   .brand{max-width:none}
   section{padding:7rem 0}
@@ -167,6 +154,22 @@ footer a:hover{background:var(--color-accent)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js [data-reveal]{opacity:1;transform:none}
+}
+
+/* Survols réservés aux souris (déplacés depuis le style d’origine) */
+@media (hover:hover) and (pointer:fine){
+.bar a:hover{text-decoration-thickness:2px}
+.nav a:hover,.menu a:hover{background-size:100% 3px}
+.btn:hover{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-accent)}
+.btn.on-dark:hover{background:transparent;border-color:var(--color-accent);color:var(--color-accent)}
+.btn:hover .arr{transform:translateX(4px)}
+.hero .tel:hover{color:var(--color-accent)}
+.strip figure:hover img{transform:scale(1.04)}
+.slist li:hover h3{color:var(--color-accent)}
+.cta .btn:hover{background:transparent;color:var(--color-ink)}
+.contact a:hover{background:var(--color-accent)}
+footer a:hover{background:var(--color-accent)}
+@media (min-width:900px){.head-cta .t:hover{color:var(--color-muted)}}
 }
 /* Bandeau CTA DigiHunt (fixe, bas d'écran) */
 body{padding-bottom:var(--dh-h,120px)}
@@ -191,6 +194,151 @@ html.dh-off .dh-cta{display:none}
   @keyframes dhUp{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.dh-cta,.dh-cta .dh-go{animation:none;transition:none}}
+/* === DH tronc commun v4 (coller à la fin du style principal, avant <style id="overrides">) === */
+/* Ne jamais écrire la balise fermante de style dans un commentaire CSS. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+/* --dh-h est mesurée par le script du bandeau (0 quand il est fermé) : pas de seconde variable */
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:4.5rem;scroll-padding-bottom:calc(var(--dh-h,0px) + 8px)}
+html.dh-off{--dh-h:0px}
+body{padding-bottom:var(--dh-h,0px)}
+.hero,.cover{min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px))}
+/* --hero-y = hauteur au-dessus du héros (bandeau du haut, badge, en-tête), mesurée au chargement : sans elle, un héros aligné en bas passe sous le bandeau */
+a,button{touch-action:manipulation}
+/* Cibles 44 px */
+.bar a{display:inline-flex;align-items:center;min-height:44px;padding-block:.75rem;margin-block:-.75rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.nav a,.tel{display:inline-flex;align-items:center;min-height:44px}
+.nav a{min-width:44px;justify-content:center}
+footer a,a[href*="google.com/maps"]{display:inline-flex;align-items:center;min-height:44px}
+/* Retour au tap */
+.btn,.dh-go,[data-menu-btn]{transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.btn:active,.dh-go:active,[data-menu-btn]:active{transform:scale(.97)}
+/* Menu : pas de burger sans lien ; bandeau rangé pendant que le menu est ouvert */
+header:not(:has([data-menu] a)) [data-menu-btn]{display:none}
+html:has([data-menu].open) .dh-cta{transform:translateY(100%);transition:transform .2s var(--ease-out)}
+section[id]{scroll-margin-top:var(--bar-h,40px)}
+/* Photos d'illustration : chaque vignette de secours porte sa mention */
+figure[data-illus]{position:relative}
+figure[data-illus]::after{content:"Photo d’illustration";position:absolute;left:.5rem;bottom:.5rem;padding:.25rem .5rem;font:500 .75rem/1.3 system-ui,-apple-system,sans-serif;background:rgba(255,255,255,.9);color:#1a1a1a;pointer-events:none}
+[hidden]{display:none!important}
+/* Bande de preuve (note Google seule, sans section Avis) */
+.proof{padding:1rem 0;border-bottom:1px solid var(--color-line,rgba(0,0,0,.12))}
+.proof .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.9375rem}
+.proof strong{font-size:1.125rem}
+/* Bandeau DigiHunt : variante A, texte complet compact (106-124 px à 390/360) */
+@media (max-width:859px){
+  .dh-cta .dh-in{gap:.5rem;padding:.6rem 3.25rem .6rem 1rem}
+  .dh-cta p{font-size:.8125rem;line-height:1.35}
+  .dh-cta .dh-go{min-height:44px;padding:.5rem 1rem;font-size:.875rem}
+  .dh-cta .dh-x{top:.1rem;right:.25rem}
+}
+/* Entrée du bandeau après celle du héros */
+@media (prefers-reduced-motion:no-preference){
+  .dh-cta{animation:dhUp .4s var(--ease-out) .9s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.dh-go:active,[data-menu-btn]:active{transform:none}
+  /* garder un fondu doux au lieu de tout couper */
+  .js [data-reveal]{transition:opacity .2s linear!important;transform:none!important}
+}
+/* === LUSHY v2 (coller après le tronc commun) === */
+:root{--color-bg:#111111;--color-ink:#f4f4ef;--color-muted:#a9a9a2;--color-cream:#1a1a19;--color-line:#2e2e2b}
+body{background:var(--color-bg);color:var(--color-ink)}
+.badge{background:#1a1a19;color:#c9c9c2;border-bottom-color:#2e2e2b}
+:focus-visible{outline-color:#f4f4ef}
+/* En-tête transparent posé sur la photo (comme la référence) */
+.head{position:relative;z-index:20;background:transparent;border-bottom:0;margin-bottom:-68px;color:#fff}
+.burger{border-color:rgba(255,255,255,.7);color:#fff}
+.menu{background:#111;border-top-color:#2e2e2b}
+.head-cta .t,.hero .tel{display:inline-flex;align-items:center;min-height:44px}
+/* Hero plein écran, typo au bon gabarit (H1 ≈ 4 vw dans la référence) */
+.hero{min-height:calc(100svh - var(--dh-h,0px) - var(--hero-y,0px))}
+.hero img{filter:grayscale(1) contrast(1.04)}
+.hero::before{background:linear-gradient(180deg,rgba(17,17,17,.45) 0%,rgba(17,17,17,.15) 35%,rgba(17,17,17,.85) 100%)}
+.hero .wrap{padding:6.5rem 0 2.5rem}
+.hero h1{font-size:clamp(2.4rem,4vw,3.6rem);line-height:1.08;letter-spacing:-.01em;max-width:18ch}
+.hero h1.is-long{font-size:clamp(2.1rem,3.4vw,3.1rem)}
+/* Sections sombres, vert réservé aux boutons */
+.intro .text p{color:var(--color-muted)}
+.intro .text p:first-of-type{color:var(--color-ink)}
+.intro h2.label{font-size:.8rem;line-height:1}
+.score{border-top-color:#f4f4ef}
+.stars{color:#4a4a46}.stars-fill{color:#f4f4ef}
+.services{background:#0b0b0b}
+.reviews{background:var(--color-bg)}
+.rcard{background:#1a1a19}
+.cta{background:#111;color:var(--color-ink);border-top:1px solid #2e2e2b;border-bottom:1px solid #2e2e2b}
+.cta .btn{background:var(--color-accent);border-color:var(--color-accent);color:#111}
+.contact a,footer a{color:var(--color-ink)}
+.map{filter:grayscale(1) invert(.9) contrast(.9)}
+@media (min-width:900px){
+  .head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:72px}
+  .nav{grid-column:1;grid-row:1;gap:1.6rem}
+  .nav a{text-transform:uppercase;font-size:.875rem;letter-spacing:.04em}
+  .brand{grid-column:2;grid-row:1;justify-content:center;text-align:center}
+  .head-cta{grid-column:3;grid-row:1;justify-self:end}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:4rem;align-items:end;padding-bottom:3.5rem}
+  .hero .eyebrow,.hero h1,.hero .row,.hero .illus{grid-column:1}
+  .hero .sub{grid-column:2;grid-row:2 / span 2;align-self:end;margin:0 0 .4rem;font-size:1rem;color:#d8d8d1}
+}
+@media (hover:hover) and (pointer:fine){
+  .contact a:hover,footer a:hover{background:none;color:var(--color-accent)}
+}
+@media (min-width:900px){.hero .row{margin-top:2.2rem}}
+/* Module signature : bande noir et blanc pleine largeur */
+.band-bw{padding:0 0 4rem}
+.strip{margin-top:0}
+.strip img,.hero img{filter:grayscale(1) contrast(1.04)}
+.proof{background:#111;color:#f4f4ef;border-bottom:1px solid #2e2e2b}
+.proof span{color:#a9a9a2}
+@media (min-width:900px){
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .strip figure:nth-child(1){grid-column:1/-1;aspect-ratio:2.2}
+  .strip figure:nth-child(2){margin-top:0}
+  .strip figure:nth-child(4){display:block}
+  .strip figure:nth-child(n+5){display:none}
+}
+.strip figure:first-child{grid-column:1/-1;aspect-ratio:1.6}
+.strip figure:nth-child(3){display:block}
+@media (min-width:900px){.strip figure:first-child{aspect-ratio:2.2}}
+/* Lime réservé aux boutons (fond #111 partout) */
+.bar a,.hero .tel:hover,.slist .n,.slist li:hover h3{color:var(--color-ink)}
+.eyebrow::before,.label::before,.services .label::before{background:rgba(244,244,239,.55)}
+.label::before{display:none}
+.nav a,.menu a{background-image:linear-gradient(var(--color-ink),var(--color-ink))}
+.hero .tel,.contact a,footer a{text-decoration-color:rgba(244,244,239,.5)}
+.rcard{border-top-color:#2e2e2b}
+:focus-visible{box-shadow:none}
+@media (hover:hover) and (pointer:fine){.contact a:hover,footer a:hover{background:none;color:var(--color-ink);text-decoration-color:currentColor}}
+.contact a:hover{background:none}
+/* Mouvement (Revue Motion et Mobile, Lushy) */
+.slist li{transition:none}
+.slist li>*{transition:transform .25s var(--ease-out)}
+.head{position:sticky;top:var(--bar-h,38px);z-index:55;background:rgba(17,17,17,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@keyframes ly-up{from{opacity:0;transform:translateY(12px)}}
+@keyframes slow{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hero img{animation:slow 8s var(--ease-out) both}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:ly-up .52s var(--ease-out) both}
+  .hero .sub{animation:ly-up .52s var(--ease-out) .1s both}
+  .hero .row{animation:ly-up .52s var(--ease-out) .2s both}
+  .menu{transition:opacity .15s var(--ease-out)}
+  .menu.open{animation:ly-fade .2s var(--ease-out)}
+  @keyframes ly-fade{from{opacity:0}}
+}
+[data-reveal]{transition:opacity .52s var(--ease-out),transform .52s var(--ease-out)}
+.js [data-reveal]{transform:translateY(12px)}
+@media (hover:hover) and (pointer:fine){
+  .slist li:hover>*{transform:translateX(.6rem)}
+  .btn:hover{background:#f4f4ef;border-color:#f4f4ef;color:#111}
+}
+/* === Passe 2 (contre-vérification) : Lushy === */
+.hero::before{background:linear-gradient(180deg,rgba(17,17,17,.45) 0%,rgba(17,17,17,.15) 30%,rgba(17,17,17,.6) 55%,rgba(17,17,17,.88) 100%)}
+.contact a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px}
+.hero .wrap{padding-bottom:calc(2.5rem + 8px)}
+.hero .illus{position:absolute;top:calc(68px + 1rem);right:1rem;margin:0;z-index:1} /* sous l'en-tête transparent (68 px) qui chevauche le héros */
+@media (min-width:900px){.hero .wrap{padding-bottom:calc(3.5rem + 8px)}}
+@media (max-height:700px){.hero,.cover{min-height:auto;padding-block:24px 32px}.hero h1,.cover h1,.hero h1.is-long,.cover h1.is-long{font-size:clamp(2.25rem,11vw,3rem)}}
 </style>
 <style id="overrides"></style>
 </head>
@@ -205,7 +353,7 @@ html.dh-off .dh-cta{display:none}
     <nav class="nav" aria-label="Navigation principale">
       
       <a href="#services">Services</a>
-      <a href="#avis">Avis</a>
+      
       <a href="#contact">Nous trouver</a>
     </nav>
     <div class="head-cta">
@@ -218,27 +366,41 @@ html.dh-off .dh-cta{display:none}
     <div class="wrap">
       
       <a href="#services">Services</a>
-      <a href="#avis">Avis</a>
+      
       <a href="#contact">Nous trouver</a>
       <a href="tel:+15819887680">(581) 988-7680</a>
     </div>
   </div>
 </header>
+<script>(function(){var d=document,h=d.documentElement,bar=d.querySelector('.bar'),bd=d.querySelector('.badge'),hd=d.querySelector('header');function f(){try{if(bar)h.style.setProperty('--bar-h',bar.offsetHeight+'px');if(hd)h.style.setProperty('--hero-y',Math.max(0,Math.round(hd.getBoundingClientRect().bottom+(window.pageYOffset||0)+(parseFloat(getComputedStyle(hd).marginBottom)||0)))+'px');}catch(e){}}f();try{if(window.ResizeObserver){var ro=new ResizeObserver(f);[bar,bd,hd].forEach(function(e){if(e)ro.observe(e)});}}catch(e){}addEventListener('resize',f);})();</script>
 
 <main id="contenu">
 <div id="top" class="hero">
-  <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdzCFZQmjAe3oV6YKzbkdu7YkEycMZFiSQ9iBiA_lDhWvC4B6evS-gTwcnJ1rD_PTWkbID0ZJDGetPaEu1FlcTRV2uk9zfSfDxYlp074UqQUdOUoERpRU9YtDn0SFI-w9BCI5msPmOBHp0=w2400" alt="The Majestic Institut • Tresses Africaines, Institut de beauté" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=1600&amp;q=80';" fetchpriority="high" width="1600" height="1066">
+  <img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdzCFZQmjAe3oV6YKzbkdu7YkEycMZFiSQ9iBiA_lDhWvC4B6evS-gTwcnJ1rD_PTWkbID0ZJDGetPaEu1FlcTRV2uk9zfSfDxYlp074UqQUdOUoERpRU9YtDn0SFI-w9BCI5msPmOBHp0=w2400" alt="The Majestic Institut • Tresses Africaines, Institut de beauté" onerror="this.onerror=null;this.src='/assets/fallback/coiffure/hero.webp';var l=document.getElementById('illus-hero');if(l)l.hidden=false;" fetchpriority="high" width="1600" height="1066">
   <div class="wrap">
-    <p class="eyebrow">Institut de beauté · Québec</p>
-    <h1>The Majestic Institut • Tresses Africaines</h1>
-    <p class="sub">Institut de beauté à Québec</p>
+    <p class="eyebrow">The Majestic Institut • Tresses Africaines · Québec</p>
+    <h1 class="">Institut de beauté à Québec</h1>
+    
     <div class="row">
       <a class="btn on-dark" href="tel:+15819887680">Appeler le salon <span class="arr" aria-hidden="true">→</span></a>
       <a class="tel" href="tel:+15819887680">(581) 988-7680</a>
     </div>
-    
+    <p class="illus" id="illus-hero" hidden>Photo d’illustration</p>
   </div>
 </div>
+
+<div class="proof" aria-label="Note Google"><div class="wrap"><strong>4,5 / 5</strong><span>sur Google</span><span>108 avis</span></div></div>
+
+<section class="band-bw" aria-label="Photos">
+  <div class="wrap">
+    
+    <div class="strip">
+      <figure data-illus><img src="/assets/fallback/coiffure/g1.webp" alt="Photo d’illustration — The Majestic Institut • Tresses Africaines" onerror="this.onerror=null;this.src='/assets/fallback/coiffure/g1.webp';" loading="lazy" width="800" height="1000"></figure><figure data-illus><img src="/assets/fallback/coiffure/g2.webp" alt="Photo d’illustration — The Majestic Institut • Tresses Africaines" onerror="this.onerror=null;this.src='/assets/fallback/coiffure/g2.webp';" loading="lazy" width="800" height="1000"></figure><figure data-illus><img src="/assets/fallback/coiffure/g3.webp" alt="Photo d’illustration — The Majestic Institut • Tresses Africaines" onerror="this.onerror=null;this.src='/assets/fallback/coiffure/g3.webp';" loading="lazy" width="800" height="1000"></figure><figure data-illus><img src="/assets/fallback/coiffure/g4.webp" alt="Photo d’illustration — The Majestic Institut • Tresses Africaines" onerror="this.onerror=null;this.src='/assets/fallback/coiffure/g4.webp';" loading="lazy" width="800" height="1000"></figure>
+    </div>
+    
+    
+  </div>
+</section>
 
 <section class="services" id="services" data-section="services">
   <div class="wrap">
@@ -246,13 +408,6 @@ html.dh-off .dh-cta{display:none}
     <ul class="slist">
       <li data-reveal><span class="n">01</span><h3>Institut de beauté</h3></li><li data-reveal><span class="n">02</span><h3>Salon de coiffure</h3></li>
     </ul>
-  </div>
-</section>
-
-<section class="reviews" id="avis" data-section="reviews">
-  <div class="wrap">
-    <h2 data-reveal>Ce que disent les clients</h2>
-    <p class="rsum" data-reveal>Note de <strong>4,5 sur 5</strong> sur Google · 108 avis</p>
     
   </div>
 </section>
@@ -270,6 +425,7 @@ html.dh-off .dh-cta{display:none}
     <div class="cols" data-reveal>
       <div><h3>Adresse</h3><address>2900 Chem. des Quatre-Bourgeois Local 306, Québec, QC G1V 1Y4</address><p><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Majestic%20Institut%20%E2%80%A2%20Tresses%20Africaines%202900%20Chem.%20des%20Quatre-Bourgeois%20Local%20306%2C%20Qu%C3%A9bec%2C%20QC%20G1V%201Y4" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p></div>
       <div><h3>Téléphone</h3><p style="font-size:1.2rem"><a href="tel:+15819887680">(581) 988-7680</a></p></div>
+      
       <div><h3>Heures d’ouverture</h3><ul class="hours"><li><span>Lundi</span><span>Fermé</span></li><li><span>Mardi</span><span>10:00 – 20:00</span></li><li><span>Mercredi</span><span>10:00 – 20:00</span></li><li><span>Jeudi</span><span>10:00 – 20:00</span></li><li><span>Vendredi</span><span>10:00 – 20:00</span></li><li><span>Samedi</span><span>10:00 – 20:00</span></li><li><span>Dimanche</span><span>Fermé</span></li></ul></div>
     </div>
     
@@ -312,7 +468,7 @@ var b=d.querySelector('[data-menu-btn]'),m=d.querySelector('[data-menu]');
 function close(){if(b&&m){b.setAttribute('aria-expanded','false');m.classList.remove('open');}}
 if(b&&m){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));m.classList.toggle('open',!o);});
 m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close();});
-d.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){close();b.focus();}});}
 var els=[].slice.call(d.querySelectorAll('[data-reveal]'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}
 else{els.forEach(function(el){el.classList.add('in');});}
